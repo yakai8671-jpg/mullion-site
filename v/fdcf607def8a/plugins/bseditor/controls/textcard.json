@@ -1,0 +1,13 @@
+{
+  "id": "bseditor.textcard",
+  "label": "bseditor.control.textcard",
+  "extends": "texteditor",
+  "script": true,
+  "why": "A run of text as markup: the shell's text card with its decorations as marks (a handle that carries each, no tags), a new line as a line break, and tools that wrap the selected range in a decoration",
+  "standalone": true,
+  "params": {
+    "register": {
+      "type": "data"
+    }
+  }
+}

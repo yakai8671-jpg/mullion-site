@@ -1,0 +1,13 @@
+{
+  "id": "core.catalog.types",
+  "label": "mu.section.itemTypes",
+  "type": "list",
+  "each": {
+    "type": "core.itemtype"
+  },
+  "permissions": [
+    "items:read"
+  ],
+  "script": "core.catalog.types",
+  "refreshMs": 0
+}

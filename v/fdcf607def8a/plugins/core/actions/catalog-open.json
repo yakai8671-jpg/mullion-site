@@ -1,0 +1,15 @@
+{
+  "id": "core.catalog.open",
+  "permissions": [
+    "layout:place"
+  ],
+  "params": {
+    "name": {
+      "type": "string"
+    }
+  },
+  "results": {},
+  "requires": {
+    "name": "nonEmpty"
+  }
+}

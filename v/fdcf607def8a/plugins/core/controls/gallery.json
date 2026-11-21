@@ -1,0 +1,30 @@
+{
+  "id": "gallery",
+  "label": "mu.control.gallery",
+  "script": true,
+  "why": "A set of actions to choose from, as icon tiles or as rows. The items are the same either way -- {key, label, icon, title, run, active, tint, lit} -- so the layout is a presentation choice and belongs to whoever placed the control.",
+  "standalone": true,
+  "params": {
+    "items": {
+      "type": "data"
+    },
+    "layout": {
+      "type": "string"
+    }
+  },
+  "sampleParams": {
+    "items": [
+      {
+        "key": "one",
+        "label": "One",
+        "icon": "star"
+      },
+      {
+        "key": "two",
+        "label": "Two",
+        "icon": "heart"
+      }
+    ],
+    "layout": "grid"
+  }
+}

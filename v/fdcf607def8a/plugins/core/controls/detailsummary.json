@@ -1,0 +1,10 @@
+{
+  "id": "detailsummary",
+  "label": "mu.control.detailsummary",
+  "script": true,
+  "why": "A value summary with a name, detail and optional warning",
+  "needs": [
+    "summaryDetails"
+  ],
+  "params": {}
+}

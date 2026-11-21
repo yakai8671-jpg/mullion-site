@@ -1,0 +1,30 @@
+{
+  "id": "compose.embed",
+  "label": "compose.vtype.embeds",
+  "icon": "braces",
+  "identity": "id",
+  "port": false,
+  "storable": false,
+  "presetNew": false,
+  "fields": {
+    "id": {
+      "type": "string"
+    },
+    "var": {
+      "type": "string"
+    },
+    "opts": {
+      "type": "data"
+    }
+  },
+  "defaultControl": "summary",
+  "list": {
+    "storable": false
+  },
+  "preset": {
+    "list": {
+      "label": "compose.vtype.embeds",
+      "icon": "braces"
+    }
+  }
+}

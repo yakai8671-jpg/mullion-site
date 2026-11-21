@@ -1,0 +1,18 @@
+/* The 3D scene window: the editor on top, shaped like the picture it will
+   make, and what is in the scene underneath. The canvas is letterboxed
+   inside the frame by the view itself (see SceneView.fit). */
+/* The view's box: the picture's shape (the surface's aspect), dark around the scene, the canvas in the middle. */
+.mu-canvas[data-control-name="pose2img.viewport"] {
+  align-items: center;
+  justify-content: center;
+  max-height: 70vh;
+  overflow: hidden;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius);
+  background: #1e1e1e;
+}
+
+/* The renderer sizes the canvas itself (letterboxed in the box): it does not stretch it. */
+.mu-canvas[data-control-name="pose2img.viewport"] > canvas {
+  flex: none;
+}

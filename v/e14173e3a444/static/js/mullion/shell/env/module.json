@@ -1,0 +1,14 @@
+{
+  "name": "env",
+  "version": "1.0.0",
+  "role": "base",
+  "deps": [],
+  "api": [
+    "location",
+    "history",
+    "navigator"
+  ],
+  "events": [],
+  "slots": [],
+  "fills": []
+}

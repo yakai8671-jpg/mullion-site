@@ -1,0 +1,40 @@
+{
+  "name": "mount",
+  "version": "6.0.0",
+  "role": "app",
+  "deps": [
+    "registry",
+    "items",
+    "layout",
+    "apps",
+    "bays"
+  ],
+  "api": [
+    "appSurface",
+    "pressApp",
+    "setAppInput",
+    "readAppOutput",
+    "inferredAppOf",
+    "runText",
+    "onRunText",
+    "setRunText",
+    "registerExplainer",
+    "explainer",
+    "setServiceBlocker",
+    "serviceBlocker",
+    "writeOf",
+    "headlessCtx",
+    "controlSlotNodes",
+    "readsLayout",
+    "sigOf",
+    "WINDOW_SETTINGS_TYPE"
+  ],
+  "events": [],
+  "slots": [
+    "mounted",
+    "mountedAll",
+    "refreshAll",
+    "makeElement"
+  ],
+  "fills": []
+}

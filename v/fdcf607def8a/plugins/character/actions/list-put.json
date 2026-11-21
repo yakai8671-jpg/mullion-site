@@ -1,0 +1,19 @@
+{
+  "id": "character.list.put",
+  "params": {
+    "list": {
+      "type": "list"
+    },
+    "of": {
+      "type": "string"
+    },
+    "value": {
+      "type": "data"
+    }
+  },
+  "results": {
+    "list": {
+      "type": "list"
+    }
+  }
+}

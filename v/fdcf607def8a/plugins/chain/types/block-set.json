@@ -1,0 +1,18 @@
+{
+  "id": "chain.block.set",
+  "label": "chain.kind.set",
+  "icon": "box-arrow-in-right",
+  "storable": false,
+  "presetNew": false,
+  "defaultControl": "summary",
+  "default": {
+    "id": "",
+    "kind": "set",
+    "pair": "",
+    "app": "",
+    "key": "",
+    "source": {
+      "type": "value"
+    }
+  }
+}

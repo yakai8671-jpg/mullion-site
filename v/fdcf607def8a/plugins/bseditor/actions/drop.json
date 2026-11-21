@@ -1,0 +1,19 @@
+{
+  "id": "bseditor.drop",
+  "params": {
+    "list": {
+      "type": "list"
+    },
+    "key": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "results": {
+    "list": {
+      "type": "list"
+    }
+  }
+}

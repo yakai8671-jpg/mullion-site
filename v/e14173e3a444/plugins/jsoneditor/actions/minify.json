@@ -1,0 +1,13 @@
+{
+  "id": "jsoneditor.minify",
+  "params": {
+    "text": {
+      "type": "string"
+    }
+  },
+  "results": {
+    "text": {
+      "type": "string"
+    }
+  }
+}

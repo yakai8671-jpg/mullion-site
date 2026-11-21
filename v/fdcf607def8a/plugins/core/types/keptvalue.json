@@ -1,0 +1,21 @@
+{
+  "id": "core.keptvalue",
+  "label": "mu.section.missing",
+  "identity": "key",
+  "port": false,
+  "storable": false,
+  "presetNew": false,
+  "fields": {
+    "key": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string",
+      "label": "mu.field.value"
+    }
+  },
+  "defaultControl": "summary",
+  "format": {
+    "field": "key"
+  }
+}

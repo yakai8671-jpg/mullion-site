@@ -1,0 +1,10 @@
+{
+  "id": "reflabel",
+  "label": "mu.control.reflabel",
+  "script": true,
+  "why": "the item a reference points at, said in a line",
+  "needs": [
+    "target"
+  ],
+  "params": {}
+}

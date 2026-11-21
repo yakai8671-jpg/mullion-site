@@ -1,0 +1,19 @@
+{
+  "id": "chain.variables.add",
+  "params": {
+    "variableList": {
+      "type": "list",
+      "each": {
+        "type": "chain.variable"
+      }
+    }
+  },
+  "results": {
+    "variableList": {
+      "type": "list",
+      "each": {
+        "type": "chain.variable"
+      }
+    }
+  }
+}

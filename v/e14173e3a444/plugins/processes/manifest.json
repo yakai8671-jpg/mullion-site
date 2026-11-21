@@ -1,0 +1,40 @@
+{
+  "id": "processes",
+  "name": "Process Manager",
+  "version": "1.0.0",
+  "description": "The processes running on this PC with the ports each has open: filtered by name, process id or port, and ended.",
+  "api": 1,
+  "translations": "i18n.json",
+  "actions": [
+    "actions/kill.json"
+  ],
+  "controls": [],
+  "items": [
+    "items/manager.json"
+  ],
+  "apps": [
+    "apps/manager.json"
+  ],
+  "scripts": [
+    "scripts.js"
+  ],
+  "styles": [],
+  "permissions": [
+    "processes:read",
+    "processes:write"
+  ],
+  "provides": {
+    "itemTypes": [
+      "processes.manager"
+    ],
+    "valueTypes": [],
+    "controls": [],
+    "permissions": [],
+    "skins": [],
+    "actions": [
+      "processes.kill"
+    ],
+    "sources": []
+  },
+  "requires": []
+}

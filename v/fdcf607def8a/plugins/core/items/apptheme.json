@@ -1,0 +1,11 @@
+{
+  "id": "apptheme",
+  "label": "mu.item.appTheme",
+  "icon": "palette",
+  "permissions": ["apps:read", "apps:write"],
+  "properties": {
+    "app": { "type": "string", "label": "mu.prop.appTheme.app", "readonly": true },
+    "accent": { "type": "string", "label": "mu.setting.accent", "default": "" }
+  },
+  "screen": "core.apptheme"
+}

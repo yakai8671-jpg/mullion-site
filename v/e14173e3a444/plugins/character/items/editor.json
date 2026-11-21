@@ -1,0 +1,443 @@
+{
+  "id": "character.editor",
+  "label": "character.item.editor",
+  "icon": "person-badge",
+  "standalone": true,
+  "permissions": [
+    "store:read",
+    "store:write"
+  ],
+  "properties": {
+    "uid": {
+      "label": "character.field.uid",
+      "type": "string",
+      "default": ""
+    },
+    "name": {
+      "label": "character.field.name",
+      "type": "string",
+      "default": ""
+    },
+    "references": {
+      "label": "character.references.title",
+      "type": "list",
+      "each": {
+        "type": "character.reference"
+      },
+      "default": []
+    },
+    "actions": {
+      "label": "character.section.actions",
+      "type": "list",
+      "each": {
+        "type": "character.move"
+      },
+      "default": []
+    }
+  },
+  "derived": {
+    "character": {
+      "label": "character.vtype.character",
+      "type": "character",
+      "from": {
+        "script": "editorCharacter"
+      },
+      "writable": true
+    },
+    "saved": {
+      "label": "character.action.save",
+      "type": "boolean",
+      "from": {
+        "script": "editorSaved"
+      }
+    },
+    "filled": {
+      "label": "character.action.new",
+      "type": "boolean",
+      "from": {
+        "script": "editorFilled"
+      }
+    }
+  },
+  "actions": {
+    "save": {
+      "use": "character.save",
+      "inputs": {
+        "uid": "uid",
+        "name": "name",
+        "references": "references",
+        "actions": "actions"
+      },
+      "with": {
+        "asNew": false
+      },
+      "outputs": {
+        "uid": "uid",
+        "name": "name"
+      }
+    },
+    "saveAsNew": {
+      "use": "character.save",
+      "inputs": {
+        "uid": "uid",
+        "name": "name",
+        "references": "references",
+        "actions": "actions"
+      },
+      "with": {
+        "asNew": true
+      },
+      "outputs": {
+        "uid": "uid",
+        "name": "name"
+      }
+    },
+    "replace": {
+      "use": "character.replace",
+      "inputs": {
+        "uid": "uid",
+        "name": "name",
+        "references": "references",
+        "actions": "actions",
+        "value": {
+          "payload": "value"
+        },
+        "title": {
+          "payload": "title"
+        }
+      },
+      "outputs": {
+        "uid": "uid",
+        "name": "name",
+        "references": "references",
+        "actions": "actions"
+      }
+    },
+    "addReference": {
+      "use": "character.list.add",
+      "inputs": {
+        "list": "references"
+      },
+      "outputs": {
+        "list": "references"
+      },
+      "with": {
+        "of": "references"
+      }
+    },
+    "removeReference": {
+      "use": "character.list.remove",
+      "inputs": {
+        "list": "references",
+        "id": {
+          "payload": "id"
+        }
+      },
+      "outputs": {
+        "list": "references"
+      }
+    },
+    "putReference": {
+      "use": "character.list.put",
+      "inputs": {
+        "list": "references",
+        "value": {
+          "payload": "value"
+        }
+      },
+      "outputs": {
+        "list": "references"
+      },
+      "with": {
+        "of": "references"
+      }
+    },
+    "addAction": {
+      "use": "character.list.add",
+      "inputs": {
+        "list": "actions"
+      },
+      "outputs": {
+        "list": "actions"
+      },
+      "with": {
+        "of": "actions"
+      }
+    },
+    "removeAction": {
+      "use": "character.list.remove",
+      "inputs": {
+        "list": "actions",
+        "id": {
+          "payload": "id"
+        }
+      },
+      "outputs": {
+        "list": "actions"
+      }
+    },
+    "topAction": {
+      "use": "character.list.top",
+      "inputs": {
+        "list": "actions",
+        "id": {
+          "payload": "id"
+        }
+      },
+      "outputs": {
+        "list": "actions"
+      }
+    },
+    "putAction": {
+      "use": "character.list.put",
+      "inputs": {
+        "list": "actions",
+        "value": {
+          "payload": "value"
+        }
+      },
+      "outputs": {
+        "list": "actions"
+      },
+      "with": {
+        "of": "actions"
+      }
+    },
+    "clear": {
+      "use": "character.replace",
+      "inputs": {
+        "uid": "uid",
+        "name": "name",
+        "references": "references",
+        "actions": "actions"
+      },
+      "with": {
+        "value": {},
+        "title": "character.action.new"
+      },
+      "outputs": {
+        "uid": "uid",
+        "name": "name",
+        "references": "references",
+        "actions": "actions"
+      }
+    }
+  },
+  "surface": {
+    "outputs": [
+      {
+        "property": "character",
+        "key": "character",
+        "label": "character.vtype.character",
+        "kind": "character",
+        "node": "editor"
+      }
+    ]
+  },
+  "layout": [
+    {
+      "control": "card",
+      "key": "editor",
+      "options": {
+        "port": {
+          "bind": "character"
+        }
+      },
+      "slots": {
+        "tools": [
+          {
+            "key": "save",
+            "icon": "presetSave",
+            "label": "character.action.save",
+            "action": "save"
+          },
+          {
+            "key": "saveAsNew",
+            "icon": "plus-lg",
+            "label": "character.action.saveAsNew",
+            "action": "saveAsNew",
+            "visible": {
+              "bind": "saved"
+            }
+          },
+          {
+            "key": "new",
+            "icon": "file-earmark",
+            "label": "character.action.new",
+            "action": "clear",
+            "visible": {
+              "bind": "filled"
+            }
+          }
+        ],
+        "body": [
+          {
+            "control": "textbox",
+            "key": "name",
+            "options": {
+              "value": {
+                "bind": "name"
+              }
+            },
+            "row": true
+          },
+          {
+            "control": "list",
+            "key": "references",
+            "options": {
+              "port": {
+                "bind": "references"
+              },
+              "add": {
+                "action": "addReference",
+                "label": "character.references.add",
+                "drop": {
+                  "kind": "character.reference",
+                  "action": "putReference"
+                }
+              }
+            },
+            "layout": [
+              {
+                "control": "card",
+                "key": "reference",
+                "each": {
+                  "bind": "references"
+                },
+                "as": "ref",
+                "options": {
+                  "label": {
+                    "bind": "ref.name"
+                  },
+                  "discard": "removeReference",
+                  "port": true
+                },
+                "slots": {
+                  "body": [
+                    {
+                      "control": "textbox",
+                      "key": "name",
+                      "options": {
+                        "value": {
+                          "bind": "ref.name"
+                        }
+                      },
+                      "row": true
+                    },
+                    {
+                      "control": "select",
+                      "key": "kind",
+                      "options": {
+                        "value": {
+                          "bind": "ref.kind"
+                        }
+                      },
+                      "row": true
+                    },
+                    {
+                      "switch": {
+                        "bind": "ref.kind"
+                      },
+                      "cases": {
+                        "text": [
+                          {
+                            "control": "texteditor",
+                            "key": "text",
+                            "options": {
+                              "value": {
+                                "bind": "ref.data"
+                              },
+                              "lines": 3
+                            }
+                          }
+                        ],
+                        "default": [
+                          {
+                            "control": "mediacard",
+                            "key": "media",
+                            "options": {
+                              "value": {
+                                "bind": "ref"
+                              },
+                              "allowCharacter": false
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "control": "list",
+            "key": "actions",
+            "options": {
+              "port": {
+                "bind": "actions"
+              },
+              "add": {
+                "action": "addAction",
+                "label": "character.action.addAction",
+                "drop": {
+                  "kind": "character.action",
+                  "action": "putAction"
+                }
+              }
+            },
+            "layout": [
+              {
+                "control": "card",
+                "key": "action",
+                "each": {
+                  "bind": "actions"
+                },
+                "as": "move",
+                "options": {
+                  "label": {
+                    "bind": "move.name"
+                  },
+                  "discard": "removeAction",
+                  "port": true
+                },
+                "slots": {
+                  "tools": [
+                    {
+                      "key": "top",
+                      "icon": "arrow-bar-up",
+                      "label": "character.action.makeDefaultAction",
+                      "action": "topAction"
+                    }
+                  ],
+                  "body": [
+                    {
+                      "control": "textbox",
+                      "key": "name",
+                      "options": {
+                        "value": {
+                          "bind": "move.name"
+                        }
+                      },
+                      "row": true
+                    },
+                    {
+                      "control": "mediacard",
+                      "key": "media",
+                      "options": {
+                        "value": {
+                          "bind": "move"
+                        },
+                        "allowCharacter": false
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

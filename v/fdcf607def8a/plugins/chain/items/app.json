@@ -1,0 +1,311 @@
+{
+  "id": "chain.app",
+  "label": "chain.item.app",
+  "icon": "diagram-3",
+  "standalone": true,
+  "permissions": [
+    "comfy:run",
+    "ollama:run",
+    "store:read",
+    "store:write",
+    "window:write"
+  ],
+  "properties": {
+    "apps": {
+      "label": "chain.prop.apps",
+      "type": "list",
+      "link": true,
+      "default": [],
+      "itemType": {
+        "kind": "surfaced",
+        "exclude": [
+          "chain.app"
+        ]
+      }
+    },
+    "blocks": {
+      "label": "chain.prop.blocks",
+      "type": "list",
+      "each": {
+        "type": "chain.block"
+      },
+      "default": []
+    },
+    "variableList": {
+      "label": "chain.prop.variableList",
+      "type": "list",
+      "each": {
+        "type": "chain.variable"
+      },
+      "default": []
+    }
+  },
+  "derived": {
+    "variables": {
+      "label": "chain.prop.variables",
+      "type": "list",
+      "each": {
+        "type": "chain.variablevalue"
+      },
+      "from": {
+        "script": "chainVariables"
+      }
+    },
+    "report": {
+      "label": "chain.state.item",
+      "type": "data",
+      "from": {
+        "script": "chainView"
+      }
+    },
+    "running": {
+      "label": "chain.action.cancel",
+      "type": "boolean",
+      "from": {
+        "script": "chainRunning"
+      }
+    },
+    "idle": {
+      "label": "chain.action.run",
+      "type": "boolean",
+      "from": {
+        "script": "chainIdle"
+      }
+    },
+    "blocked": {
+      "label": "chain.action.run",
+      "type": "boolean",
+      "from": {
+        "script": "chainBlocked"
+      }
+    }
+  },
+  "actions": {
+    "run": {
+      "use": "chain.run",
+      "inputs": {
+        "blocks": "blocks",
+        "apps": "apps",
+        "variableList": "variableList"
+      },
+      "outputs": {
+        "variableList": "variableList"
+      }
+    },
+    "cancel": {
+      "use": "chain.cancel"
+    },
+    "say": {
+      "use": "chain.say",
+      "inputs": {
+        "key": {
+          "payload": "key"
+        }
+      }
+    },
+    "open": {
+      "use": "chain.open"
+    },
+    "putBlock": {
+      "use": "chain.blocks.put",
+      "inputs": {
+        "blocks": "blocks",
+        "value": {
+          "payload": "value"
+        }
+      },
+      "outputs": {
+        "blocks": "blocks"
+      }
+    },
+    "removeBlock": {
+      "use": "chain.blocks.remove",
+      "inputs": {
+        "blocks": "blocks",
+        "id": {
+          "payload": "id"
+        }
+      },
+      "outputs": {
+        "blocks": "blocks"
+      }
+    },
+    "addVariable": {
+      "use": "chain.variables.add",
+      "inputs": {
+        "variableList": "variableList"
+      },
+      "outputs": {
+        "variableList": "variableList"
+      }
+    },
+    "removeVariable": {
+      "use": "chain.variables.remove",
+      "inputs": {
+        "variableList": "variableList",
+        "id": {
+          "payload": "id"
+        }
+      },
+      "outputs": {
+        "variableList": "variableList"
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "chain.state",
+      "key": "state"
+    },
+    {
+      "control": "section",
+      "key": "chain",
+      "options": {
+        "label": "chain.section.chain"
+      },
+      "layout": [
+        {
+          "control": "list",
+          "key": "list-chain",
+          "options": {
+            "port": {
+              "bind": "blocks"
+            },
+            "add": {
+              "action": "putBlock",
+              "label": "chain.action.addBlock",
+              "presets": true
+            }
+          },
+          "slots": {
+            "lead": [
+              {
+                "key": "run",
+                "icon": "play-fill",
+                "label": "chain.action.run",
+                "action": "run",
+                "visible": {
+                  "bind": "idle"
+                },
+                "disabled": {
+                  "bind": "blocked"
+                }
+              }
+            ],
+            "tools": [
+              {
+                "key": "cancel",
+                "icon": "stop-fill",
+                "label": "chain.action.cancel",
+                "action": "cancel",
+                "visible": {
+                  "bind": "running"
+                }
+              }
+            ]
+          },
+          "layout": [
+            {
+              "control": "card",
+              "key": "block",
+              "each": {
+                "bind": "blocks"
+              },
+              "as": "block",
+              "options": {
+                "discard": "removeBlock",
+                "port": true
+              },
+              "slots": {
+                "body": [
+                  {
+                    "control": {
+                      "fromType": {
+                        "bind": "block"
+                      }
+                    },
+                    "key": "rows"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "control": "section",
+      "key": "variables",
+      "options": {
+        "label": "chain.section.variables"
+      },
+      "layout": [
+        {
+          "control": "list",
+          "key": "variables",
+          "options": {
+            "port": {
+              "bind": "variableList"
+            },
+            "icon": "braces",
+            "add": {
+              "action": "addVariable",
+              "label": "chain.action.addVariable"
+            }
+          },
+          "layout": [
+            {
+              "control": "card",
+              "key": "variable",
+              "each": {
+                "bind": "variableList"
+              },
+              "as": "one",
+              "options": {
+                "label": {
+                  "bind": "one.name"
+                },
+                "discard": "removeVariable",
+                "port": true
+              },
+              "slots": {
+                "body": [
+                  {
+                    "control": "textbox",
+                    "key": "name",
+                    "options": {
+                      "value": {
+                        "bind": "one.name"
+                      }
+                    },
+                    "row": true
+                  },
+                  {
+                    "control": "select",
+                    "key": "type",
+                    "options": {
+                      "value": {
+                        "bind": "one.type"
+                      }
+                    },
+                    "row": true
+                  },
+                  {
+                    "control": "checkbox",
+                    "key": "keep",
+                    "options": {
+                      "value": {
+                        "bind": "one.keep"
+                      }
+                    },
+                    "row": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "core.plugins.switch",
+  "permissions": [
+    "plugins:read",
+    "plugins:write"
+  ],
+  "params": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "enabled": {
+      "type": "boolean"
+    }
+  },
+  "results": {},
+  "requires": {
+    "id": "nonEmpty"
+  }
+}

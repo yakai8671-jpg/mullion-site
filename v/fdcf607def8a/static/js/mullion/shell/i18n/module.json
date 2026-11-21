@@ -1,0 +1,19 @@
+{
+  "name": "i18n",
+  "version": "1.0.0",
+  "role": "base",
+  "deps": [
+    "server",
+    "preload"
+  ],
+  "api": [
+    "t",
+    "language",
+    "languages",
+    "translationTables",
+    "registerTranslations"
+  ],
+  "events": [],
+  "slots": [],
+  "fills": []
+}

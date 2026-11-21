@@ -1,0 +1,5 @@
+{
+  "id": "yue2.abccard",
+  "extends": "texteditor",
+  "label": "yue2.control.abccard"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "core.launch",
+  "permissions": [
+    "layout:place"
+  ],
+  "params": {
+    "id": {
+      "type": "string"
+    }
+  },
+  "results": {},
+  "requires": {
+    "id": "nonEmpty"
+  }
+}

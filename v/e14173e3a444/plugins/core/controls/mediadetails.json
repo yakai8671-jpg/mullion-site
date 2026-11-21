@@ -1,0 +1,11 @@
+{
+  "id": "mediadetails",
+  "label": "mu.control.mediadetails",
+  "script": true,
+  "why": "A media thumbnail and lines describing a value",
+  "params": {
+    "port": {
+      "type": "data"
+    }
+  }
+}

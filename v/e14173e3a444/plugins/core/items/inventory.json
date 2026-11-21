@@ -1,0 +1,120 @@
+{
+  "id": "inventory",
+  "label": "mu.item.inventory",
+  "icon": "list-ul",
+  "permissions": [
+    "items:read",
+    "layout:place"
+  ],
+  "properties": {
+    "items": {
+      "type": "list",
+      "source": "core.inventory.items",
+      "each": {
+        "type": "core.liveitem"
+      },
+      "label": "mu.section.liveItems",
+      "readonly": true
+    }
+  },
+  "actions": {
+    "show": {
+      "use": "core.reveal",
+      "inputs": {
+        "id": {
+          "payload": "id"
+        }
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "list",
+      "key": "items",
+      "options": {
+        "label": "mu.section.liveItems",
+        "icon": "list-ul",
+        "count": true,
+        "of": {
+          "bind": "items"
+        },
+        "search": [
+          "id",
+          "type"
+        ]
+      },
+      "layout": [
+        {
+          "control": "card",
+          "key": "item",
+          "each": {
+            "bind": "items"
+          },
+          "as": "entry",
+          "options": {
+            "label": {
+              "bind": "entry.id"
+            },
+            "icon": "box"
+          },
+          "slots": {
+            "lead": [
+              {
+                "key": "show",
+                "icon": "eye",
+                "label": "mu.action.reveal",
+                "title": "mu.action.reveal",
+                "action": "show",
+                "visible": {
+                  "bind": "entry.shown"
+                }
+              }
+            ],
+            "body": [
+              {
+                "control": "textbox",
+                "key": "id",
+                "options": {
+                  "value": {
+                    "bind": "entry.id"
+                  }
+                },
+                "row": true
+              },
+              {
+                "control": "textbox",
+                "key": "type",
+                "options": {
+                  "value": {
+                    "bind": "entry.type"
+                  }
+                },
+                "row": true
+              },
+              {
+                "control": "textbox",
+                "key": "windows",
+                "options": {
+                  "value": {
+                    "bind": "entry.windows"
+                  }
+                },
+                "row": true
+              },
+              {
+                "control": "textbox",
+                "key": "values",
+                "options": {
+                  "value": {
+                    "bind": "entry.values"
+                  }
+                },
+                "row": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

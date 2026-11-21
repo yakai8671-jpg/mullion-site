@@ -1,0 +1,51 @@
+{
+  "id": "jsoneditor.value",
+  "label": "jsoneditor.vtype.value",
+  "icon": "braces",
+  "fields": {
+    "key": {
+      "type": "string",
+      "label": "jsoneditor.key"
+    },
+    "kind": {
+      "type": "enum",
+      "label": "jsoneditor.field.kind",
+      "options": [
+        {
+          "value": "object",
+          "label": "jsoneditor.type.object"
+        },
+        {
+          "value": "array",
+          "label": "jsoneditor.type.array"
+        },
+        {
+          "value": "string",
+          "label": "jsoneditor.type.string"
+        },
+        {
+          "value": "number",
+          "label": "jsoneditor.type.number"
+        },
+        {
+          "value": "boolean",
+          "label": "jsoneditor.type.boolean"
+        },
+        {
+          "value": "null",
+          "label": "jsoneditor.type.null"
+        }
+      ]
+    },
+    "text": {
+      "type": "string",
+      "label": "jsoneditor.value"
+    }
+  },
+  "default": {
+    "key": "",
+    "kind": "string",
+    "text": ""
+  },
+  "defaultControl": "recordcard"
+}

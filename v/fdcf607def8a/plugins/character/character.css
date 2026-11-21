@@ -1,0 +1,29 @@
+/* Character -- the summary line, the tag chips, the sheet and the run card. */
+
+/* The four sides under the sheet, two by two; the sheet spans the row. */
+.mu-item[data-item-type="character.editor"] .mu-view-section[data-node-key="views"] > .mu-section-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.mu-item[data-item-type="character.editor"] .mu-view-section[data-node-key="views"] > .mu-section-body > [data-node-key="sheet"] {
+  grid-column: 1 / -1;
+}
+
+[data-control-name="character.editor.control"] { width: 100%; min-width: 0; }
+
+/* The preview is one expandable card with a toolbar to choose its gallery. */
+.mu-item[data-item-type="character.preview"] .mu-nodecard-items {
+  display: flex;
+  min-height: 0;
+}
+
+.mu-item[data-item-type="character.preview"] .mu-nodecard-items > .mu-control {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+

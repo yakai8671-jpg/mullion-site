@@ -1,0 +1,16 @@
+{
+  "id": "character.list.remove",
+  "params": {
+    "list": {
+      "type": "list"
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "results": {
+    "list": {
+      "type": "list"
+    }
+  }
+}

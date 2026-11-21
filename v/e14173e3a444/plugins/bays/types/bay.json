@@ -1,0 +1,58 @@
+{
+  "id": "bays.bay",
+  "label": "bays.item.manager",
+  "icon": "window-stack",
+  "identity": "id",
+  "storable": false,
+  "fields": {
+    "name": {
+      "label": "bays.prop.name",
+      "type": "string"
+    },
+    "slide": {
+      "label": "bays.action.slide",
+      "type": "enum",
+      "options": [
+        {
+          "value": "auto",
+          "label": "bays.slide.auto"
+        },
+        {
+          "value": "left",
+          "label": "bays.slide.left"
+        },
+        {
+          "value": "right",
+          "label": "bays.slide.right"
+        },
+        {
+          "value": "up",
+          "label": "bays.slide.up"
+        },
+        {
+          "value": "down",
+          "label": "bays.slide.down"
+        }
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "sashes": {
+      "type": "list",
+      "each": {
+        "type": "bays.sash"
+      }
+    },
+    "sashTiles": {
+      "type": "list",
+      "each": {
+        "type": "core.choice"
+      }
+    }
+  },
+  "defaultControl": "summary",
+  "format": {
+    "field": "title"
+  }
+}

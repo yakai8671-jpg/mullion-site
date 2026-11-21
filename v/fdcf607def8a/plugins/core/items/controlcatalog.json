@@ -1,0 +1,109 @@
+{
+  "id": "controlcatalog",
+  "label": "mu.item.controlcatalog",
+  "icon": "toggles",
+  "permissions": [
+    "props:read"
+  ],
+  "properties": {
+    "search": {
+      "type": "string",
+      "label": "mu.prop.search",
+      "control": "searchbox",
+      "default": ""
+    },
+    "valueType": {
+      "type": "string",
+      "label": "mu.prop.controlValueType",
+      "default": ""
+    },
+    "controls": {
+      "type": "list",
+      "source": "core.controls",
+      "each": {
+        "type": "catalog.entry"
+      },
+      "label": "mu.item.controlcatalog",
+      "readonly": true
+    },
+    "sampleString": {
+      "type": "string",
+      "label": "mu.sample.string",
+      "default": "hello"
+    },
+    "sampleNumber": {
+      "type": "number",
+      "label": "mu.sample.number",
+      "default": 42,
+      "min": 0,
+      "max": 100
+    },
+    "samplePercent": {
+      "type": "percent",
+      "label": "mu.sample.percent",
+      "default": 0.25
+    },
+    "sampleBoolean": {
+      "type": "boolean",
+      "label": "mu.sample.boolean",
+      "default": true
+    },
+    "sampleEnum": {
+      "type": "enum",
+      "label": "mu.sample.enum",
+      "default": "alpha",
+      "options": [
+        {
+          "value": "alpha",
+          "label": "alpha",
+          "icon": "circle"
+        },
+        {
+          "value": "beta",
+          "label": "beta",
+          "icon": "square"
+        },
+        {
+          "value": "gamma",
+          "label": "gamma",
+          "icon": "triangle"
+        }
+      ]
+    },
+    "sampleVector": {
+      "type": "vector",
+      "label": "mu.sample.vector",
+      "axes": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "default": [
+        1,
+        2,
+        3
+      ],
+      "step": 0.1
+    },
+    "sampleList": {
+      "type": "list",
+      "label": "mu.sample.list",
+      "each": {
+        "type": "entry"
+      },
+      "default": []
+    },
+    "sampleGroups": {
+      "type": "groupset",
+      "label": "mu.sample.groups",
+      "of": "prompt.part",
+      "default": []
+    },
+    "sampleRef": {
+      "type": "ref",
+      "label": "mu.sample.ref",
+      "readonly": true
+    }
+  },
+  "screen": "core.controlcatalog"
+}

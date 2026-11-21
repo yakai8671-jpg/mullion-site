@@ -1,0 +1,24 @@
+{
+  "id": "mu.profile",
+  "label": "mu.profile.vtype",
+  "icon": "person",
+  "identity": "id",
+  "port": "profile",
+  "storable": false,
+  "presetNew": false,
+  "fields": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "dir": { "type": "filepath", "label": "mu.profile.dir" },
+    "state": { "type": "string", "label": "mu.profile.state" },
+    "data": { "type": "string", "label": "mu.profile.data" },
+    "icon": { "type": "string" },
+    "active": { "type": "boolean" },
+    "default": { "type": "boolean" },
+    "managed": { "type": "boolean" },
+    "editable": { "type": "boolean" },
+    "removable": { "type": "boolean" }
+  },
+  "defaultControl": "summary",
+  "format": { "field": "name" }
+}

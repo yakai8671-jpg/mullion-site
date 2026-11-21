@@ -1,0 +1,220 @@
+{
+  "id": "input",
+  "label": "mu.item.input",
+  "icon": "input-cursor-text",
+  "permissions": [
+    "store:write"
+  ],
+  "properties": {
+    "text": {
+      "type": "string",
+      "label": "mu.prop.input.text",
+      "placeholder": "mu.placeholder.text"
+    },
+    "note": {
+      "type": "string",
+      "label": "mu.prop.input.note",
+      "placeholder": "mu.placeholder.note"
+    },
+    "count": {
+      "type": "number",
+      "label": "mu.prop.input.count",
+      "default": 3,
+      "min": 0,
+      "max": 99,
+      "step": 1
+    },
+    "ratio": {
+      "type": "number",
+      "label": "mu.prop.input.ratio",
+      "control": "slider",
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    "share": {
+      "type": "percent",
+      "label": "mu.prop.input.share",
+      "default": 0.25
+    },
+    "position": {
+      "type": "vector",
+      "label": "mu.prop.input.position",
+      "axes": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "default": [
+        0,
+        1,
+        0
+      ],
+      "step": 0.1
+    },
+    "enabled": {
+      "type": "boolean",
+      "label": "mu.prop.input.enabled",
+      "default": true
+    },
+    "spot": {
+      "type": "vector",
+      "label": "mu.prop.input.spot",
+      "axes": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "default": [
+        0,
+        0,
+        0
+      ],
+      "step": 0.1
+    },
+    "mode": {
+      "type": "enum",
+      "label": "mu.prop.input.mode",
+      "default": "alpha",
+      "options": [
+        "alpha",
+        "beta",
+        "gamma"
+      ]
+    },
+    "tint": {
+      "type": "string",
+      "label": "mu.prop.input.tint",
+      "control": "swatch",
+      "default": "#5b9dff"
+    },
+    "slots": {
+      "type": "list",
+      "label": "mu.prop.input.slots",
+      "control": "rows",
+      "default": [],
+      "each": {
+        "type": "entry"
+      }
+    },
+    "sketch": {
+      "type": "data",
+      "label": "mu.prop.input.sketch",
+      "control": "sketch",
+      "default": []
+    }
+  },
+  "actions": {
+    "clear": {
+      "use": "set",
+      "with": {
+        "sketch": []
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "section",
+      "key": "own",
+      "options": {
+        "label": "mu.section.properties"
+      },
+      "layout": [
+        {
+          "control": "props",
+          "key": "editors",
+          "options": {
+            "entries": [
+              "text",
+              "count",
+              "ratio",
+              "share",
+              "position",
+              "enabled",
+              "mode",
+              "tint",
+              "slots"
+            ]
+          }
+        },
+        {
+          "control": "card",
+          "key": "note-card",
+          "options": {
+            "label": "mu.prop.input.note",
+            "port": {
+              "bind": "note"
+            }
+          },
+          "layout": [
+            {
+              "control": "textarea",
+              "key": "note",
+              "options": {
+                "value": {
+                  "bind": "note"
+                },
+                "rows": 2
+              }
+            }
+          ]
+        },
+        {
+          "control": "card",
+          "key": "spot-card",
+          "options": {
+            "label": "mu.prop.input.spot",
+            "port": {
+              "bind": "spot"
+            }
+          },
+          "layout": [
+            {
+              "control": "preset",
+              "key": "spot",
+              "options": {
+                "value": {
+                  "bind": "spot"
+                },
+                "inner": "vector"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "control": "section",
+      "key": "sketch",
+      "options": {
+        "label": "mu.section.sketch"
+      },
+      "layout": [
+        {
+          "control": "sketch",
+          "key": "canvas",
+          "options": {
+            "value": {
+              "bind": "sketch"
+            }
+          }
+        },
+        {
+          "control": "buttonrow",
+          "key": "tools",
+          "options": {
+            "buttons": [
+              {
+                "key": "clear",
+                "label": "mu.action.clearSketch",
+                "title": "mu.action.clearSketchTitle",
+                "action": "clear"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

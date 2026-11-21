@@ -1,0 +1,16 @@
+{
+  "id": "propgroup.viewput",
+  "permissions": [],
+  "params": {
+    "app": {
+      "type": "ref"
+    },
+    "value": {
+      "type": "data"
+    },
+    "kind": {
+      "type": "string"
+    }
+  },
+  "results": {}
+}

@@ -1,0 +1,37 @@
+{
+  "id": "listof",
+  "label": "mu.control.listof",
+  "script": true,
+  "nestedNodes": true,
+  "why": "A list card whose entries use their own controls",
+  "needs": [
+    "items",
+    "set"
+  ],
+  "params": {
+    "itemId": {
+      "type": "string"
+    },
+    "port": {
+      "type": "data"
+    },
+    "empty": {
+      "type": "string"
+    },
+    "rowPorts": {
+      "type": "data"
+    },
+    "onDiscard": {
+      "type": "data"
+    },
+    "onKeep": {
+      "type": "data"
+    },
+    "onLoad": {
+      "type": "data"
+    },
+    "load": {
+      "type": "boolean"
+    }
+  }
+}

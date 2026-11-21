@@ -1,0 +1,759 @@
+{
+  "id": "yue2.scoreEditor",
+  "label": "yue2.item.scoreEditor",
+  "icon": "bar-chart-steps",
+  "standalone": true,
+  "properties": {
+    "parts": {
+      "label": "yue2.prop.parts",
+      "type": "list",
+      "each": {
+        "type": "yue2.part"
+      },
+      "default": []
+    },
+    "header": {
+      "label": "yue2.prop.abcHeader",
+      "type": "string",
+      "default": ""
+    },
+    "part": {
+      "label": "yue2.prop.part",
+      "type": "string",
+      "default": ""
+    },
+    "showVocal": {
+      "label": "yue2.roll.showVocal",
+      "type": "boolean",
+      "default": true
+    },
+    "showIns": {
+      "label": "yue2.roll.showIns",
+      "type": "boolean",
+      "default": true
+    },
+    "showChords": {
+      "label": "yue2.roll.layerChords",
+      "type": "boolean",
+      "default": true
+    },
+    "zoom": {
+      "label": "yue2.roll.zoom",
+      "type": "number",
+      "min": 40,
+      "max": 340,
+      "step": 10,
+      "default": 100
+    },
+    "selected": {
+      "label": "yue2.roll.selected",
+      "type": "data",
+      "default": null
+    },
+    "position": {
+      "label": "yue2.roll.position",
+      "type": "number",
+      "min": 0,
+      "default": 0
+    }
+  },
+  "layout": [
+    {
+      "control": "card",
+      "key": "roll",
+      "options": {
+        "label": "yue2.control.roll"
+      },
+      "slots": {
+        "body": [
+          {
+            "control": "yue2.roll",
+            "key": "canvas",
+            "options": {
+              "itemId": {
+                "item": "id"
+              },
+              "text": {
+                "bind": "scoreText"
+              },
+              "ctx": {
+                "bind": "scoreContext"
+              },
+              "layers": {
+                "bind": "rollLayerList"
+              },
+              "zoom": {
+                "bind": "zoom"
+              },
+              "selected": {
+                "bind": "selected"
+              },
+              "position": {
+                "bind": "position"
+              },
+              "onEdit": "edit"
+            }
+          }
+        ],
+        "bars": [
+          [
+            {
+              "control": "bar",
+              "key": "layers",
+              "layout": [
+                {
+                  "control": "checkbox",
+                  "key": "showVocal",
+                  "options": {
+                    "value": {
+                      "bind": "showVocal"
+                    },
+                    "text": "yue2.roll.showVocal"
+                  }
+                },
+                {
+                  "control": "checkbox",
+                  "key": "showIns",
+                  "options": {
+                    "value": {
+                      "bind": "showIns"
+                    },
+                    "text": "yue2.roll.showIns"
+                  }
+                },
+                {
+                  "control": "checkbox",
+                  "key": "showChords",
+                  "options": {
+                    "value": {
+                      "bind": "showChords"
+                    },
+                    "text": "yue2.roll.layerChords"
+                  }
+                }
+              ]
+            },
+            {
+              "control": "toolbuttons",
+              "key": "transport",
+              "options": {
+                "buttons": [
+                  {
+                    "key": "partBack",
+                    "label": "yue2.roll.prevPart",
+                    "title": {
+                      "bind": "rollBackTitle"
+                    },
+                    "icon": "skip-backward-fill",
+                    "action": "partBack",
+                    "disabled": {
+                      "bind": "rollBackOff"
+                    }
+                  },
+                  {
+                    "key": "prevBar",
+                    "label": "yue2.roll.prevBar",
+                    "icon": "skip-start-fill",
+                    "action": "prevBar",
+                    "disabled": {
+                      "bind": "rollPrevBarOff"
+                    }
+                  },
+                  {
+                    "key": "play",
+                    "label": "yue2.abc.play",
+                    "title": {
+                      "bind": "rollPlayTitle"
+                    },
+                    "icon": "play-fill",
+                    "action": "play",
+                    "disabled": {
+                      "bind": "rollPlayOff"
+                    }
+                  },
+                  {
+                    "key": "stop",
+                    "label": "yue2.abc.stop",
+                    "icon": "stop-fill",
+                    "action": {
+                      "cancel": "play"
+                    }
+                  },
+                  {
+                    "key": "nextBar",
+                    "label": "yue2.roll.nextBar",
+                    "icon": "skip-end-fill",
+                    "action": "nextBar",
+                    "disabled": {
+                      "bind": "rollNextBarOff"
+                    }
+                  },
+                  {
+                    "key": "partNext",
+                    "label": "yue2.roll.nextPart",
+                    "icon": "skip-forward-fill",
+                    "action": "partNext",
+                    "disabled": {
+                      "bind": "rollNextPartOff"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "control": "toolbuttons",
+              "key": "measure",
+              "options": {
+                "buttons": [
+                  {
+                    "key": "measureAdd",
+                    "label": "yue2.roll.measureAddTitle",
+                    "icon": "plus-lg",
+                    "action": "measureAdd"
+                  },
+                  {
+                    "key": "measureDelete",
+                    "label": "yue2.roll.measureDelTitle",
+                    "icon": "trash",
+                    "action": "measureDelete",
+                    "disabled": {
+                      "bind": "rollNoMeasure"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "control": "toolbuttons",
+              "key": "zoom",
+              "options": {
+                "buttons": [
+                  {
+                    "key": "zoomOut",
+                    "label": "yue2.roll.zoomOut",
+                    "icon": "zoom-out",
+                    "action": "zoomOut",
+                    "disabled": {
+                      "bind": "rollZoomOutOff"
+                    }
+                  },
+                  {
+                    "key": "zoomIn",
+                    "label": "yue2.roll.zoomIn",
+                    "icon": "zoom-in",
+                    "action": "zoomIn",
+                    "disabled": {
+                      "bind": "rollZoomInOff"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          [
+            {
+              "control": "toolbuttons",
+              "key": "prevNote",
+              "options": {
+                "buttons": [
+                  {
+                    "key": "prevNote",
+                    "label": "yue2.roll.prevNote",
+                    "icon": "skip-start-fill",
+                    "action": "prevNote",
+                    "disabled": {
+                      "bind": "rollPrevNoteOff"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "control": "recordcard",
+              "key": "note",
+              "visible": {
+                "bind": "rollNoteShown"
+              },
+              "options": {
+                "value": {
+                  "bind": "selectedNote"
+                },
+                "options": {
+                  "bind": "rollLengths"
+                },
+                "empty": "yue2.roll.noSelection",
+                "emptyLabel": "yue2.roll.selected",
+                "removeTitle": "yue2.roll.remove",
+                "onRemove": "remove"
+              }
+            },
+            {
+              "control": "recordcard",
+              "key": "chord",
+              "visible": {
+                "bind": "rollChordShown"
+              },
+              "options": {
+                "value": {
+                  "bind": "selectedChord"
+                },
+                "lead": {
+                  "bind": "rollChordLead"
+                },
+                "removeTitle": "yue2.roll.remove",
+                "onRemove": "remove"
+              }
+            },
+            {
+              "control": "toolbuttons",
+              "key": "nextNote",
+              "options": {
+                "buttons": [
+                  {
+                    "key": "nextNote",
+                    "label": "yue2.roll.nextNote",
+                    "icon": "skip-end-fill",
+                    "action": "nextNote",
+                    "disabled": {
+                      "bind": "rollNextNoteOff"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "derived": {
+    "scoreText": {
+      "type": "string",
+      "label": "yue2.prop.abc",
+      "from": {
+        "script": "scoreText"
+      }
+    },
+    "scoreContext": {
+      "type": "data",
+      "label": "yue2.prop.abcHeader",
+      "from": {
+        "script": "scoreContext"
+      }
+    },
+    "scoreParts": {
+      "type": "data",
+      "label": "yue2.prop.parts",
+      "from": {
+        "script": "scoreParts"
+      }
+    },
+    "scorePart": {
+      "type": "string",
+      "label": "yue2.prop.part",
+      "from": {
+        "script": "scorePart"
+      }
+    },
+    "rollId": {
+      "type": "string",
+      "label": "yue2.control.roll",
+      "from": {
+        "script": "rollId"
+      }
+    },
+    "selectedNote": {
+      "type": "yue2.note",
+      "label": "yue2.roll.noteCard",
+      "from": {
+        "script": "selectedNote"
+      },
+      "writable": true
+    },
+    "selectedChord": {
+      "type": "yue2.chord",
+      "label": "yue2.roll.noteCard",
+      "from": {
+        "script": "selectedChord"
+      },
+      "writable": true
+    },
+    "rollNoteShown": {
+      "type": "boolean",
+      "label": "yue2.roll.noteCard",
+      "from": {
+        "script": "rollNoteShown"
+      }
+    },
+    "rollChordShown": {
+      "type": "boolean",
+      "label": "yue2.roll.noteCard",
+      "from": {
+        "script": "rollChordShown"
+      }
+    },
+    "rollBackTitle": {
+      "type": "string",
+      "label": "yue2.roll.prevPart",
+      "from": {
+        "script": "rollBackTitle"
+      }
+    },
+    "rollBackOff": {
+      "type": "boolean",
+      "label": "yue2.roll.prevPart",
+      "from": {
+        "script": "rollBackOff"
+      }
+    },
+    "rollPrevBarOff": {
+      "type": "boolean",
+      "label": "yue2.roll.prevBar",
+      "from": {
+        "script": "rollPrevBarOff"
+      }
+    },
+    "rollNextBarOff": {
+      "type": "boolean",
+      "label": "yue2.roll.nextBar",
+      "from": {
+        "script": "rollNextBarOff"
+      }
+    },
+    "rollNextPartOff": {
+      "type": "boolean",
+      "label": "yue2.roll.nextPart",
+      "from": {
+        "script": "rollNextPartOff"
+      }
+    },
+    "rollPrevNoteOff": {
+      "type": "boolean",
+      "label": "yue2.roll.prevNote",
+      "from": {
+        "script": "rollPrevNoteOff"
+      }
+    },
+    "rollNextNoteOff": {
+      "type": "boolean",
+      "label": "yue2.roll.nextNote",
+      "from": {
+        "script": "rollNextNoteOff"
+      }
+    },
+    "rollPlayTitle": {
+      "type": "string",
+      "label": "yue2.abc.play",
+      "from": {
+        "script": "rollPlayTitle"
+      }
+    },
+    "rollPlayOff": {
+      "type": "boolean",
+      "label": "yue2.abc.play",
+      "from": {
+        "script": "rollPlayOff"
+      }
+    },
+    "rollNoMeasure": {
+      "type": "boolean",
+      "label": "yue2.roll.measureDelTitle",
+      "from": {
+        "script": "rollNoMeasure"
+      }
+    },
+    "rollLayerList": {
+      "type": "data",
+      "label": "yue2.roll.layers",
+      "from": {
+        "script": "rollLayerList"
+      }
+    },
+    "rollZoomOutOff": {
+      "type": "boolean",
+      "label": "yue2.roll.zoomOut",
+      "from": {
+        "script": "rollZoomOutOff"
+      }
+    },
+    "rollZoomInOff": {
+      "type": "boolean",
+      "label": "yue2.roll.zoomIn",
+      "from": {
+        "script": "rollZoomInOff"
+      }
+    },
+    "rollLengths": {
+      "type": "data",
+      "label": "yue2.roll.length",
+      "from": {
+        "script": "rollLengths"
+      }
+    },
+    "rollChordLead": {
+      "type": "data",
+      "label": "yue2.roll.layer",
+      "from": {
+        "script": "rollChordLead"
+      }
+    }
+  },
+  "actions": {
+    "change": {
+      "use": "yue2.score.change",
+      "inputs": {
+        "parts": "parts",
+        "part": "scorePart",
+        "text": {
+          "payload": "value"
+        }
+      },
+      "outputs": {
+        "parts": "parts"
+      }
+    },
+    "select": {
+      "use": "yue2.score.part",
+      "inputs": {
+        "part": {
+          "payload": "value"
+        }
+      },
+      "outputs": {
+        "part": "part"
+      }
+    },
+    "edit": {
+      "use": "yue2.roll.edit",
+      "inputs": {
+        "parts": "parts",
+        "part": "scorePart",
+        "edit": {
+          "payload": "value"
+        }
+      },
+      "outputs": [
+        "parts",
+        "selected",
+        "position",
+        "zoom"
+      ]
+    },
+    "partBack": {
+      "use": "yue2.roll.step",
+      "inputs": [
+        "parts",
+        "part",
+        "header",
+        "selected",
+        "position",
+        "showVocal",
+        "showIns",
+        "showChords"
+      ],
+      "with": {
+        "by": "part",
+        "direction": -1
+      },
+      "outputs": [
+        "part",
+        "selected",
+        "position"
+      ]
+    },
+    "partNext": {
+      "use": "yue2.roll.step",
+      "inputs": [
+        "parts",
+        "part",
+        "header",
+        "selected",
+        "position",
+        "showVocal",
+        "showIns",
+        "showChords"
+      ],
+      "with": {
+        "by": "part",
+        "direction": 1
+      },
+      "outputs": [
+        "part",
+        "selected",
+        "position"
+      ]
+    },
+    "prevBar": {
+      "use": "yue2.roll.step",
+      "inputs": [
+        "parts",
+        "part",
+        "header",
+        "selected",
+        "position",
+        "showVocal",
+        "showIns",
+        "showChords"
+      ],
+      "with": {
+        "by": "bar",
+        "direction": -1
+      },
+      "outputs": [
+        "part",
+        "selected",
+        "position"
+      ]
+    },
+    "nextBar": {
+      "use": "yue2.roll.step",
+      "inputs": [
+        "parts",
+        "part",
+        "header",
+        "selected",
+        "position",
+        "showVocal",
+        "showIns",
+        "showChords"
+      ],
+      "with": {
+        "by": "bar",
+        "direction": 1
+      },
+      "outputs": [
+        "part",
+        "selected",
+        "position"
+      ]
+    },
+    "prevNote": {
+      "use": "yue2.roll.step",
+      "inputs": [
+        "parts",
+        "part",
+        "header",
+        "selected",
+        "position",
+        "showVocal",
+        "showIns",
+        "showChords"
+      ],
+      "with": {
+        "by": "note",
+        "direction": -1
+      },
+      "outputs": [
+        "part",
+        "selected",
+        "position"
+      ]
+    },
+    "nextNote": {
+      "use": "yue2.roll.step",
+      "inputs": [
+        "parts",
+        "part",
+        "header",
+        "selected",
+        "position",
+        "showVocal",
+        "showIns",
+        "showChords"
+      ],
+      "with": {
+        "by": "note",
+        "direction": 1
+      },
+      "outputs": [
+        "part",
+        "selected",
+        "position"
+      ]
+    },
+    "remove": {
+      "use": "yue2.roll.remove",
+      "inputs": [
+        "parts",
+        "part",
+        "header",
+        "selected"
+      ],
+      "outputs": [
+        "parts",
+        "selected"
+      ]
+    },
+    "measureAdd": {
+      "use": "yue2.roll.measure",
+      "inputs": [
+        "parts",
+        "part",
+        "header",
+        "position"
+      ],
+      "with": {
+        "op": "add"
+      },
+      "outputs": [
+        "parts",
+        "selected",
+        "position"
+      ]
+    },
+    "measureDelete": {
+      "use": "yue2.roll.measure",
+      "inputs": [
+        "parts",
+        "part",
+        "header",
+        "position"
+      ],
+      "with": {
+        "op": "delete"
+      },
+      "outputs": [
+        "parts",
+        "selected",
+        "position"
+      ]
+    },
+    "play": {
+      "use": "yue2.roll.play",
+      "inputs": {
+        "id": "rollId",
+        "parts": "parts",
+        "part": "part",
+        "header": "header",
+        "position": "position",
+        "showVocal": "showVocal",
+        "showIns": "showIns",
+        "showChords": "showChords"
+      }
+    },
+    "zoomIn": {
+      "use": "yue2.roll.zoom",
+      "inputs": [
+        "zoom"
+      ],
+      "with": {
+        "direction": 1
+      },
+      "outputs": [
+        "zoom"
+      ]
+    },
+    "zoomOut": {
+      "use": "yue2.roll.zoom",
+      "inputs": [
+        "zoom"
+      ],
+      "with": {
+        "direction": -1
+      },
+      "outputs": [
+        "zoom"
+      ]
+    }
+  }
+}

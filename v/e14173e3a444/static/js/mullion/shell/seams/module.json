@@ -1,0 +1,23 @@
+{
+  "name": "seams",
+  "version": "2.0.0",
+  "role": "data",
+  "deps": [
+    "layout"
+  ],
+  "api": [
+    "CUT_EPS",
+    "fullCuts",
+    "seamSegments",
+    "edgeFrames",
+    "splitAt",
+    "isolateSegment",
+    "swapNode",
+    "ancestorsOf",
+    "ratioAt",
+    "snapRatio"
+  ],
+  "events": [],
+  "slots": [],
+  "fills": []
+}

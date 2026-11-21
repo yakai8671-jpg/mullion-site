@@ -1,0 +1,10 @@
+{
+  "id": "tagdict.ready",
+  "label": "tagdict.item.viewer",
+  "type": "boolean",
+  "permissions": [
+    "tagdict:read"
+  ],
+  "script": "tagdict.ready",
+  "refreshMs": 0
+}

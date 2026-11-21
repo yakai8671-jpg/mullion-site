@@ -1,0 +1,22 @@
+{
+  "id": "chain.blocks.remove",
+  "params": {
+    "blocks": {
+      "type": "list",
+      "each": {
+        "type": "chain.block"
+      }
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "results": {
+    "blocks": {
+      "type": "list",
+      "each": {
+        "type": "chain.block"
+      }
+    }
+  }
+}

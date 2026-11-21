@@ -1,0 +1,10 @@
+{
+  "id": "reddi2ch.facts",
+  "label": "reddi2ch.section.state",
+  "type": "data",
+  "permissions": [
+    "reddit:read"
+  ],
+  "script": "reddi2ch.facts",
+  "refreshMs": 0
+}

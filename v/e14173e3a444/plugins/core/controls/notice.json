@@ -1,0 +1,17 @@
+{
+  "id": "notice",
+  "label": "mu.control.notice",
+  "script": true,
+  "standalone": true,
+  "why": "A short status or error message",
+  "params": {
+    "text": {
+      "type": "string",
+      "bind": "read"
+    },
+    "error": {
+      "type": "boolean",
+      "bind": "read"
+    }
+  }
+}

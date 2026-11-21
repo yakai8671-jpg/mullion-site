@@ -1,0 +1,17 @@
+{
+  "id": "mediacard",
+  "label": "mu.control.mediacard",
+  "script": true,
+  "why": "An editable media value with upload and picker tools",
+  "needs": [
+    "mediaEditor"
+  ],
+  "params": {
+    "allowCharacter": {
+      "type": "boolean"
+    },
+    "port": {
+      "type": "data"
+    }
+  }
+}

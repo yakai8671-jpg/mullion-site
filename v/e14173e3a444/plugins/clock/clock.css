@@ -1,0 +1,25 @@
+/* The clock's own face. Loaded by the shell because the manifest names it,
+   which is also the proof that plugin stylesheets arrive at all.
+
+   The window is the clock: it fills the window, and the face is drawn on the
+   shell's canvas, sized by the room there is. */
+.mu-body[data-item-type="clock.face"] {
+  overflow: hidden;
+}
+
+.mu-item[data-item-type="clock.face"] {
+  height: 100%;
+}
+
+.mu-item[data-item-type="clock.face"] > .mu-item-body,
+.mu-item[data-item-type="clock.face"] > .mu-item-body > :is(.mu-control, .mu-widget):last-child {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* The face is a drawing on the shell's canvas (face.js): it takes the window's room. */
+.mu-item[data-item-type="clock.face"] .mu-canvas {
+  flex: 1;
+}

@@ -1,0 +1,29 @@
+{
+  "id": "prompt.part",
+  "label": "prompt.vtype.part",
+  "icon": "tag",
+  "groups": {
+    "label": "prompt.field.category"
+  },
+  "fields": {
+    "name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "prompt.category"
+    },
+    "tags": {
+      "type": "list",
+      "each": {
+        "type": "prompt.tag"
+      }
+    }
+  },
+  "defaultControl": "taggedrecord",
+  "defaults": {
+    "namePlaceholder": "prompt.placeholder.partName",
+    "categoryPlaceholder": "prompt.placeholder.category",
+    "tagPlaceholder": "prompt.placeholder.tag",
+    "removeLabel": "prompt.action.dropTag"
+  }
+}

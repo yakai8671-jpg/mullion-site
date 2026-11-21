@@ -1,0 +1,13 @@
+{
+  "id": "propgroup.viewremove",
+  "permissions": [],
+  "params": {
+    "app": {
+      "type": "ref"
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "results": {}
+}

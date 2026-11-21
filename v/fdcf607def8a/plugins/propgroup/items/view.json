@@ -1,0 +1,215 @@
+{
+  "id": "propgroup.view",
+  "label": "propgroup.item.view",
+  "icon": "collection",
+  "permissions": [
+    "window:write"
+  ],
+  "properties": {
+    "app": {
+      "label": "propgroup.prop.app",
+      "type": "ref",
+      "itemType": "propgroup.app",
+      "link": true
+    }
+  },
+  "derived": {
+    "shown": {
+      "label": "propgroup.prop.child",
+      "type": "propgroup",
+      "writable": true,
+      "from": {
+        "script": "viewGroup"
+      }
+    },
+    "gone": {
+      "label": "propgroup.prop.app",
+      "type": "boolean",
+      "from": {
+        "script": "viewAppGone"
+      }
+    },
+    "hasGroup": {
+      "label": "propgroup.item.group",
+      "type": "boolean",
+      "from": {
+        "script": "viewHasGroup"
+      }
+    },
+    "noGroup": {
+      "label": "propgroup.item.group",
+      "type": "boolean",
+      "from": {
+        "script": "viewNoGroup"
+      }
+    },
+    "empty": {
+      "label": "propgroup.field.entryList",
+      "type": "boolean",
+      "from": {
+        "script": "viewEmpty"
+      }
+    }
+  },
+  "actions": {
+    "set": {
+      "use": "propgroup.viewset",
+      "inputs": {
+        "app": "app",
+        "value": {
+          "payload": "value"
+        }
+      }
+    },
+    "clear": {
+      "use": "propgroup.viewclear",
+      "inputs": {
+        "app": "app"
+      }
+    },
+    "openAdd": {
+      "use": "propgroup.viewadd",
+      "inputs": {
+        "app": "app"
+      }
+    },
+    "put": {
+      "use": "propgroup.viewput",
+      "inputs": {
+        "app": "app",
+        "value": {
+          "payload": "value"
+        },
+        "kind": {
+          "payload": "kind"
+        }
+      }
+    },
+    "remove": {
+      "use": "propgroup.viewremove",
+      "inputs": {
+        "app": "app",
+        "id": {
+          "payload": "id"
+        }
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "section",
+      "key": "gone",
+      "visible": {
+        "bind": "gone"
+      },
+      "options": {
+        "label": "propgroup.item.group",
+        "hint": "propgroup.value.appGone"
+      },
+      "layout": []
+    },
+    {
+      "control": "card",
+      "key": "guide",
+      "visible": {
+        "bind": "noGroup"
+      },
+      "options": {
+        "label": "propgroup.item.group",
+        "icon": "collection",
+        "empty": "mu.preview.empty"
+      }
+    },
+    {
+      "control": "card",
+      "key": "group",
+      "visible": {
+        "bind": "hasGroup"
+      },
+      "options": {
+        "label": {
+          "bind": "shown.name"
+        },
+        "icon": "collection",
+        "port": {
+          "bind": "shown"
+        },
+        "discard": "clear"
+      },
+      "slots": {
+        "lead": [
+          {
+            "key": "add",
+            "icon": "plus-lg",
+            "label": "propgroup.action.addEntry",
+            "action": "openAdd"
+          }
+        ],
+        "body": [
+          {
+            "control": "list",
+            "key": "entries",
+            "options": {
+              "port": {
+                "bind": "shown.entries"
+              },
+              "icon": "collection"
+            },
+            "layout": [
+              {
+                "control": "card",
+                "key": "entry",
+                "each": {
+                  "bind": "shown.entries"
+                },
+                "as": "entry",
+                "options": {
+                  "label": {
+                    "bind": "entry.name"
+                  },
+                  "icon": "collection",
+                  "discard": "remove",
+                  "port": true
+                },
+                "slots": {
+                  "body": [
+                    {
+                      "control": "textbox",
+                      "key": "name",
+                      "options": {
+                        "value": {
+                          "bind": "entry.name"
+                        }
+                      },
+                      "row": true
+                    },
+                    {
+                      "control": "valuecard",
+                      "key": "value",
+                      "options": {
+                        "value": {
+                          "bind": "entry"
+                        },
+                        "bare": true
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "control": "dropzone",
+                "key": "zone",
+                "options": {
+                  "empty": {
+                    "bind": "empty"
+                  },
+                  "put": "put"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

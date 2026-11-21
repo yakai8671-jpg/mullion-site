@@ -1,0 +1,33 @@
+/* Workflows' own styling. Every colour and measurement is a token, so a
+ * skin reaches these rules without knowing they exist. */
+
+/* One shape for what a run takes in and gives back: a card, its header
+   along the top -- what to do with the thing on the left, how to look at it
+   on the right -- and the thing itself underneath. A picture, a prompt and
+   an answer are three things to hold and one thing to read. */
+.workflow-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-inline: var(--space-1);
+}
+
+/* Pushes the toggles to the far end: what to do with the thing on one
+   side, how to look at it on the other. */
+.workflow-card-gap {
+  flex: 1 1 auto;
+}
+
+.workflow-card-label {
+  position: absolute;
+  left: 50%;
+  max-width: 45%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.workflow-card-head {
+  position: relative;
+}
+

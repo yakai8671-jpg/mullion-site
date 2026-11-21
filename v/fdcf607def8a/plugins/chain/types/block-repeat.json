@@ -1,0 +1,16 @@
+{
+  "id": "chain.block.repeat",
+  "label": "chain.kind.repeat",
+  "icon": "arrow-repeat",
+  "storable": false,
+  "presetNew": false,
+  "defaultControl": "summary",
+  "default": {
+    "id": "",
+    "kind": "repeat",
+    "pair": "",
+    "mode": "times",
+    "count": 3,
+    "source": ""
+  }
+}

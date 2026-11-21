@@ -1,0 +1,6 @@
+{
+  "id": "processes.kill",
+  "permissions": ["processes:read", "processes:write"],
+  "params": { "pid": { "type": "number" }, "name": { "type": "string" }, "tree": { "type": "boolean" } },
+  "results": {}
+}

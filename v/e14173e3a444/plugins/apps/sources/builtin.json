@@ -1,0 +1,13 @@
+{
+  "id": "apps.builtin",
+  "label": "apps.section.builtin",
+  "type": "list",
+  "each": {
+    "type": "apps.app"
+  },
+  "permissions": [
+    "apps:read"
+  ],
+  "script": "apps.builtin",
+  "refreshMs": 0
+}

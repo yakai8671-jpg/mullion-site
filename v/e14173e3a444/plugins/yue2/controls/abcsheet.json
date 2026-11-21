@@ -1,0 +1,10 @@
+{
+  "id": "yue2.abcsheet",
+  "extends": "document",
+  "label": "yue2.control.abcsheet",
+  "script": true,
+  "why": "An ABC song plan drawn as a score by abcjs, a staff line at a time, the notes sounding marked as it plays",
+  "params": {
+    "card": { "type": "string" }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "character.list.add",
+  "params": {
+    "list": {
+      "type": "list"
+    },
+    "of": {
+      "type": "string"
+    }
+  },
+  "results": {
+    "list": {
+      "type": "list"
+    }
+  }
+}

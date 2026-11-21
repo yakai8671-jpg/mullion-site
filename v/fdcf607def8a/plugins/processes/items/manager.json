@@ -1,0 +1,26 @@
+{
+  "id": "processes.manager",
+  "label": "processes.item",
+  "standalone": true,
+  "icon": "cpu",
+  "permissions": [
+    "processes:read",
+    "processes:write"
+  ],
+  "properties": {
+    "query": { "label": "processes.prop.query", "type": "string", "default": "", "placeholder": "processes.placeholder.query" },
+    "port": { "label": "processes.prop.port", "type": "string", "default": "", "placeholder": "processes.placeholder.port" },
+    "listening": { "label": "processes.prop.listening", "type": "boolean", "default": false }
+  },
+  "actions": {
+    "kill": {
+      "use": "processes.kill",
+      "inputs": {
+        "pid": { "payload": "pid" },
+        "name": { "payload": "name" },
+        "tree": { "payload": "tree" }
+      }
+    }
+  },
+  "screen": "processes.manager"
+}
