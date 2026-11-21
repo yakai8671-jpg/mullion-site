@@ -1,8 +1,0 @@
-{
-  "id": "terminal.shell",
-  "label": "terminal.field.shell",
-  "type": "string",
-  "permissions": ["shell:exec"],
-  "script": "terminal.shell",
-  "refreshMs": 0
-}
