@@ -1,0 +1,26 @@
+{
+  "id": "chain.block",
+  "label": "chain.vtype.block",
+  "icon": "diagram-2",
+  "port": "chainref",
+  "portAccepts": [],
+  "identity": "id",
+  "sample": {
+    "default": {
+      "id": "b0",
+      "kind": "run",
+      "pair": ""
+    }
+  },
+  "defaultControl": "summary",
+  "groups": {
+    "label": "chain.field.kind"
+  },
+  "list": {},
+  "preset": {
+    "list": {
+      "label": "chain.vtype.blocks",
+      "icon": "diagram-3"
+    }
+  }
+}

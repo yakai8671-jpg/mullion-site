@@ -1,0 +1,9 @@
+{
+  "id": "core.presetlist.counts",
+  "label": "mu.item.presetlist",
+  "type": "data",
+  "permissions": [
+    "store:read"
+  ],
+  "script": "core.presetlist.counts"
+}

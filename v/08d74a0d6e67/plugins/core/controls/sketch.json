@@ -1,0 +1,12 @@
+{
+  "id": "sketch",
+  "label": "mu.control.sketch",
+  "script": true,
+  "why": "a pad drawn on with the pointer; it owns its canvas",
+  "needs": [
+    "get",
+    "set"
+  ],
+  "widget": true,
+  "params": {}
+}

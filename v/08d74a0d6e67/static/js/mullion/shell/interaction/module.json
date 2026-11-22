@@ -1,0 +1,100 @@
+{
+  "name": "interaction",
+  "version": "2.3.0",
+  "role": "app",
+  "deps": [
+    "apps",
+    "layout",
+    "bays",
+    "presentation",
+    "registry",
+    "items",
+    "seams",
+    "operations",
+    "grants",
+    "shares",
+    "ports",
+    "clipboard",
+    "hotkeys",
+    "server",
+    "carry",
+    "library"
+  ],
+  "api": [
+    "windowActions",
+    "bayActions",
+    "screenActions",
+    "seamActions",
+    "layoutActions",
+    "portActions",
+    "appActions",
+    "windowTools"
+  ],
+  "members": {
+    "screenActions": [
+      "prepareGrantScreen",
+      "prepareScreen",
+      "pushScreen",
+      "popScreen",
+      "backTo",
+      "detachTop",
+      "openFolded",
+      "prepareOwnScreen",
+      "openOnTop",
+      "unfoldWindowOf"
+    ],
+    "seamActions": [
+      "prepareMeasuredSeam",
+      "rewriteSeam",
+      "beginBarBalance",
+      "beginSplitResize",
+      "directionalExpand",
+      "lineThrough",
+      "wholeBand",
+      "closedAround"
+    ],
+    "layoutActions": [
+      "settle",
+      "settleLinks",
+      "redrawLayout",
+      "keepLayout",
+      "recordStep",
+      "saveSoon",
+      "newLayout",
+      "addToRoom",
+      "openLayoutText",
+      "undo",
+      "redo",
+      "preparePlacement"
+    ],
+    "portActions": [
+      "followActions",
+      "badgeActions",
+      "ROOT_PRESET",
+      "sharePicked",
+      "chooseLink",
+      "linkCarried",
+      "unlinkIfLinked",
+      "carriedValue",
+      "carriedFacts",
+      "portOffers",
+      "windowLinkOffers",
+      "copyText"
+    ],
+    "appActions": [
+      "orderAppFrames",
+      "appHotkey",
+      "hotkeyAction",
+      "bodyProbes",
+      "fetchPicture"
+    ],
+    "windowTools": [
+      "hiddenTools",
+      "titleTools",
+      "toolShown"
+    ]
+  },
+  "events": [],
+  "slots": [],
+  "fills": []
+}

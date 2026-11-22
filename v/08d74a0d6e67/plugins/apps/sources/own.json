@@ -1,0 +1,13 @@
+{
+  "id": "apps.own",
+  "label": "apps.section.own",
+  "type": "list",
+  "each": {
+    "type": "apps.app"
+  },
+  "permissions": [
+    "apps:read"
+  ],
+  "script": "apps.own",
+  "refreshMs": 0
+}

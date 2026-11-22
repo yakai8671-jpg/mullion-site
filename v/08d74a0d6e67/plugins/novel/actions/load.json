@@ -1,0 +1,22 @@
+{
+  "id": "novel.load",
+  "permissions": [
+    "kobold:run",
+    "services:read",
+    "services:write"
+  ],
+  "params": {
+    "model": {
+      "type": "string"
+    },
+    "gpuLayers": {
+      "type": "number"
+    },
+    "contextSize": {
+      "type": "enum"
+    }
+  },
+  "results": {},
+  "concurrency": "ignore",
+  "cancellable": true
+}

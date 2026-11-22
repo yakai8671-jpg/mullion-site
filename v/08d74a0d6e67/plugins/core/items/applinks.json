@@ -1,0 +1,10 @@
+{
+  "id": "applinks",
+  "label": "mu.item.applinks",
+  "icon": "link-45deg",
+  "permissions": ["apps:read", "apps:write", "window:write"],
+  "properties": {
+    "host": { "type": "string", "label": "mu.field.host", "default": "" }
+  },
+  "screen": "core.applinks"
+}

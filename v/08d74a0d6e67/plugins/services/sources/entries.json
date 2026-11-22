@@ -1,0 +1,13 @@
+{
+  "id": "services.entries",
+  "label": "services.section.all",
+  "type": "list",
+  "each": {
+    "type": "services.program"
+  },
+  "permissions": [
+    "services:read"
+  ],
+  "script": "services.entries",
+  "refreshMs": 0
+}

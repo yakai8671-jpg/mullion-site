@@ -1,0 +1,8 @@
+{
+  "id": "core.profiles",
+  "label": "mu.profile.vtypes",
+  "type": "list",
+  "each": { "type": "mu.profile" },
+  "permissions": ["app:control"],
+  "script": "core.profiles"
+}

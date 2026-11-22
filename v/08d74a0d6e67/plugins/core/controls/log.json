@@ -1,0 +1,16 @@
+{
+  "id": "log",
+  "label": "mu.control.log",
+  "script": true,
+  "why": "An append-only view of a list of rows: {id?, kind, text}. The rows live in the property, so a transcript survives a reload; the scroll position does not, because it is not part of the value.",
+  "params": {
+    "follow": {
+      "type": "boolean",
+      "bind": "read"
+    }
+  },
+  "needs": [
+    "items"
+  ],
+  "sampleParams": {}
+}

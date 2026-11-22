@@ -1,0 +1,18 @@
+{
+  "id": "home.entry",
+  "label": "mu.vtype.homeEntry",
+  "icon": "app-indicator",
+  "identity": "id",
+  "port": "app",
+  "portAccepts": [],
+  "storable": false,
+  "presetNew": false,
+  "fields": {
+    "id": { "type": "string" },
+    "group": { "type": "string" },
+    "app": { "type": "string" },
+    "value": { "type": "data" }
+  },
+  "defaultControl": "summary",
+  "format": { "field": "id" }
+}

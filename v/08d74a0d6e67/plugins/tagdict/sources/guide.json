@@ -1,0 +1,10 @@
+{
+  "id": "tagdict.guide",
+  "label": "tagdict.item.viewer",
+  "type": "string",
+  "permissions": [
+    "tagdict:read"
+  ],
+  "script": "tagdict.guide",
+  "refreshMs": 0
+}

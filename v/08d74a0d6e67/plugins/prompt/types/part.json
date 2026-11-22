@@ -1,0 +1,22 @@
+{
+  "id": "prompt.part",
+  "label": "prompt.vtype.part",
+  "icon": "tag",
+  "fields": {
+    "name": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "list",
+      "each": {
+        "type": "prompt.tag"
+      }
+    }
+  },
+  "defaultControl": "taggedrecord",
+  "defaults": {
+    "namePlaceholder": "prompt.placeholder.partName",
+    "tagPlaceholder": "prompt.placeholder.tag",
+    "removeLabel": "prompt.action.dropTag"
+  }
+}

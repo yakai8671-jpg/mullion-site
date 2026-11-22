@@ -1,0 +1,23 @@
+{
+  "id": "propgroup.groupname",
+  "label": "propgroup.vtype.groupref",
+  "icon": "collection",
+  "identity": "id",
+  "port": false,
+  "fields": {
+    "name": {
+      "label": "propgroup.field.name",
+      "type": "string"
+    }
+  },
+  "defaultControl": "summary",
+  "list": {
+    "storable": false
+  },
+  "preset": {
+    "list": {
+      "label": "propgroup.vtype.groups",
+      "icon": "collection"
+    }
+  }
+}

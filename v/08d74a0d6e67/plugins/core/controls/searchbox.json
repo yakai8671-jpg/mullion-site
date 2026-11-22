@@ -1,0 +1,21 @@
+{
+  "id": "searchbox",
+  "label": "mu.control.searchbox",
+  "script": true,
+  "why": "A text field that says what it is for with an icon instead of a word. The placeholder was \"part of a name\", which is the only thing anyone ever types into a search box -- a magnifier says it in no language and leaves the field its full width.",
+  "minSize": {
+    "width": 120
+  },
+  "maxSize": {
+    "height": 40
+  },
+  "params": {
+    "placeholder": {
+      "type": "string"
+    }
+  },
+  "needs": [
+    "text",
+    "setText"
+  ]
+}

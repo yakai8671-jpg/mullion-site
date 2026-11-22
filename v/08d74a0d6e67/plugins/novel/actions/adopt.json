@@ -1,0 +1,22 @@
+{
+  "id": "novel.adopt",
+  "params": {
+    "text": {
+      "type": "string"
+    },
+    "outputs": {
+      "type": "list",
+      "each": {
+        "type": "novel.output"
+      }
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "results": {
+    "text": {
+      "type": "string"
+    }
+  }
+}

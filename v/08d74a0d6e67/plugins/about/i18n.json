@@ -1,0 +1,42 @@
+{
+  "en": {
+    "about.item.info": "About Mullion",
+    "about.prop.version": "Version",
+    "about.prop.commit": "Commit",
+    "about.prop.data": "Data version",
+    "about.prop.plugins": "Plugins",
+    "about.prop.python": "Python",
+    "about.prop.system": "Operating system",
+    "about.prop.dataDir": "Data folder",
+    "about.vtype.software": "Software",
+    "about.field.license": "License",
+    "about.field.copyright": "Copyright",
+    "about.control.logo": "Mullion logo",
+    "about.section.facts": "Version information",
+    "about.section.software": "Software used",
+    "about.action.copy": "Copy",
+    "about.status.copied": "Version information copied",
+    "about.status.copyFailed": "Could not be copied",
+    "about.value.plugins": "{on} in use of {all}"
+  },
+  "ja": {
+    "about.item.info": "Mullion情報",
+    "about.prop.version": "バージョン",
+    "about.prop.commit": "コミット",
+    "about.prop.data": "データの版",
+    "about.prop.plugins": "プラグイン",
+    "about.prop.python": "Python",
+    "about.prop.system": "OS",
+    "about.prop.dataDir": "データの場所",
+    "about.vtype.software": "ソフトウェア",
+    "about.field.license": "ライセンス",
+    "about.field.copyright": "著作権",
+    "about.control.logo": "Mullionのロゴ",
+    "about.section.facts": "バージョン情報",
+    "about.section.software": "使用しているソフトウェア",
+    "about.action.copy": "コピー",
+    "about.status.copied": "バージョン情報をコピーしました",
+    "about.status.copyFailed": "コピーできませんでした",
+    "about.value.plugins": "{all}個中{on}個を使用中"
+  }
+}

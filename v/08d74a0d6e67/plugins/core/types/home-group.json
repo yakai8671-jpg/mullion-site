@@ -1,0 +1,17 @@
+{
+  "id": "home.group",
+  "label": "mu.vtype.homeGroup",
+  "icon": "collection",
+  "identity": "id",
+  "port": "home.group",
+  "portAccepts": [],
+  "storable": false,
+  "presetNew": false,
+  "fields": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "apps": { "type": "data" }
+  },
+  "defaultControl": "summary",
+  "format": { "field": "name" }
+}

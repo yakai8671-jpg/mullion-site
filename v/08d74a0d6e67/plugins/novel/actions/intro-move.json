@@ -1,0 +1,25 @@
+{
+  "id": "novel.intro.move",
+  "params": {
+    "intros": {
+      "type": "list",
+      "each": {
+        "type": "novel.intro"
+      }
+    },
+    "id": {
+      "type": "string"
+    },
+    "direction": {
+      "type": "number"
+    }
+  },
+  "results": {
+    "intros": {
+      "type": "list",
+      "each": {
+        "type": "novel.intro"
+      }
+    }
+  }
+}

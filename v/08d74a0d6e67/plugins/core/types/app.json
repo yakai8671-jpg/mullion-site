@@ -1,0 +1,10 @@
+{
+  "id": "app",
+  "label": "mu.vtype.app",
+  "icon": "app-indicator",
+  "port": "app",
+  "sample": {
+    "default": {}
+  },
+  "defaultControl": "summary"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "core.profile.remove",
+  "permissions": ["app:control"],
+  "params": { "id": { "type": "string" }, "name": { "type": "string" }, "managed": { "type": "boolean" } },
+  "results": {},
+  "requires": { "id": "nonEmpty" }
+}

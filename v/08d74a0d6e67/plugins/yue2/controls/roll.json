@@ -1,0 +1,23 @@
+{
+  "id": "yue2.roll",
+  "label": "yue2.control.roll",
+  "extends": "canvas",
+  "script": true,
+  "why": "A section of YuE2's ABC as a piano roll on the shell's canvas: notes of the two voices and the chords, edited by dragging, written back as ABC text; the bars around it are the score editor's",
+  "standalone": true,
+  "params": {
+    "itemId": { "type": "string" },
+    "text": { "type": "string", "bind": "read" },
+    "ctx": { "type": "data", "bind": "read" },
+    "layers": { "type": "data", "bind": "read" },
+    "zoom": { "type": "number", "bind": "read" },
+    "selected": { "type": "data", "bind": "read" },
+    "position": { "type": "number", "bind": "read" },
+    "readonly": { "type": "boolean" },
+    "onEdit": { "type": "action", "payload": { "value": "data" } }
+  },
+  "sampleParams": {
+    "text": "V: Vocal\n\"C\"C8D8E8G8|\nV: Ins\nZ|",
+    "ctx": { "den": 32, "meter": [4, 4], "key": "C" }
+  }
+}

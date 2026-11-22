@@ -1,0 +1,22 @@
+{
+  "id": "novel.adoptdraft",
+  "params": {
+    "text": {
+      "type": "string"
+    },
+    "draft": {
+      "type": "string"
+    }
+  },
+  "results": {
+    "text": {
+      "type": "string"
+    },
+    "draft": {
+      "type": "string"
+    }
+  },
+  "requires": {
+    "draft": "nonEmpty"
+  }
+}

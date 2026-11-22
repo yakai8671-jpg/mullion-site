@@ -1,0 +1,10 @@
+{
+  "id": "novel.models",
+  "label": "novel.prop.model",
+  "type": "data",
+  "permissions": [
+    "kobold:run"
+  ],
+  "script": "novel.models",
+  "refreshMs": 10000
+}

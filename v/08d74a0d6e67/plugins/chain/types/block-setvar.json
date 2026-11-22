@@ -1,0 +1,16 @@
+{
+  "id": "chain.block.setvar",
+  "label": "chain.kind.setvar",
+  "icon": "braces",
+  "storable": false,
+  "presetNew": false,
+  "defaultControl": "summary",
+  "default": {
+    "id": "",
+    "kind": "setvar",
+    "pair": "",
+    "target": "",
+    "op": "set",
+    "amount": 1
+  }
+}

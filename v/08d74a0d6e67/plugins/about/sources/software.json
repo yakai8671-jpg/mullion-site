@@ -1,0 +1,11 @@
+{
+  "id": "about.software",
+  "label": "about.section.software",
+  "type": "list",
+  "each": {
+    "type": "about.software"
+  },
+  "permissions": [],
+  "script": "about.software",
+  "refreshMs": 0
+}

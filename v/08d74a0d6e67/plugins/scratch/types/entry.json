@@ -1,0 +1,30 @@
+{
+  "id": "scratch.thing",
+  "label": "scratch.vtype.entry",
+  "icon": "inboxes",
+  "storable": false,
+  "presetNew": false,
+  "identity": "id",
+  "portAccepts": [],
+  "fields": {
+    "id": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "value": {
+      "type": "data"
+    }
+  },
+  "defaultControl": "summary",
+  "list": {
+    "storable": false
+  },
+  "preset": {
+    "list": {
+      "label": "scratch.vtype.entries",
+      "icon": "inboxes"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "workflow.history.off",
+  "label": "workflow.value.historyOff",
+  "type": "boolean",
+  "permissions": [],
+  "script": "workflow.history.off",
+  "refreshMs": 0
+}

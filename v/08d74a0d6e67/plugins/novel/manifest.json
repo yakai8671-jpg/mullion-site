@@ -1,0 +1,72 @@
+{
+  "id": "novel",
+  "name": "Novel Writer",
+  "version": "1.0.0",
+  "description": "Novel writing with a local model on KoboldCpp, after EasyNovelAssistant: the text goes on from where it stops, introductions stand before it, and the same prompt can be drawn again and again (or the text written on) until stopped.",
+  "api": 1,
+  "translations": "i18n.json",
+  "types": [
+    "types/intro.json",
+    "types/output.json"
+  ],
+  "items": [
+    "items/writer.json"
+  ],
+  "apps": [
+    "apps/writer.json"
+  ],
+  "actions": [
+    "actions/generate.json",
+    "actions/load.json",
+    "actions/wrap.json",
+    "actions/adopt.json",
+    "actions/adoptdraft.json",
+    "actions/remove.json",
+    "actions/clear.json",
+    "actions/intro-add.json",
+    "actions/intro-remove.json",
+    "actions/intro-move.json",
+    "actions/refreshmodels.json"
+  ],
+  "sources": [
+    "sources/models.json"
+  ],
+  "scripts": [
+    "actions.js"
+  ],
+  "permissions": [
+    "kobold:run",
+    "services:read",
+    "services:write"
+  ],
+  "provides": {
+    "itemTypes": [
+      "novel.writer"
+    ],
+    "valueTypes": [
+      "novel.intro",
+      "novel.output"
+    ],
+    "controls": [],
+    "permissions": [],
+    "actions": [
+      "novel.generate",
+      "novel.load",
+      "novel.wrap",
+      "novel.adopt",
+      "novel.adoptdraft",
+      "novel.remove",
+      "novel.clear",
+      "novel.intro.add",
+      "novel.intro.remove",
+      "novel.intro.move",
+      "novel.refreshmodels"
+    ],
+    "sources": [
+      "novel.models"
+    ]
+  },
+  "requires": [
+    "services"
+  ]
+}

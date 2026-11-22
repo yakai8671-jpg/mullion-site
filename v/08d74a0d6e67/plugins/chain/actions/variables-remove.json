@@ -1,0 +1,22 @@
+{
+  "id": "chain.variables.remove",
+  "params": {
+    "variableList": {
+      "type": "list",
+      "each": {
+        "type": "chain.variable"
+      }
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "results": {
+    "variableList": {
+      "type": "list",
+      "each": {
+        "type": "chain.variable"
+      }
+    }
+  }
+}

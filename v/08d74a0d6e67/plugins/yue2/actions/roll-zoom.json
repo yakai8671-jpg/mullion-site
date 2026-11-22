@@ -1,0 +1,16 @@
+{
+  "id": "yue2.roll.zoom",
+  "params": {
+    "zoom": {
+      "type": "number"
+    },
+    "direction": {
+      "type": "number"
+    }
+  },
+  "results": {
+    "zoom": {
+      "type": "number"
+    }
+  }
+}

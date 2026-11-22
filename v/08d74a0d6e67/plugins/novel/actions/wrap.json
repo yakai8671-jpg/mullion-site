@@ -1,0 +1,22 @@
+{
+  "id": "novel.wrap",
+  "permissions": [
+    "kobold:run"
+  ],
+  "params": {
+    "text": {
+      "type": "string"
+    }
+  },
+  "results": {
+    "text": {
+      "type": "string"
+    }
+  },
+  "requires": {
+    "text": "nonEmpty",
+    "services": [
+      "koboldcpp"
+    ]
+  }
+}

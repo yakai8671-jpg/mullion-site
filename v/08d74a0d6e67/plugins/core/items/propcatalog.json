@@ -1,0 +1,161 @@
+{
+  "id": "propcatalog",
+  "label": "mu.item.propcatalog",
+  "icon": "tags",
+  "permissions": [
+    "props:read",
+    "window:write"
+  ],
+  "properties": {
+    "types": {
+      "type": "list",
+      "source": "core.propcatalog.types",
+      "each": {
+        "type": "core.valuetype"
+      },
+      "label": "mu.item.propcatalog",
+      "readonly": true
+    }
+  },
+  "actions": {
+    "controls": {
+      "use": "core.screen",
+      "with": {
+        "type": "controlcatalog",
+        "prop": "valueType"
+      },
+      "inputs": {
+        "value": {
+          "payload": "name"
+        }
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "list",
+      "key": "types",
+      "options": {
+        "label": "mu.item.propcatalog",
+        "icon": "tags",
+        "count": true,
+        "of": {
+          "bind": "types"
+        },
+        "search": [
+          "name",
+          "label"
+        ]
+      },
+      "layout": [
+        {
+          "control": "card",
+          "key": "type",
+          "each": {
+            "bind": "types"
+          },
+          "as": "type",
+          "options": {
+            "label": {
+              "bind": "type.label"
+            },
+            "icon": "tags"
+          },
+          "slots": {
+            "tools": [
+              {
+                "key": "controls",
+                "icon": "toggles",
+                "label": "mu.item.controlcatalog",
+                "title": "mu.item.controlcatalog",
+                "action": "controls"
+              }
+            ],
+            "body": [
+              {
+                "control": "textbox",
+                "key": "id",
+                "options": {
+                  "value": {
+                    "bind": "type.name"
+                  }
+                },
+                "row": true
+              },
+              {
+                "control": "textbox",
+                "key": "source",
+                "options": {
+                  "value": {
+                    "bind": "type.source"
+                  }
+                },
+                "row": true
+              },
+              {
+                "control": "textbox",
+                "key": "params",
+                "options": {
+                  "value": {
+                    "bind": "type.params"
+                  }
+                },
+                "row": true
+              },
+              {
+                "control": "textbox",
+                "key": "control",
+                "options": {
+                  "value": {
+                    "bind": "type.control"
+                  }
+                },
+                "row": true
+              },
+              {
+                "control": "textbox",
+                "key": "controls",
+                "options": {
+                  "value": {
+                    "bind": "type.controls"
+                  }
+                },
+                "row": true
+              },
+              {
+                "control": "textbox",
+                "key": "sampleParams",
+                "options": {
+                  "value": {
+                    "bind": "type.sampleParams"
+                  }
+                },
+                "row": true
+              },
+              {
+                "control": "textbox",
+                "key": "sampleValue",
+                "options": {
+                  "value": {
+                    "bind": "type.sampleValue"
+                  }
+                },
+                "row": true
+              },
+              {
+                "control": "textbox",
+                "key": "usedBy",
+                "options": {
+                  "value": {
+                    "bind": "type.usedBy"
+                  }
+                },
+                "row": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

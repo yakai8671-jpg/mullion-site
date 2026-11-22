@@ -1,0 +1,10 @@
+{
+  "id": "layeradd",
+  "label": "mu.item.layeradd",
+  "icon": "layers",
+  "permissions": ["store:read", "grant:write", "window:write"],
+  "properties": {
+    "search": { "type": "string", "label": "mu.prop.search", "control": "searchbox", "default": "" }
+  },
+  "screen": "core.layeradd"
+}

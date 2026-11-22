@@ -1,0 +1,15 @@
+{
+  "id": "workflow.historyentry",
+  "label": "workflow.vtype.historyentry",
+  "icon": "clock-history",
+  "sample": {
+    "default": {
+      "app": "",
+      "at": ""
+    }
+  },
+  "defaultControl": "summary",
+  "groups": {
+    "label": "workflow.field.app"
+  }
+}

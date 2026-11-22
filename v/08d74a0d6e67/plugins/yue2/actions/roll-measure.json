@@ -1,0 +1,37 @@
+{
+  "id": "yue2.roll.measure",
+  "params": {
+    "parts": {
+      "type": "list",
+      "each": {
+        "type": "yue2.part"
+      }
+    },
+    "part": {
+      "type": "string"
+    },
+    "header": {
+      "type": "string"
+    },
+    "position": {
+      "type": "number"
+    },
+    "op": {
+      "type": "string"
+    }
+  },
+  "results": {
+    "parts": {
+      "type": "list",
+      "each": {
+        "type": "yue2.part"
+      }
+    },
+    "selected": {
+      "type": "data"
+    },
+    "position": {
+      "type": "number"
+    }
+  }
+}

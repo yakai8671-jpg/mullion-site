@@ -1,0 +1,17 @@
+{
+  "id": "descriptionfields",
+  "label": "mu.control.descriptionfields",
+  "script": true,
+  "why": "a description's name and text, a line and a box",
+  "needs": [
+    "name",
+    "setName",
+    "description",
+    "setDescription"
+  ],
+  "params": {
+    "placeholder": {
+      "type": "label"
+    }
+  }
+}

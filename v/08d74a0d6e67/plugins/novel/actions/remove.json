@@ -1,0 +1,22 @@
+{
+  "id": "novel.remove",
+  "params": {
+    "outputs": {
+      "type": "list",
+      "each": {
+        "type": "novel.output"
+      }
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "results": {
+    "outputs": {
+      "type": "list",
+      "each": {
+        "type": "novel.output"
+      }
+    }
+  }
+}

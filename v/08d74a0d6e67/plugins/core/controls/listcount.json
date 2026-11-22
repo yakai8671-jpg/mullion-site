@@ -1,0 +1,10 @@
+{
+  "id": "listcount",
+  "label": "mu.control.listcount",
+  "script": true,
+  "why": "how many a list holds, as its type formats it",
+  "needs": [
+    "length"
+  ],
+  "params": {}
+}

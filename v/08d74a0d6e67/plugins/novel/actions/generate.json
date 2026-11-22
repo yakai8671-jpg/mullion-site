@@ -1,0 +1,75 @@
+{
+  "id": "novel.generate",
+  "permissions": [
+    "kobold:run"
+  ],
+  "params": {
+    "intros": {
+      "type": "list",
+      "each": {
+        "type": "novel.intro"
+      }
+    },
+    "text": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "enum"
+    },
+    "charName": {
+      "type": "string"
+    },
+    "userName": {
+      "type": "string"
+    },
+    "outputs": {
+      "type": "list",
+      "each": {
+        "type": "novel.output"
+      }
+    },
+    "keep": {
+      "type": "number"
+    },
+    "maxLength": {
+      "type": "number"
+    },
+    "temperature": {
+      "type": "number"
+    },
+    "topP": {
+      "type": "number"
+    },
+    "topK": {
+      "type": "number"
+    },
+    "minP": {
+      "type": "number"
+    },
+    "repPen": {
+      "type": "number"
+    }
+  },
+  "results": {
+    "draft": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    },
+    "outputs": {
+      "type": "list",
+      "each": {
+        "type": "novel.output"
+      }
+    }
+  },
+  "concurrency": "ignore",
+  "cancellable": true,
+  "requires": {
+    "text": "nonEmpty",
+    "services": [
+      "koboldcpp"
+    ]
+  }
+}

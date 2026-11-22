@@ -1,0 +1,21 @@
+{
+  "id": "core.screen",
+  "permissions": [
+    "window:write"
+  ],
+  "params": {
+    "type": {
+      "type": "string"
+    },
+    "prop": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    }
+  },
+  "results": {},
+  "requires": {
+    "type": "nonEmpty"
+  }
+}
