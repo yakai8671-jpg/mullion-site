@@ -1,0 +1,51 @@
+{
+  "type": "simgame.scenes",
+  "name": "simgame.app.name",
+  "home": "other",
+  "homeOrder": 50,
+  "layout": {
+    "dir": "row",
+    "ratio": 0.72,
+    "children": [
+      {
+        "dir": "row",
+        "ratio": 0.35,
+        "children": [
+          "self",
+          {
+            "add": "simgame.preview",
+            "tag": "preview"
+          }
+        ]
+      },
+      {
+        "add": "simgame.editor",
+        "tag": "editor"
+      }
+    ],
+    "links": [
+      {
+        "to": {
+          "at": "+preview",
+          "key": "scenes"
+        },
+        "from": {
+          "at": "self",
+          "key": "scenes"
+        },
+        "share": true
+      },
+      {
+        "to": {
+          "at": "+editor",
+          "key": "object"
+        },
+        "from": {
+          "at": "self",
+          "key": "object"
+        },
+        "share": true
+      }
+    ]
+  }
+}

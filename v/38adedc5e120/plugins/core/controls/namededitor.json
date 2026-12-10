@@ -1,0 +1,17 @@
+{
+  "id": "namededitor",
+  "writes": true,
+  "label": "mu.control.namededitor",
+  "extends": "nodes",
+  "script": true,
+  "standalone": true,
+  "why": "A named value drawn to be edited: its value alone, in the card of its own kind (a text to type in, a picture or a video on a stage, a sound in the player), by its kind at run time. The control that writes it; namedvalue is the one that only shows it",
+  "needs": [
+    "set"
+  ],
+  "params": {
+    "port": {
+      "type": "data"
+    }
+  }
+}

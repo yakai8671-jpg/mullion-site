@@ -1,0 +1,27 @@
+{
+  "id": "propgroup",
+  "label": "propgroup.vtype.group",
+  "icon": "collection",
+  "port": "propgroup",
+  "fields": {
+    "name": {
+      "label": "propgroup.field.name",
+      "type": "string"
+    },
+    "entries": {
+      "label": "propgroup.field.entryList",
+      "type": "layer",
+      "under": {
+        "": [
+          "propgroup"
+        ],
+        "propgroup": [
+          "propgroup",
+          "propgroup.item"
+        ],
+        "propgroup.item": []
+      }
+    }
+  },
+  "defaultControl": "summary"
+}

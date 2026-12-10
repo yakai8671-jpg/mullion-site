@@ -1,0 +1,30 @@
+{
+  "id": "simgame.project",
+  "label": "simgame.vtype.project",
+  "icon": "controller",
+  "port": "simgame.project",
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "simgame.prop.name",
+      "default": ""
+    },
+    "width": {
+      "type": "number",
+      "label": "simgame.prop.width",
+      "default": 1280,
+      "min": 16,
+      "max": 7680,
+      "step": 1
+    },
+    "height": {
+      "type": "number",
+      "label": "simgame.prop.height",
+      "default": 720,
+      "min": 16,
+      "max": 7680,
+      "step": 1
+    }
+  },
+  "defaultControl": "summary"
+}

@@ -1,0 +1,10 @@
+{
+  "type": "about.info",
+  "home": "mullion",
+  "homeOrder": 130,
+  "layout": {
+    "children": [
+      "self"
+    ]
+  }
+}

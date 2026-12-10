@@ -1,0 +1,107 @@
+{
+  "id": "bseditor.htmlload",
+  "label": "bseditor.item.htmlload",
+  "icon": "file-earmark-code",
+  "permissions": [
+    "window:write"
+  ],
+  "presets": false,
+  "properties": {
+    "html": {
+      "label": "bseditor.prop.html",
+      "type": "string",
+      "default": ""
+    },
+    "cell": {
+      "label": "bseditor.prop.cell",
+      "type": "bseditor.cell"
+    }
+  },
+  "actions": {
+    "load": {
+      "use": "bseditor.importhtml",
+      "inputs": [
+        "html",
+        "cell"
+      ],
+      "outputs": [
+        "html",
+        "cell"
+      ]
+    }
+  },
+  "derived": {
+    "htmlMessage": {
+      "type": "string",
+      "label": "bseditor.prop.html",
+      "from": {
+        "script": "bseditor.htmlMessage"
+      }
+    },
+    "htmlInvalid": {
+      "type": "boolean",
+      "label": "bseditor.prop.html",
+      "from": {
+        "script": "bseditor.htmlInvalid"
+      }
+    },
+    "htmlVisible": {
+      "type": "boolean",
+      "label": "bseditor.prop.html",
+      "from": {
+        "script": "bseditor.htmlVisible"
+      }
+    },
+    "htmlBlocked": {
+      "type": "boolean",
+      "label": "bseditor.prop.html",
+      "from": {
+        "script": "bseditor.htmlBlocked"
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "texteditor",
+      "key": "input",
+      "options": {
+        "value": {
+          "bind": "html"
+        },
+        "placeholder": "bseditor.load.placeholder"
+      },
+      "slots": {
+        "lead": [
+          {
+            "key": "load",
+            "title": "bseditor.cell.loadOk",
+            "verb": "load",
+            "action": "load",
+            "disabled": {
+              "bind": "htmlBlocked"
+            }
+          }
+        ],
+        "bars": [
+          [
+            {
+              "control": "notice",
+              "key": "check",
+              "visible": {
+                "bind": "htmlVisible"
+              },
+              "options": {
+                "text": {
+                  "bind": "htmlMessage"
+                },
+                "error": {
+                  "bind": "htmlInvalid"
+                }
+              }
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

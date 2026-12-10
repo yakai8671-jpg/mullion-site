@@ -1,0 +1,10 @@
+{
+  "id": "hotkeys.keys",
+  "label": "hotkeys.key.choose",
+  "type": "data",
+  "permissions": [
+    "hotkeys:read"
+  ],
+  "script": "hotkeys.keys",
+  "refreshMs": 0
+}

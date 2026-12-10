@@ -1,0 +1,20 @@
+{
+  "id": "propgroup.setVariable",
+  "permissions": [],
+  "params": {
+    "shown": {
+      "type": "propgroup"
+    },
+    "path": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    }
+  },
+  "results": {
+    "shown": {
+      "type": "propgroup"
+    }
+  }
+}

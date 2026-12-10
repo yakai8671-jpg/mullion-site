@@ -1,0 +1,72 @@
+{
+  "id": "simgame",
+  "name": "Simulation Game Maker",
+  "version": "1.0.0",
+  "description": "A maker of simulation games that are HTML: a project of scenes as layers of sprites, dialogue and sounds, events that a scene holds, an editor for the object picked, and a preview that plays the game itself.",
+  "api": 1,
+  "translations": "i18n.json",
+  "types": [
+    "types/condition.json",
+    "types/action.json",
+    "types/event.json",
+    "types/project.json",
+    "types/scene.json",
+    "types/sprite.json",
+    "types/dialogue.json",
+    "types/sound.json",
+    "types/object.json"
+  ],
+  "controls": [
+    "controls/stage.json",
+    "controls/event.json"
+  ],
+  "actions": [
+    "actions/pick.json",
+    "actions/jump.json",
+    "actions/event-add.json"
+  ],
+  "items": [
+    "items/scenes.json",
+    "items/preview.json",
+    "items/editor.json"
+  ],
+  "apps": [
+    "apps/scenes.json"
+  ],
+  "scripts": [
+    "scripts.js"
+  ],
+  "permissions": [
+    "store:read",
+    "store:write"
+  ],
+  "provides": {
+    "itemTypes": [
+      "simgame.scenes",
+      "simgame.preview",
+      "simgame.editor"
+    ],
+    "valueTypes": [
+      "simgame.condition",
+      "simgame.action",
+      "simgame.event",
+      "simgame.project",
+      "simgame.scene",
+      "simgame.sprite",
+      "simgame.dialogue",
+      "simgame.sound",
+      "simgame.object"
+    ],
+    "controls": [
+      "simgame.stage",
+      "simgame.event"
+    ],
+    "permissions": [],
+    "actions": [
+      "simgame.pick",
+      "simgame.jump",
+      "simgame.event.add"
+    ]
+  },
+  "requires": []
+}

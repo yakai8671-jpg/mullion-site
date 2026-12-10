@@ -1,0 +1,16 @@
+{
+  "id": "entrytext",
+  "writes": true,
+  "label": "mu.control.entrytext",
+  "script": true,
+  "why": "one entry's text on a line",
+  "needs": [
+    "text",
+    "setText"
+  ],
+  "params": {
+    "placeholder": {
+      "type": "label"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "about.dataDir",
+  "label": "about.prop.dataDir",
+  "type": "string",
+  "permissions": [
+    "about:read"
+  ],
+  "script": "about.dataDir",
+  "refreshMs": 60000
+}

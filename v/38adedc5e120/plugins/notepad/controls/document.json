@@ -1,0 +1,7 @@
+{
+  "id": "notepad.document",
+  "writes": true,
+  "extends": "texteditor",
+  "label": "notepad.item.editor",
+  "features": ["history", "find", "tidy", "display"]
+}

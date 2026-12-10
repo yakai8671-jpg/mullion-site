@@ -1,0 +1,19 @@
+{
+  "id": "numbercard",
+  "writes": true,
+  "label": "mu.control.numbercard",
+  "extends": "nodes",
+  "script": true,
+  "why": "a number as one element of a list: a card with its header at the side (grip, close) and the stepper beside it, one row high",
+  "needs": [
+    "setNumber"
+  ],
+  "params": {
+    "port": {
+      "type": "data"
+    },
+    "onDiscard": {
+      "type": "data"
+    }
+  }
+}

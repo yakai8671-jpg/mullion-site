@@ -1,0 +1,58 @@
+{
+  "id": "choicebutton",
+  "writes": true,
+  "label": "mu.control.choicebutton",
+  "script": true,
+  "standalone": true,
+  "why": "A grouped choice and a related action",
+  "params": {
+    "value": {
+      "type": "string",
+      "bind": "read"
+    },
+    "groups": {
+      "type": "data",
+      "bind": "read"
+    },
+    "placeholder": {
+      "type": "string",
+      "bind": "read"
+    },
+    "text": {
+      "type": "string",
+      "bind": "read"
+    },
+    "icon": {
+      "type": "string",
+      "bind": "read"
+    },
+    "title": {
+      "type": "string",
+      "bind": "read"
+    },
+    "active": {
+      "type": "boolean",
+      "bind": "read"
+    },
+    "empty": {
+      "type": "boolean",
+      "bind": "read"
+    },
+    "warning": {
+      "type": "boolean",
+      "bind": "read"
+    },
+    "change": {
+      "type": "action",
+      "payload": {
+        "key": "string"
+      }
+    },
+    "pick": {
+      "type": "action"
+    },
+    "port": {
+      "type": "data"
+    }
+  }
+}

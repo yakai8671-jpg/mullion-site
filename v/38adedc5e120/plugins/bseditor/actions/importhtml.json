@@ -1,0 +1,22 @@
+{
+  "id": "bseditor.importhtml",
+  "permissions": [
+    "window:write"
+  ],
+  "params": {
+    "html": {
+      "type": "string"
+    },
+    "cell": {
+      "type": "bseditor.cell"
+    }
+  },
+  "results": {
+    "html": {
+      "type": "string"
+    },
+    "cell": {
+      "type": "bseditor.cell"
+    }
+  }
+}

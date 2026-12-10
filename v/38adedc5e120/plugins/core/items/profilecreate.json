@@ -1,0 +1,52 @@
+{
+  "id": "profilecreate",
+  "label": "mu.item.profilecreate",
+  "icon": "person-plus",
+  "standalone": true,
+  "permissions": [
+    "app:control",
+    "window:write"
+  ],
+  "presets": false,
+  "properties": {
+    "newName": { "type": "string", "label": "mu.profile.name", "default": "" },
+    "newDir": { "type": "filepath", "label": "mu.profile.folder", "default": "", "placeholder": "mu.profile.folderPlaceholder" }
+  },
+  "actions": {
+    "create": {
+      "use": "core.profile.create",
+      "inputs": { "name": "newName", "dir": "newDir" },
+      "outputs": { "name": "newName", "dir": "newDir" }
+    }
+  },
+  "layout": [
+    {
+      "control": "section",
+      "key": "new",
+      "options": { "label": "mu.item.profilecreate" },
+      "layout": [
+        {
+          "control": "card",
+          "key": "profile-new",
+          "options": { "icon": "person-plus" },
+          "slots": {
+            "lead": [
+              { "key": "create", "verb": "create", "title": "mu.profile.createTitle", "action": "create" }
+            ],
+            "body": [
+              { "control": "props", "key": "profile-new-fields", "options": { "entries": ["newName"] } },
+              {
+                "control": "card",
+                "key": "profile-new-dir",
+                "options": { "label": "mu.profile.folder", "side": true, "port": { "bind": "newDir" } },
+                "layout": [
+                  { "control": "textbox", "key": "dir", "options": { "value": { "bind": "newDir" } } }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

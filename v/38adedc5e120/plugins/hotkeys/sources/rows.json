@@ -1,0 +1,13 @@
+{
+  "id": "hotkeys.rows",
+  "label": "hotkeys.section.bindings",
+  "type": "list",
+  "each": {
+    "type": "hotkeys.hotkey"
+  },
+  "permissions": [
+    "hotkeys:read"
+  ],
+  "script": "hotkeys.rows",
+  "refreshMs": 0
+}

@@ -1,0 +1,21 @@
+{
+  "id": "captionedimages",
+  "writes": true,
+  "label": "mu.control.captionedimages",
+  "script": true,
+  "why": "A list of images with editable captions",
+  "params": {
+    "value": {
+      "type": "data"
+    },
+    "busyIds": {
+      "type": "data"
+    },
+    "onCaption": {
+      "type": "function"
+    }
+  },
+  "needs": [
+    "items"
+  ]
+}

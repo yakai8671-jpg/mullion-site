@@ -1,0 +1,13 @@
+{
+  "id": "paint.view",
+  "params": {
+    "value": {
+      "type": "data"
+    }
+  },
+  "results": {
+    "view": {
+      "type": "data"
+    }
+  }
+}

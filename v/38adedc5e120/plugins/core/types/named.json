@@ -1,0 +1,26 @@
+{
+  "id": "named",
+  "label": "mu.vtype.named",
+  "icon": "tag",
+  "port": "named",
+  "portAccepts": "*",
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "mu.named.name"
+    },
+    "kind": {
+      "type": "string",
+      "label": "mu.named.kind"
+    },
+    "value": {
+      "type": "data",
+      "label": "mu.named.value"
+    }
+  },
+  "defaultControl": "summary",
+  "preview": {
+    "control": "namedvalue",
+    "edit": "namededitor"
+  }
+}

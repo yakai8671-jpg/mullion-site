@@ -1,0 +1,7 @@
+{
+  "id": "core.profile.default",
+  "permissions": ["app:control"],
+  "params": { "id": { "type": "string" } },
+  "results": {},
+  "requires": { "id": "nonEmpty" }
+}

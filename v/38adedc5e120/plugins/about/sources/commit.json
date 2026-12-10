@@ -1,0 +1,10 @@
+{
+  "id": "about.commit",
+  "label": "about.prop.commit",
+  "type": "string",
+  "permissions": [
+    "about:read"
+  ],
+  "script": "about.commit",
+  "refreshMs": 60000
+}

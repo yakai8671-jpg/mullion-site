@@ -1,0 +1,15 @@
+{
+  "id": "presetcreate",
+  "label": "mu.item.presetcreate",
+  "icon": "plus",
+  "standalone": true,
+  "permissions": ["store:read", "store:write", "grant:write", "ollama:run", "window:write"],
+  "presets": false,
+  "properties": {
+    "type": { "type": "string", "label": "mu.field.type", "default": "" },
+    "displayKind": { "type": "string", "label": "mu.field.type", "default": "" },
+    "name": { "type": "string", "label": "mu.prop.presetName", "default": "" },
+    "from": { "type": "string", "label": "mu.prop.presetFrom", "default": "" }
+  },
+  "screen": "core.presetcreate"
+}

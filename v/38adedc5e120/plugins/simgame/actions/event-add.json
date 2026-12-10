@@ -1,0 +1,19 @@
+{
+  "id": "simgame.event.add",
+  "params": {
+    "events": {
+      "type": "list",
+      "each": {
+        "type": "simgame.event"
+      }
+    }
+  },
+  "results": {
+    "events": {
+      "type": "list",
+      "each": {
+        "type": "simgame.event"
+      }
+    }
+  }
+}

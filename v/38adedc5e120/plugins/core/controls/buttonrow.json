@@ -1,0 +1,25 @@
+{
+  "id": "buttonrow",
+  "writes": false,
+  "label": "mu.control.buttonrow",
+  "script": true,
+  "why": "the shell's buttonrow control",
+  "standalone": true,
+  "params": {
+    "buttons": {
+      "type": "buttons"
+    }
+  },
+  "sampleParams": {
+    "buttons": [
+      {
+        "key": "one",
+        "label": "One"
+      },
+      {
+        "key": "two",
+        "label": "Two"
+      }
+    ]
+  }
+}

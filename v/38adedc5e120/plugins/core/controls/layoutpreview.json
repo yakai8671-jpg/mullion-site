@@ -1,0 +1,46 @@
+{
+  "id": "layoutpreview",
+  "writes": false,
+  "label": "mu.control.layoutpreview",
+  "script": true,
+  "why": "a layout drawn as a small picture of its panes and bays; a pane clicked says its links",
+  "standalone": true,
+  "params": {
+    "tree": {
+      "type": "data",
+      "bind": "read"
+    },
+    "note": {
+      "type": "label"
+    },
+    "actions": {
+      "type": "data"
+    },
+    "links": {
+      "type": "data"
+    },
+    "linksTitle": {
+      "type": "label"
+    },
+    "bare": {
+      "type": "boolean"
+    }
+  },
+  "sampleParams": {
+    "tree": {
+      "dir": "row",
+      "ratio": 0.3,
+      "children": [
+        {
+          "label": "Run Settings",
+          "icon": "sliders"
+        },
+        {
+          "label": "Output Preview",
+          "icon": "image"
+        }
+      ]
+    },
+    "actions": []
+  }
+}

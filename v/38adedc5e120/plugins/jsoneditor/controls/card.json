@@ -1,0 +1,46 @@
+{
+  "id": "jsoneditor.card",
+  "writes": true,
+  "extends": "texteditor",
+  "label": "jsoneditor.control.card",
+  "valueType": "string",
+  "features": [
+    "history"
+  ],
+  "actions": {
+    "format": {
+      "use": "jsoneditor.format",
+      "inputs": {
+        "text": "value"
+      },
+      "outputs": {
+        "text": "value"
+      }
+    },
+    "minify": {
+      "use": "jsoneditor.minify",
+      "inputs": {
+        "text": "value"
+      },
+      "outputs": {
+        "text": "value"
+      }
+    }
+  },
+  "slots": {
+    "tools": [
+      {
+        "key": "format",
+        "title": "jsoneditor.tool.format",
+        "verb": "format",
+        "action": "format"
+      },
+      {
+        "key": "minify",
+        "title": "jsoneditor.tool.minify",
+        "verb": "minify",
+        "action": "minify"
+      }
+    ]
+  }
+}

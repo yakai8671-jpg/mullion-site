@@ -1,0 +1,26 @@
+{
+  "id": "simgame.condition",
+  "label": "simgame.vtype.condition",
+  "icon": "question-diamond",
+  "storable": false,
+  "presetNew": false,
+  "defaultControl": "summary",
+  "fields": {
+    "kind": {
+      "type": "enum",
+      "label": "simgame.prop.condition",
+      "default": "spriteClick",
+      "options": [
+        {
+          "value": "spriteClick",
+          "label": "simgame.condition.spriteClick"
+        }
+      ]
+    },
+    "sprite": {
+      "type": "string",
+      "label": "simgame.prop.sprite",
+      "default": ""
+    }
+  }
+}

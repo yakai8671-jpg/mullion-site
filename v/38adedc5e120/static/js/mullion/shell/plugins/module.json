@@ -1,0 +1,40 @@
+{
+  "name": "plugins",
+  "version": "1.1.0",
+  "role": "extension",
+  "deps": [
+    "render",
+    "presentation",
+    "carry",
+    "shares",
+    "server",
+    "i18n",
+    "grants",
+    "media",
+    "history",
+    "library",
+    "registry",
+    "build",
+    "items",
+    "layout",
+    "ports",
+    "bays",
+    "apps",
+    "operations",
+    "hotkeys",
+    "mount",
+    "properties",
+    "values",
+    "sources",
+    "files"
+  ],
+  "api": [
+    "pluginsGrants",
+    "loadedPlugins",
+    "coreFor",
+    "loadPlugins"
+  ],
+  "events": [],
+  "slots": [],
+  "fills": []
+}

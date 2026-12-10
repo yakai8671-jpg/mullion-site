@@ -1,0 +1,28 @@
+{
+  "id": "layerentry",
+  "writes": false,
+  "label": "mu.control.layerentry",
+  "script": true,
+  "why": "A button that picks what would go into a layer at a place, through the layer's own add screen over a copy of it, and hands that over instead of putting it in",
+  "standalone": true,
+  "params": {
+    "spec": {
+      "type": "data"
+    },
+    "nodes": {
+      "type": "data"
+    },
+    "place": {
+      "type": "data"
+    },
+    "only": {
+      "type": "string"
+    },
+    "anywhere": {
+      "type": "boolean"
+    },
+    "onPick": {
+      "type": "function"
+    }
+  }
+}

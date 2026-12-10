@@ -1,0 +1,13 @@
+{
+  "id": "recordform",
+  "writes": true,
+  "label": "mu.control.recordform",
+  "script": true,
+  "nestedNodes": true,
+  "why": "A form of the fields of a record",
+  "params": {
+    "port": {
+      "type": "data"
+    }
+  }
+}

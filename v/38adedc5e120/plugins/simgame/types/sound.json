@@ -1,0 +1,32 @@
+{
+  "id": "simgame.sound",
+  "label": "simgame.vtype.sound",
+  "icon": "music-note",
+  "port": "simgame.sound",
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "simgame.prop.name",
+      "default": ""
+    },
+    "audio": {
+      "type": "audio",
+      "label": "simgame.prop.audio",
+      "default": ""
+    },
+    "volume": {
+      "type": "number",
+      "label": "simgame.prop.volume",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    "loop": {
+      "type": "boolean",
+      "label": "simgame.prop.loop",
+      "default": false
+    }
+  },
+  "defaultControl": "summary"
+}

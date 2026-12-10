@@ -1,0 +1,48 @@
+{
+  "id": "core.valuetype",
+  "label": "mu.item.propcatalog",
+  "port": false,
+  "storable": false,
+  "presetNew": false,
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "mu.field.id"
+    },
+    "label": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "label": "mu.field.source"
+    },
+    "params": {
+      "type": "string",
+      "label": "mu.field.params"
+    },
+    "control": {
+      "type": "string",
+      "label": "mu.field.control"
+    },
+    "controls": {
+      "type": "string",
+      "label": "mu.field.accepts"
+    },
+    "sampleParams": {
+      "type": "string",
+      "label": "mu.field.sampleParams"
+    },
+    "sampleValue": {
+      "type": "string",
+      "label": "mu.field.sampleValue"
+    },
+    "usedBy": {
+      "type": "string",
+      "label": "mu.field.usedBy"
+    }
+  },
+  "defaultControl": "summary",
+  "format": {
+    "field": "label"
+  }
+}

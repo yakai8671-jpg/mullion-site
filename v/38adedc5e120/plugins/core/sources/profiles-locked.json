@@ -1,0 +1,7 @@
+{
+  "id": "core.profiles.locked",
+  "label": "core.profile.locked",
+  "type": "boolean",
+  "permissions": ["app:control"],
+  "script": "core.profiles.locked"
+}

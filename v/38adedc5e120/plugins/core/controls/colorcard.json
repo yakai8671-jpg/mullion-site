@@ -1,0 +1,13 @@
+{
+  "id": "colorcard",
+  "writes": true,
+  "label": "mu.control.colorcard",
+  "script": true,
+  "why": "A colour, as a card: a colour circle (hue round it, strength out from the middle), a slider for each of red, green and blue, one for its brightness, and its code (#rrggbb). Empty is the theme's own colour. The colours that used to be the only choices are the type's presets, from the header's presets button.",
+  "params": {
+    "port": {
+      "type": "data"
+    }
+  },
+  "sampleParams": {}
+}

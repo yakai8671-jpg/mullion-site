@@ -1,0 +1,10 @@
+{
+  "id": "about.system",
+  "label": "about.prop.system",
+  "type": "string",
+  "permissions": [
+    "about:read"
+  ],
+  "script": "about.system",
+  "refreshMs": 60000
+}

@@ -1,0 +1,17 @@
+{
+  "id": "bseditor.classgroup",
+  "label": "bseditor.vtype.classgroup",
+  "icon": "collection",
+  "port": "bseditor.classgroup",
+  "storable": false,
+  "presetNew": false,
+  "defaultControl": "summary",
+  "preview": {
+    "control": "bseditor.classbundle"
+  },
+  "default": {
+    "id": "",
+    "kind": "group",
+    "bundle": ""
+  }
+}

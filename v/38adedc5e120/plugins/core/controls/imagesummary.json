@@ -1,0 +1,15 @@
+{
+  "id": "imagesummary",
+  "writes": false,
+  "label": "mu.control.imagesummary",
+  "script": true,
+  "why": "A thumbnail, name and detail from a value summary",
+  "needs": [
+    "summary"
+  ],
+  "params": {
+    "port": {
+      "type": "data"
+    }
+  }
+}

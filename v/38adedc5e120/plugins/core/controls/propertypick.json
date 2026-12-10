@@ -1,0 +1,31 @@
+{
+  "id": "propertypick",
+  "writes": true,
+  "label": "mu.control.propertypick",
+  "script": true,
+  "why": "a dashed button that hands the press to whoever asked to pick a property off an app",
+  "standalone": true,
+  "params": {
+    "label": {
+      "type": "label"
+    },
+    "title": {
+      "type": "label"
+    },
+    "onPick": {
+      "type": "data"
+    },
+    "badge": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    },
+    "onClear": {
+      "type": "data"
+    }
+  },
+  "sampleParams": {
+    "label": "Select"
+  }
+}

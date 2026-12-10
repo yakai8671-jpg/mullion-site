@@ -1,0 +1,26 @@
+{
+  "id": "chooser",
+  "label": "mu.item.chooser",
+  "icon": "box-arrow-in-down",
+  "permissions": ["store:read", "store:write", "grant:write", "window:write"],
+  "presets": false,
+  "properties": {
+    "type": { "type": "string", "label": "mu.field.type", "default": "" },
+    "name": { "type": "string", "label": "mu.prop.presetName", "default": "" },
+    "tags": { "type": "data", "label": "mu.prop.presetTags", "default": null },
+    "groups": { "type": "groupset", "label": "mu.prop.groups", "default": [] },
+    "view": {
+      "type": "enum",
+      "label": "mu.prop.chooser.view",
+      "control": "segments",
+      "default": "grid",
+      "options": [
+        { "value": "grid", "label": "mu.opt.viewGrid", "icon": "grid-3x2-gap-fill" },
+        { "value": "list", "label": "mu.opt.viewList", "icon": "list-ul" }
+      ]
+    },
+    "compatible": { "type": "boolean", "label": "mu.prop.chooser.compatible", "default": false },
+    "search": { "type": "string", "label": "mu.prop.search", "control": "searchbox", "default": "" }
+  },
+  "screen": "core.chooser"
+}

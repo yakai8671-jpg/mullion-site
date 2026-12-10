@@ -1,0 +1,282 @@
+{
+  "id": "bays.sashlist",
+  "label": "bays.item.sashlist",
+  "icon": "collection",
+  "standalone": true,
+  "permissions": [
+    "bays:read",
+    "bays:write"
+  ],
+  "presets": false,
+  "properties": {
+    "target": {
+      "label": "bays.prop.bay",
+      "type": "ref",
+      "link": true,
+      "itemType": {
+        "kind": "standalone"
+      },
+      "default": ""
+    },
+    "bay": {
+      "label": "bays.prop.bay",
+      "type": "string",
+      "default": ""
+    },
+    "mode": {
+      "label": "bays.prop.mode",
+      "type": "enum",
+      "control": "segments",
+      "default": "choose",
+      "options": [
+        {
+          "value": "choose",
+          "label": "mu.opt.modeChoose",
+          "icon": "hand-index"
+        },
+        {
+          "value": "edit",
+          "label": "mu.opt.modeEdit",
+          "icon": "pencil-square"
+        }
+      ]
+    },
+    "align": {
+      "label": "bays.prop.align",
+      "type": "enum",
+      "control": "segments",
+      "default": "start",
+      "options": [
+        {
+          "value": "start",
+          "label": "bays.align.start",
+          "icon": "align-start"
+        },
+        {
+          "value": "center",
+          "label": "bays.align.center",
+          "icon": "align-center"
+        },
+        {
+          "value": "end",
+          "label": "bays.align.end",
+          "icon": "align-end"
+        }
+      ]
+    }
+  },
+  "derived": {
+    "sashes": {
+      "type": "list",
+      "each": {
+        "type": "core.choice"
+      },
+      "label": "bays.vtype.sashes",
+      "from": {
+        "script": "bays.sashTiles"
+      }
+    },
+    "bayName": {
+      "type": "string",
+      "label": "bays.prop.bay",
+      "from": {
+        "script": "bays.linkedName"
+      }
+    },
+    "shownSash": {
+      "type": "string",
+      "label": "bays.value.shown",
+      "from": {
+        "script": "bays.shownSash"
+      }
+    },
+    "entries": {
+      "type": "list",
+      "each": {
+        "type": "bays.sash"
+      },
+      "label": "bays.vtype.sashes",
+      "from": {
+        "script": "bays.sashEntries"
+      },
+      "writable": true
+    },
+    "selecting": {
+      "type": "boolean",
+      "label": "bays.prop.editing",
+      "from": {
+        "script": "bays.selecting"
+      }
+    },
+    "editing": {
+      "type": "boolean",
+      "label": "bays.prop.mode",
+      "from": {
+        "script": "bays.editing"
+      }
+    },
+    "bayId": {
+      "type": "string",
+      "label": "bays.prop.bay",
+      "from": {
+        "script": "bays.linkedId"
+      }
+    }
+  },
+  "actions": {
+    "jump": {
+      "use": "bays.jump",
+      "inputs": {
+        "value": {
+          "payload": "value"
+        }
+      }
+    },
+    "addSash": {
+      "use": "bays.addSash",
+      "inputs": {
+        "id": "bayId"
+      }
+    },
+    "removeSash": {
+      "use": "bays.removeSash",
+      "inputs": {
+        "bay": {
+          "payload": "bay"
+        },
+        "id": {
+          "payload": "id"
+        },
+        "title": {
+          "payload": "title"
+        },
+        "windows": {
+          "payload": "windows"
+        }
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "card",
+      "key": "choose",
+      "visible": {
+        "bind": "selecting"
+      },
+      "options": {
+        "label": {
+          "bind": "bayName"
+        }
+      },
+      "slots": {
+        "bars": [
+          [
+            {
+              "control": "segments",
+              "key": "align",
+              "options": {
+                "value": {
+                  "bind": "align"
+                },
+                "labels": "none",
+                "align": "end"
+              }
+            },
+            {
+              "control": "segments",
+              "key": "mode",
+              "options": {
+                "value": {
+                  "bind": "mode"
+                },
+                "labels": "all",
+                "align": "end"
+              }
+            }
+          ]
+        ],
+        "body": [
+          {
+            "control": "tiles",
+            "key": "sashes",
+            "options": {
+              "options": {
+                "bind": "sashes"
+              },
+              "layout": "grid",
+              "change": "jump",
+              "value": {
+                "bind": "shownSash"
+              },
+              "align": {
+                "bind": "align"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "control": "list",
+      "key": "sash-list",
+      "visible": {
+        "bind": "editing"
+      },
+      "options": {
+        "add": {
+          "action": "addSash",
+          "title": "bays.action.addSash"
+        },
+        "grid": "start"
+      },
+      "layout": [
+        {
+          "control": "card",
+          "key": "sash",
+          "each": {
+            "bind": "entries"
+          },
+          "as": "sash",
+          "options": {
+            "icon": {
+              "bind": "sash.icon"
+            },
+            "discard": "removeSash",
+            "port": true
+          },
+          "slots": {
+            "body": [
+              {
+                "control": "prose",
+                "key": "name",
+                "options": {
+                  "text": {
+                    "bind": "sash.name"
+                  },
+                  "align": "center"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "slots": {
+        "bars": [
+          [
+            {
+              "control": "segments",
+              "key": "mode",
+              "options": {
+                "value": {
+                  "bind": "mode"
+                },
+                "labels": "all",
+                "align": "end"
+              }
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

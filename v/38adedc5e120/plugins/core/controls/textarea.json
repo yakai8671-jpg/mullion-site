@@ -1,0 +1,22 @@
+{
+  "id": "textarea",
+  "writes": true,
+  "label": "mu.control.textarea",
+  "script": true,
+  "why": "the shell's textarea control",
+  "params": {
+    "rows": {
+      "type": "number"
+    },
+    "fill": {
+      "type": "boolean"
+    },
+    "port": {
+      "type": "data"
+    }
+  },
+  "needs": [
+    "setText"
+  ],
+  "deferRefresh": 250
+}

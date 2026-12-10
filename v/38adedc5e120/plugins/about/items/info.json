@@ -1,0 +1,187 @@
+{
+  "id": "about.info",
+  "label": "about.item.info",
+  "icon": "info-circle",
+  "standalone": true,
+  "permissions": [
+    "about:read",
+    "clipboard:write",
+    "plugins:read"
+  ],
+  "presets": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "source": "about.version",
+      "label": "about.prop.version",
+      "readonly": true
+    },
+    "commit": {
+      "type": "string",
+      "source": "about.commit",
+      "label": "about.prop.commit",
+      "readonly": true
+    },
+    "data": {
+      "type": "string",
+      "source": "about.data",
+      "label": "about.prop.data",
+      "readonly": true
+    },
+    "plugins": {
+      "type": "string",
+      "source": "about.plugins",
+      "label": "about.prop.plugins",
+      "readonly": true
+    },
+    "python": {
+      "type": "string",
+      "source": "about.python",
+      "label": "about.prop.python",
+      "readonly": true
+    },
+    "system": {
+      "type": "string",
+      "source": "about.system",
+      "label": "about.prop.system",
+      "readonly": true
+    },
+    "dataDir": {
+      "type": "string",
+      "source": "about.dataDir",
+      "label": "about.prop.dataDir",
+      "readonly": true
+    },
+    "software": {
+      "type": "list",
+      "source": "about.software",
+      "each": {
+        "type": "about.software"
+      },
+      "label": "about.section.software",
+      "readonly": true
+    }
+  },
+  "actions": {
+    "copy": {
+      "use": "about.copy",
+      "inputs": [
+        "version",
+        "commit",
+        "data",
+        "plugins",
+        "python",
+        "system",
+        "dataDir"
+      ]
+    }
+  },
+  "layout": [
+    {
+      "control": "about.logo",
+      "key": "logo",
+      "options": {
+        "version": {
+          "bind": "version"
+        }
+      }
+    },
+    {
+      "control": "card",
+      "key": "facts",
+      "options": {
+        "label": "about.section.facts",
+        "icon": "info-circle"
+      },
+      "slots": {
+        "tools": [
+          {
+            "key": "copy",
+            "verb": "copy",
+            "title": "about.action.copy",
+            "action": "copy"
+          }
+        ]
+      },
+      "layout": [
+        {
+          "control": "props",
+          "key": "rows",
+          "options": {
+            "entries": [
+              "version",
+              "commit",
+              "data",
+              "plugins",
+              "python",
+              "system",
+              "dataDir"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "control": "section",
+      "key": "software",
+      "options": {
+        "label": "about.section.software"
+      },
+      "layout": [
+        {
+          "control": "list",
+          "key": "software-list",
+          "options": {
+            "icon": "box",
+            "of": {
+              "bind": "software"
+            },
+            "port": {
+              "bind": "software"
+            }
+          },
+          "layout": [
+            {
+              "control": "card",
+              "key": "software",
+              "each": {
+                "bind": "software"
+              },
+              "as": "one",
+              "options": {
+                "label": {
+                  "bind": "one.name"
+                },
+                "icon": "box"
+              },
+              "slots": {
+                "body": [
+                  {
+                    "control": "textbox",
+                    "key": "license",
+                    "options": {
+                      "value": {
+                        "bind": "one.license"
+                      }
+                    },
+                    "row": true
+                  },
+                  {
+                    "control": "textbox",
+                    "key": "copyright",
+                    "options": {
+                      "value": {
+                        "bind": "one.copyright"
+                      }
+                    },
+                    "row": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

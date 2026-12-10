@@ -1,0 +1,39 @@
+{
+  "id": "simgame.dialogue",
+  "label": "simgame.vtype.dialogue",
+  "icon": "chat-left-text",
+  "port": "simgame.dialogue",
+  "fields": {
+    "speaker": {
+      "type": "string",
+      "label": "simgame.prop.speaker",
+      "default": ""
+    },
+    "text": {
+      "type": "string",
+      "label": "simgame.prop.text",
+      "default": ""
+    },
+    "x": {
+      "type": "number",
+      "label": "simgame.prop.x",
+      "default": 640,
+      "step": 1
+    },
+    "y": {
+      "type": "number",
+      "label": "simgame.prop.y",
+      "default": 590,
+      "step": 1
+    },
+    "scale": {
+      "type": "number",
+      "label": "simgame.prop.scale",
+      "default": 100,
+      "min": 1,
+      "max": 1000,
+      "step": 1
+    }
+  },
+  "defaultControl": "summary"
+}

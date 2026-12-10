@@ -1,0 +1,25 @@
+{
+  "id": "paint.stroke",
+  "params": {
+    "layers": {
+      "type": "layer"
+    },
+    "history": {
+      "type": "data"
+    },
+    "edit": {
+      "type": "data"
+    }
+  },
+  "results": {
+    "layers": {
+      "type": "layer"
+    },
+    "picked": {
+      "type": "string"
+    },
+    "history": {
+      "type": "data"
+    }
+  }
+}

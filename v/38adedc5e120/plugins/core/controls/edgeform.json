@@ -1,0 +1,13 @@
+{
+  "id": "edgeform",
+  "writes": true,
+  "label": "mu.control.edgeform",
+  "script": true,
+  "standalone": true,
+  "why": "Field forms arranged around a central box",
+  "params": {
+    "groups": {
+      "type": "data"
+    }
+  }
+}

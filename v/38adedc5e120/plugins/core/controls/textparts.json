@@ -1,0 +1,23 @@
+{
+  "id": "textparts",
+  "writes": false,
+  "label": "mu.control.textparts",
+  "script": true,
+  "standalone": true,
+  "why": "Read text as a line or as weighted parts",
+  "params": {
+    "text": {
+      "type": "string",
+      "bind": "read"
+    },
+    "parts": {
+      "type": "data"
+    },
+    "view": {
+      "type": "string"
+    },
+    "empty": {
+      "type": "label"
+    }
+  }
+}

@@ -1,0 +1,375 @@
+{
+  "id": "paint.canvas",
+  "label": "paint.item.canvas",
+  "icon": "brush",
+  "standalone": true,
+  "permissions": [
+    "store:read",
+    "store:write"
+  ],
+  "presets": { "exclude": ["picked", "view", "history", "outline"] },
+  "properties": {
+    "layers": {
+      "type": "layer",
+      "label": "paint.prop.layers",
+      "levels": [
+        [
+          "paint.project"
+        ],
+        [
+          "paint.layer"
+        ]
+      ],
+      "depth": 2,
+      "most": {
+        "paint.project": 1
+      },
+      "default": [
+        {
+          "id": "project",
+          "type": "paint.project",
+          "value": {
+            "width": 1024,
+            "height": 768,
+            "paper": "#ffffff",
+            "output": ""
+          },
+          "children": []
+        }
+      ]
+    },
+    "picked": {
+      "type": "string",
+      "label": "paint.vtype.layer",
+      "default": "",
+      "port": false
+    },
+    "tool": {
+      "type": "paint.tool",
+      "label": "paint.prop.tool",
+      "default": "brush"
+    },
+    "color": {
+      "type": "color",
+      "label": "paint.prop.color",
+      "default": "#202020"
+    },
+    "size": {
+      "type": "number",
+      "label": "paint.prop.size",
+      "default": 12,
+      "min": 1,
+      "max": 400,
+      "step": 1
+    },
+    "tolerance": {
+      "type": "number",
+      "label": "paint.prop.tolerance",
+      "default": 32,
+      "min": 0,
+      "max": 255,
+      "step": 1
+    },
+    "view": {
+      "type": "data",
+      "label": "paint.prop.view",
+      "default": {
+        "zoom": 1,
+        "x": 0,
+        "y": 0
+      },
+      "port": false
+    },
+    "history": {
+      "type": "data",
+      "label": "paint.prop.history",
+      "default": {
+        "past": [],
+        "future": []
+      },
+      "port": false
+    },
+    "outline": {
+      "type": "data",
+      "label": "paint.prop.outline",
+      "default": [],
+      "port": false
+    }
+  },
+  "derived": {
+    "held": {
+      "type": "paint.held",
+      "label": "paint.vtype.held",
+      "writable": true,
+      "from": {
+        "script": "paint.held"
+      }
+    },
+    "noUndo": {
+      "type": "boolean",
+      "label": "paint.tool.undo",
+      "from": {
+        "script": "paint.noUndo"
+      }
+    },
+    "noRedo": {
+      "type": "boolean",
+      "label": "paint.tool.redo",
+      "from": {
+        "script": "paint.noRedo"
+      }
+    },
+    "outlineItems": {
+      "type": "data",
+      "label": "paint.tool.outline",
+      "from": {
+        "script": "paint.outlineItems"
+      }
+    }
+  },
+  "actions": {
+    "stroke": {
+      "use": "paint.stroke",
+      "inputs": {
+        "layers": "layers",
+        "history": "history",
+        "edit": {
+          "payload": "value"
+        }
+      },
+      "outputs": [
+        "layers",
+        "picked",
+        "history"
+      ]
+    },
+    "pickColor": {
+      "use": "paint.color",
+      "inputs": {
+        "value": {
+          "payload": "value"
+        }
+      },
+      "outputs": [
+        "color"
+      ]
+    },
+    "setTool": {
+      "use": "paint.tool",
+      "inputs": {
+        "value": {
+          "payload": "value"
+        }
+      },
+      "outputs": [
+        "tool"
+      ]
+    },
+    "undo": {
+      "use": "paint.history",
+      "inputs": [
+        "layers",
+        "history"
+      ],
+      "with": {
+        "direction": -1
+      },
+      "outputs": [
+        "layers",
+        "history"
+      ]
+    },
+    "redo": {
+      "use": "paint.history",
+      "inputs": [
+        "layers",
+        "history"
+      ],
+      "with": {
+        "direction": 1
+      },
+      "outputs": [
+        "layers",
+        "history"
+      ]
+    },
+    "zoomIn": {
+      "use": "paint.zoom",
+      "inputs": [
+        "view"
+      ],
+      "with": {
+        "by": 1.25
+      },
+      "outputs": [
+        "view"
+      ]
+    },
+    "zoomOut": {
+      "use": "paint.zoom",
+      "inputs": [
+        "view"
+      ],
+      "with": {
+        "by": 0.8
+      },
+      "outputs": [
+        "view"
+      ]
+    },
+    "fit": {
+      "use": "paint.zoom",
+      "inputs": [
+        "view"
+      ],
+      "with": {
+        "by": 0
+      },
+      "outputs": [
+        "view"
+      ]
+    },
+    "setView": {
+      "use": "paint.view",
+      "inputs": {
+        "value": {
+          "payload": "value"
+        }
+      },
+      "outputs": [
+        "view"
+      ]
+    },
+    "setOutline": {
+      "use": "paint.outline",
+      "inputs": {
+        "outline": "outline",
+        "value": {
+          "payload": "value"
+        }
+      },
+      "outputs": [
+        "outline"
+      ]
+    }
+  },
+  "layout": [
+    {
+      "control": "card",
+      "key": "picture",
+      "options": {
+        "label": "paint.control.canvas"
+      },
+      "slots": {
+        "body": [
+          {
+            "control": "paint.canvas",
+            "key": "surface",
+            "options": {
+              "layers": {
+                "bind": "layers"
+              },
+              "picked": {
+                "bind": "picked"
+              },
+              "tool": {
+                "bind": "tool"
+              },
+              "color": {
+                "bind": "color"
+              },
+              "size": {
+                "bind": "size"
+              },
+              "tolerance": {
+                "bind": "tolerance"
+              },
+              "stroke": "stroke",
+              "pick": "pickColor",
+              "setTool": "setTool",
+              "viewport": {
+                "bind": "view"
+              },
+              "outline": {
+                "bind": "outline"
+              },
+              "setView": "setView",
+              "undo": "undo",
+              "redo": "redo"
+            }
+          }
+        ],
+        "bars": [
+          [
+            {
+              "control": "toolbuttons",
+              "key": "zoom",
+              "options": {
+                "buttons": [
+                  {
+                    "key": "zoomOut",
+                    "verb": "zoomOut",
+                    "title": "paint.tool.zoomOut",
+                    "action": "zoomOut"
+                  },
+                  {
+                    "key": "zoomIn",
+                    "verb": "zoomIn",
+                    "title": "paint.tool.zoomIn",
+                    "action": "zoomIn"
+                  },
+                  {
+                    "key": "fit",
+                    "verb": "fit",
+                    "title": "paint.tool.fit",
+                    "action": "fit"
+                  }
+                ]
+              }
+            },
+            {
+              "control": "toolbuttons",
+              "key": "history",
+              "options": {
+                "buttons": [
+                  {
+                    "key": "undo",
+                    "verb": "undo",
+                    "title": "paint.tool.undo",
+                    "action": "undo",
+                    "disabled": {
+                      "bind": "noUndo"
+                    }
+                  },
+                  {
+                    "key": "redo",
+                    "verb": "redo",
+                    "title": "paint.tool.redo",
+                    "action": "redo",
+                    "disabled": {
+                      "bind": "noRedo"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "control": "popupchecklist",
+              "key": "outline",
+              "options": {
+                "items": {
+                  "bind": "outlineItems"
+                },
+                "icon": "bounding-box",
+                "title": "paint.tool.outline",
+                "count": false,
+                "all": false,
+                "change": "setOutline"
+              }
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

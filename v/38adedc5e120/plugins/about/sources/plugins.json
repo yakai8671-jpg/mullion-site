@@ -1,0 +1,10 @@
+{
+  "id": "about.plugins",
+  "label": "about.prop.plugins",
+  "type": "string",
+  "permissions": [
+    "plugins:read"
+  ],
+  "script": "about.plugins",
+  "refreshMs": 60000
+}

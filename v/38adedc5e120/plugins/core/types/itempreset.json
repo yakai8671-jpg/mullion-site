@@ -1,0 +1,11 @@
+{
+  "id": "itempreset",
+  "label": "mu.vtype.itempreset",
+  "icon": "bookmark",
+  "fields": {
+    "item": { "type": "string", "label": "mu.field.item" },
+    "values": { "type": "data" }
+  },
+  "groups": { "label": "mu.field.item" },
+  "defaultControl": "summary"
+}

@@ -1,0 +1,74 @@
+{
+  "id": "simgame.scenes",
+  "label": "simgame.item.scenes",
+  "icon": "collection-play",
+  "standalone": true,
+  "presets": { "exclude": ["picked"] },
+  "properties": {
+    "scenes": {
+      "type": "layer",
+      "label": "simgame.prop.scenes",
+      "levels": [
+        [
+          "simgame.project"
+        ],
+        [
+          "simgame.scene"
+        ],
+        [
+          "simgame.sprite",
+          "simgame.dialogue",
+          "simgame.sound"
+        ]
+      ],
+      "depth": 3,
+      "most": {
+        "simgame.project": 1
+      },
+      "default": []
+    },
+    "picked": {
+      "type": "string",
+      "label": "simgame.vtype.object",
+      "default": ""
+    }
+  },
+  "derived": {
+    "object": {
+      "type": "simgame.object",
+      "label": "simgame.vtype.object",
+      "writable": true,
+      "from": {
+        "script": "simgame.picked"
+      }
+    }
+  },
+  "actions": {
+    "pick": {
+      "use": "simgame.pick",
+      "inputs": {
+        "value": {
+          "payload": "value"
+        }
+      },
+      "outputs": [
+        "picked"
+      ]
+    }
+  },
+  "layout": [
+    {
+      "control": "layer",
+      "key": "scenes",
+      "options": {
+        "value": {
+          "bind": "scenes"
+        },
+        "selected": {
+          "bind": "picked"
+        },
+        "select": "pick"
+      }
+    }
+  ]
+}

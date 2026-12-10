@@ -1,0 +1,12 @@
+{
+  "id": "bseditor.open",
+  "permissions": [
+    "window:write"
+  ],
+  "params": {
+    "type": {
+      "type": "string"
+    }
+  },
+  "results": {}
+}

@@ -1,0 +1,53 @@
+{
+  "name": "operations",
+  "version": "4.2.0",
+  "role": "app",
+  "deps": [
+    "server",
+    "layout",
+    "items",
+    "apps",
+    "history",
+    "registry"
+  ],
+  "api": [
+    "operationsGrants",
+    "operationsReady",
+    "startOperations",
+    "noteControl",
+    "currentFileName",
+    "forgetFile",
+    "scheduleSave",
+    "saveNow",
+    "captureOperation",
+    "historyState",
+    "restoreOperation",
+    "undoOperation",
+    "redoOperation",
+    "loadLayoutText",
+    "rememberFile",
+    "operationsHalted"
+  ],
+  "writes": [
+    "startOperations",
+    "scheduleSave",
+    "saveNow",
+    "captureOperation",
+    "restoreOperation",
+    "undoOperation",
+    "redoOperation",
+    "loadLayoutText",
+    "rememberFile",
+    "forgetFile"
+  ],
+  "events": [
+    "change"
+  ],
+  "slots": [
+    "notice",
+    "halted",
+    "resizing",
+    "deferring"
+  ],
+  "fills": []
+}

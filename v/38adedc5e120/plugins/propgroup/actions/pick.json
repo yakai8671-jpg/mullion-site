@@ -1,0 +1,14 @@
+{
+  "id": "propgroup.pick",
+  "permissions": [],
+  "params": {
+    "value": {
+      "type": "string"
+    }
+  },
+  "results": {
+    "picked": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "catalog.entry",
+  "label": "mu.field.id",
+  "port": false,
+  "storable": false,
+  "presetNew": false,
+  "fields": {
+    "name": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    }
+  },
+  "defaultControl": "summary",
+  "format": {
+    "field": "name"
+  }
+}

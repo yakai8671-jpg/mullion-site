@@ -1,0 +1,41 @@
+{
+  "id": "tutorial.guide",
+  "label": "tutorial.item",
+  "standalone": true,
+  "icon": "mortarboard",
+  "permissions": [
+    "layout:read",
+    "layout:write",
+    "guide:show",
+    "store:read",
+    "hotkeys:read"
+  ],
+  "presets": false,
+  "properties": {
+    "lesson": {
+      "label": "tutorial.prop.lesson",
+      "type": "string",
+      "default": "",
+      "port": false
+    },
+    "step": {
+      "label": "tutorial.prop.step",
+      "type": "number",
+      "default": 0,
+      "port": false
+    },
+    "saved": {
+      "label": "tutorial.prop.saved",
+      "type": "string",
+      "default": "",
+      "port": false
+    },
+    "savedFile": {
+      "label": "tutorial.prop.savedFile",
+      "type": "string",
+      "default": "",
+      "port": false
+    }
+  },
+  "screen": "tutorial.guide"
+}

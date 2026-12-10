@@ -1,0 +1,25 @@
+{
+  "id": "toolbuttons",
+  "writes": false,
+  "label": "mu.control.toolbuttons",
+  "script": true,
+  "why": "icon buttons drawn as a card header's tools",
+  "standalone": true,
+  "params": {
+    "buttons": {
+      "type": "buttons"
+    }
+  },
+  "sampleParams": {
+    "buttons": [
+      {
+        "key": "one",
+        "label": "One"
+      },
+      {
+        "key": "two",
+        "label": "Two"
+      }
+    ]
+  }
+}

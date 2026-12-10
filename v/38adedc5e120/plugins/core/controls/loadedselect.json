@@ -1,0 +1,28 @@
+{
+  "id": "loadedselect",
+  "writes": true,
+  "label": "mu.control.loadedselect",
+  "script": true,
+  "why": "Choose from a dynamically loaded list of values",
+  "minSize": {
+    "width": 120
+  },
+  "maxSize": {
+    "height": 40
+  },
+  "params": {
+    "choices": {
+      "type": "data",
+      "bind": "read"
+    },
+    "refresh": {
+      "type": "action"
+    },
+    "port": {
+      "type": "data"
+    },
+    "picked": {
+      "type": "action"
+    }
+  }
+}

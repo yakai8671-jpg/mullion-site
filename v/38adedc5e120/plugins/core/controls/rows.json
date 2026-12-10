@@ -1,0 +1,16 @@
+{
+  "id": "rows",
+  "writes": true,
+  "label": "mu.control.rows",
+  "script": true,
+  "why": "Picking a saved value: a list of what is in the drawer, and a readout of the one chosen. The value itself is not edited here -- it belongs to the library, and editing it here would edit it for everything else that points at it without saying so. The Library item is where that happens. A list, one row per element, each drawn by the element type's own control. The rows are keyed by position, so the DOM (and anything being typed into it) survives a value change; a reorder moves the values through the existing rows rather than rebuilding them.",
+  "params": {},
+  "needs": [
+    "items",
+    "set",
+    "blank"
+  ],
+  "requiresParams": [
+    "each"
+  ]
+}

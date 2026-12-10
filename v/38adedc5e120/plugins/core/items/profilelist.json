@@ -1,0 +1,129 @@
+{
+  "id": "profilelist",
+  "label": "mu.item.profilelist",
+  "icon": "people",
+  "standalone": true,
+  "permissions": [
+    "app:control",
+    "window:write"
+  ],
+  "properties": {
+    "profiles": {
+      "type": "list",
+      "source": "core.profiles",
+      "each": { "type": "mu.profile" },
+      "label": "mu.profile.vtypes",
+      "readonly": true
+    },
+    "locked": {
+      "type": "boolean",
+      "source": "core.profiles.locked",
+      "label": "core.profile.locked",
+      "readonly": true
+    }
+  },
+  "actions": {
+    "new": {
+      "use": "core.screen",
+      "with": { "type": "profilecreate", "prop": "", "value": "" }
+    },
+    "default": {
+      "use": "core.profile.default",
+      "inputs": { "id": { "payload": "id" } }
+    },
+    "open": {
+      "use": "core.profile.open",
+      "inputs": { "id": { "payload": "id" }, "name": { "payload": "name" } }
+    },
+    "rename": {
+      "use": "core.profile.rename",
+      "inputs": { "id": { "payload": "id" }, "name": { "payload": "name" } }
+    },
+    "remove": {
+      "use": "core.profile.remove",
+      "inputs": { "id": { "payload": "id" }, "name": { "payload": "name" }, "managed": { "payload": "managed" } }
+    }
+  },
+  "layout": [
+    {
+      "control": "props",
+      "key": "lock",
+      "options": { "entries": ["locked"] },
+      "visible": { "bind": "locked" }
+    },
+    {
+      "control": "list",
+      "key": "profile-list",
+      "options": {
+        "icon": "people",
+        "port": { "bind": "profiles" },
+        "of": { "bind": "profiles" }
+      },
+      "slots": {
+        "lead": [
+          {
+            "key": "new",
+            "verb": "create",
+            "title": "mu.profile.newTitle",
+            "action": "new",
+            "disabled": { "bind": "locked" }
+          }
+        ]
+      },
+      "layout": [
+        {
+          "control": "card",
+          "key": "profile",
+          "each": { "bind": "profiles" },
+          "as": "profile",
+          "options": {
+            "label": { "bind": "profile.name" },
+            "icon": { "bind": "profile.icon" },
+            "port": true
+          },
+          "slots": {
+            "lead": [
+              {
+                "key": "default",
+                "verb": "favorite",
+                "title": "mu.profile.makeDefaultTitle",
+                "action": "default",
+                "disabled": { "bind": "profile.default" },
+                "visible": { "bind": "profile.editable" }
+              }
+            ],
+            "tools": [
+              {
+                "key": "open",
+                "verb": "apply",
+                "title": "mu.profile.switchTitle",
+                "action": "open",
+                "disabled": { "bind": "profile.active" },
+                "visible": { "bind": "profile.editable" }
+              },
+              {
+                "key": "rename",
+                "verb": "rename",
+                "title": "mu.profile.rename",
+                "action": "rename",
+                "visible": { "bind": "profile.editable" }
+              },
+              {
+                "key": "remove",
+                "verb": "delete",
+                "title": "mu.profile.removeTitle",
+                "action": "remove",
+                "visible": { "bind": "profile.removable" }
+              }
+            ],
+            "body": [
+              { "control": "textbox", "key": "state", "options": { "value": { "bind": "profile.state" } }, "row": true },
+              { "control": "textbox", "key": "data", "options": { "value": { "bind": "profile.data" } }, "row": true },
+              { "control": "textbox", "key": "dir", "options": { "value": { "bind": "profile.dir" } }, "row": true }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

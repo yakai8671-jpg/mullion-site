@@ -1,0 +1,9 @@
+{
+  "id": "bseditor.classbundle",
+  "writes": false,
+  "label": "bseditor.control.classbundle",
+  "extends": "nodes",
+  "script": true,
+  "why": "a class group's choices, on the cell the editor holds",
+  "params": {}
+}

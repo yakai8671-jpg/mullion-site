@@ -1,0 +1,158 @@
+{
+  "id": "hotkeys.manager",
+  "label": "hotkeys.item.manager",
+  "icon": "keyboard",
+  "standalone": true,
+  "permissions": [
+    "hotkeys:read",
+    "hotkeys:write"
+  ],
+  "presets": false,
+  "properties": {
+    "picking": {
+      "type": "string",
+      "label": "hotkeys.target.picking",
+      "default": ""
+    },
+    "rows": {
+      "type": "list",
+      "source": "hotkeys.rows",
+      "each": {
+        "type": "hotkeys.hotkey"
+      },
+      "label": "hotkeys.section.bindings",
+      "readonly": true
+    },
+    "keys": {
+      "type": "data",
+      "source": "hotkeys.keys",
+      "label": "hotkeys.key.choose",
+      "readonly": true
+    }
+  },
+  "actions": {
+    "add": {
+      "use": "hotkeys.add"
+    },
+    "remove": {
+      "use": "hotkeys.remove",
+      "inputs": {
+        "id": {
+          "payload": "id"
+        }
+      }
+    },
+    "key": {
+      "use": "hotkeys.key",
+      "inputs": {
+        "id": {
+          "payload": "id"
+        },
+        "key": {
+          "payload": "key"
+        }
+      },
+      "outputs": {
+        "picking": "picking"
+      }
+    },
+    "pick": {
+      "use": "hotkeys.pick",
+      "inputs": {
+        "id": {
+          "payload": "id"
+        }
+      },
+      "outputs": {
+        "picking": "picking"
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "section",
+      "key": "bindings",
+      "options": {
+        "label": "hotkeys.section.bindings",
+        "hint": "hotkeys.hint.single"
+      },
+      "layout": [
+        {
+          "control": "list",
+          "key": "hotkey-list",
+          "options": {
+            "add": {
+              "action": "add",
+              "title": "hotkeys.action.add"
+            }
+          },
+          "layout": [
+            {
+              "control": "card",
+              "key": "hotkey",
+              "each": {
+                "bind": "views"
+              },
+              "as": "binding",
+              "options": {
+                "label": {
+                  "bind": "binding.title"
+                },
+                "discard": "remove"
+              },
+              "layout": [
+                {
+                  "control": "choicebutton",
+                  "key": "body",
+                  "options": {
+                    "value": {
+                      "bind": "binding.key"
+                    },
+                    "groups": {
+                      "bind": "binding.groups"
+                    },
+                    "placeholder": {
+                      "bind": "binding.choicePlaceholder"
+                    },
+                    "text": {
+                      "bind": "binding.targetText"
+                    },
+                    "icon": {
+                      "bind": "binding.targetIcon"
+                    },
+                    "title": {
+                      "bind": "binding.targetTitle"
+                    },
+                    "active": {
+                      "bind": "binding.active"
+                    },
+                    "empty": {
+                      "bind": "binding.empty"
+                    },
+                    "warning": {
+                      "bind": "binding.missing"
+                    },
+                    "change": "key",
+                    "pick": "pick"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "derived": {
+    "views": {
+      "type": "list",
+      "each": {
+        "type": "hotkeys.hotkey"
+      },
+      "label": "hotkeys.section.bindings",
+      "from": {
+        "script": "hotkeys.views"
+      }
+    }
+  }
+}

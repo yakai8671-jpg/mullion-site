@@ -1,0 +1,13 @@
+{
+  "id": "preview",
+  "label": "mu.item.preview",
+  "icon": "eye",
+  "standalone": true,
+  "permissions": ["fs:read", "window:write"],
+  "presets": false,
+  "properties": {
+    "input": { "type": "portvalue", "label": "mu.prop.preview.input" },
+    "views": { "type": "data", "label": "mu.prop.preview.views", "default": {} }
+  },
+  "screen": "core.preview"
+}

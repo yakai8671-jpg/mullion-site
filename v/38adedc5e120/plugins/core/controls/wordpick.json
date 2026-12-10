@@ -1,0 +1,25 @@
+{
+  "id": "wordpick",
+  "writes": true,
+  "label": "mu.control.wordpick",
+  "script": true,
+  "why": "A word chosen from a dropdown, or a new one typed in its place",
+  "needs": [
+    "text",
+    "setText"
+  ],
+  "params": {
+    "choices": {
+      "type": "data"
+    },
+    "none": {
+      "type": "label"
+    },
+    "create": {
+      "type": "label"
+    },
+    "placeholder": {
+      "type": "label"
+    }
+  }
+}

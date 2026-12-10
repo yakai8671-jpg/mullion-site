@@ -1,0 +1,22 @@
+{
+  "id": "simgame.scene",
+  "label": "simgame.vtype.scene",
+  "icon": "film",
+  "port": "simgame.scene",
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "simgame.prop.name",
+      "default": ""
+    },
+    "events": {
+      "type": "list",
+      "each": {
+        "type": "simgame.event"
+      },
+      "label": "simgame.section.events",
+      "default": []
+    }
+  },
+  "defaultControl": "summary"
+}

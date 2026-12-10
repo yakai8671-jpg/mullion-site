@@ -1,0 +1,40 @@
+{
+  "id": "simgame.sprite",
+  "label": "simgame.vtype.sprite",
+  "icon": "image",
+  "port": "simgame.sprite",
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "simgame.prop.name",
+      "default": ""
+    },
+    "image": {
+      "type": "image",
+      "label": "simgame.prop.image",
+      "default": "",
+      "maxBytes": 8388608
+    },
+    "x": {
+      "type": "number",
+      "label": "simgame.prop.x",
+      "default": 640,
+      "step": 1
+    },
+    "y": {
+      "type": "number",
+      "label": "simgame.prop.y",
+      "default": 360,
+      "step": 1
+    },
+    "scale": {
+      "type": "number",
+      "label": "simgame.prop.scale",
+      "default": 100,
+      "min": 1,
+      "max": 1000,
+      "step": 1
+    }
+  },
+  "defaultControl": "summary"
+}

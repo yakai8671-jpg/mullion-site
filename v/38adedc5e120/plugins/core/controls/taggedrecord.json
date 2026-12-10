@@ -1,0 +1,24 @@
+{
+  "id": "taggedrecord",
+  "writes": true,
+  "label": "mu.control.taggedrecord",
+  "script": true,
+  "why": "Edit a name and a set of tags",
+  "needs": [
+    "name",
+    "setName",
+    "tags",
+    "setTags"
+  ],
+  "params": {
+    "namePlaceholder": {
+      "type": "label"
+    },
+    "tagPlaceholder": {
+      "type": "label"
+    },
+    "removeLabel": {
+      "type": "label"
+    }
+  }
+}

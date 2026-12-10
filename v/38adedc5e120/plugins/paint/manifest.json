@@ -1,0 +1,83 @@
+{
+  "id": "paint",
+  "name": "Paint",
+  "version": "1.0.0",
+  "description": "A paint app of five windows: the tools (brush, eraser, fill, colour picker, with their settings), the picked tool's settings (an item link to the tools window), the canvas (zoom, undo, the layers' outlines, in its bar), the layer tree (the project at the top -- sheet, paper, export -- and the layers under it) and the layer edit window (the picked layer's stack, applied from the top down: 'create layer' -- an empty picture of its size and background colour, which with the normal blend takes the place of what was above it --, 'load image' -- a picture, where strokes are painted --, filters, and 'transform' placing the layer on the sheet: position, scale, rotation, opacity, blend).",
+  "api": 1,
+  "translations": "i18n.json",
+  "types": [
+    "types/modifier.json",
+    "types/layer.json",
+    "types/project.json",
+    "types/held.json",
+    "types/tool.json"
+  ],
+  "controls": [
+    "controls/canvas.json"
+  ],
+  "actions": [
+    "actions/pick.json",
+    "actions/stroke.json",
+    "actions/color.json",
+    "actions/tool.json",
+    "actions/export.json",
+    "actions/mod-add.json",
+    "actions/history.json",
+    "actions/zoom.json",
+    "actions/view.json",
+    "actions/outline.json",
+    "actions/mod-toggle.json"
+  ],
+  "items": [
+    "items/canvas.json",
+    "items/tools.json",
+    "items/toolsettings.json",
+    "items/layers.json",
+    "items/edit.json"
+  ],
+  "apps": [
+    "apps/canvas.json"
+  ],
+  "scripts": [
+    "scripts.js",
+    "canvas.js"
+  ],
+  "permissions": [
+    "store:read",
+    "store:write"
+  ],
+  "provides": {
+    "itemTypes": [
+      "paint.canvas",
+      "paint.tools",
+      "paint.toolSettings",
+      "paint.layers",
+      "paint.edit"
+    ],
+    "valueTypes": [
+      "paint.modifier",
+      "paint.layer",
+      "paint.project",
+      "paint.held",
+      "paint.tool"
+    ],
+    "controls": [
+      "paint.canvas"
+    ],
+    "permissions": [],
+    "actions": [
+      "paint.pick",
+      "paint.stroke",
+      "paint.color",
+      "paint.tool",
+      "paint.export",
+      "paint.mod.add",
+      "paint.history",
+      "paint.zoom",
+      "paint.view",
+      "paint.outline",
+      "paint.mod.toggle"
+    ]
+  },
+  "requires": []
+}

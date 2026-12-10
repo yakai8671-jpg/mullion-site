@@ -1,0 +1,21 @@
+{
+  "id": "imagebox",
+  "writes": true,
+  "label": "mu.control.imagebox",
+  "script": true,
+  "why": "An image property: the picture itself, and a way to put one in. The file picker reads the file here, in the browser, into the value -- the picture is data, so taking one needs no filesystem permission and the file can be gone afterwards. Too large a picture is refused with a note rather than written and then refused by the library. Laid out the way promptmanager's image blocks are: with nothing in it, one dashed button across the whole width that says what it does; with a picture, the picture itself, with a round button to take it away that shows when the pointer is over it. A file dropped anywhere on it is taken the same as one picked. `compact` is the one-line form, for a property table: a small button, a thumbnail and the note, side by side.",
+  "params": {
+    "maxBytes": {
+      "type": "number"
+    },
+    "compact": {
+      "type": "boolean"
+    }
+  },
+  "needs": [
+    "setSrc",
+    "clear",
+    "facts",
+    "maxBytes"
+  ]
+}

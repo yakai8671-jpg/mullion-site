@@ -1,0 +1,17 @@
+{
+  "id": "bseditor.classone",
+  "label": "bseditor.vtype.class",
+  "icon": "tag",
+  "port": "bseditor.classone",
+  "storable": false,
+  "presetNew": false,
+  "defaultControl": "summary",
+  "preview": {
+    "control": "bseditor.classnote"
+  },
+  "default": {
+    "id": "",
+    "kind": "class",
+    "className": ""
+  }
+}

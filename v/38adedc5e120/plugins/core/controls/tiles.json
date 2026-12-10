@@ -1,0 +1,47 @@
+{
+  "id": "tiles",
+  "writes": true,
+  "label": "mu.control.tiles",
+  "script": true,
+  "why": "One of a set of choices as icon tiles or rows of buttons: the choices are bound or fixed, pressing one chooses it (writes the value, or runs `change` with { value }). A choice, not a value of its own, so no grip.",
+  "standalone": true,
+  "minSize": {
+    "width": 40,
+    "height": 40
+  },
+  "params": {
+    "options": {
+      "type": "data",
+      "bind": "read"
+    },
+    "layout": {
+      "type": "string",
+      "bind": "read"
+    },
+    "align": {
+      "type": "string",
+      "bind": "read"
+    },
+    "change": {
+      "type": "action",
+      "payload": {
+        "value": "string"
+      }
+    }
+  },
+  "sampleParams": {
+    "options": [
+      {
+        "value": "one",
+        "label": "One",
+        "icon": "star"
+      },
+      {
+        "value": "two",
+        "label": "Two",
+        "icon": "heart"
+      }
+    ],
+    "layout": "grid"
+  }
+}

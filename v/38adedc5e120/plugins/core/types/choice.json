@@ -1,0 +1,31 @@
+{
+  "id": "core.choice",
+  "label": "mu.control.tiles",
+  "port": false,
+  "storable": false,
+  "presetNew": false,
+  "fields": {
+    "value": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "tint": {
+      "type": "string"
+    },
+    "lit": {
+      "type": "boolean"
+    }
+  },
+  "defaultControl": "summary",
+  "format": {
+    "field": "label"
+  }
+}

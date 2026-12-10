@@ -1,0 +1,16 @@
+{
+  "id": "paint.outline",
+  "params": {
+    "outline": {
+      "type": "data"
+    },
+    "value": {
+      "type": "data"
+    }
+  },
+  "results": {
+    "outline": {
+      "type": "data"
+    }
+  }
+}

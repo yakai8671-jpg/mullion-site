@@ -1,0 +1,40 @@
+{
+  "id": "bayslot",
+  "label": "mu.item.bayslot",
+  "icon": "bay",
+  "standalone": true,
+  "presets": false,
+  "permissions": [
+    "bays:read"
+  ],
+  "properties": {
+    "bay": {
+      "label": "mu.item.bayslot",
+      "type": "string",
+      "default": "",
+      "readonly": true
+    }
+  },
+  "derived": {
+    "title": {
+      "type": "string",
+      "label": "mu.item.bayslot",
+      "from": {
+        "script": "core.bayslot.title"
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "card",
+      "key": "slot",
+      "options": {
+        "label": {
+          "bind": "title"
+        },
+        "empty": "mu.bay.slotEmpty"
+      },
+      "layout": []
+    }
+  ]
+}

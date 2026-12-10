@@ -1,0 +1,14 @@
+{
+  "id": "namedvalue",
+  "writes": false,
+  "label": "mu.control.namedvalue",
+  "extends": "nodes",
+  "script": true,
+  "standalone": true,
+  "why": "A named value shown as its value alone, read-only, in the card of its own kind (a text to type in, a picture or a video on a stage, a sound in the player), by its kind at run time. It only shows the value; namededitor is the one that writes it",
+  "params": {
+    "port": {
+      "type": "data"
+    }
+  }
+}

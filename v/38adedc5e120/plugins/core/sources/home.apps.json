@@ -1,0 +1,8 @@
+{
+  "id": "core.home.apps",
+  "label": "mu.item.dashboard",
+  "type": "list",
+  "each": { "type": "core.homelaunch" },
+  "permissions": ["apps:read"],
+  "script": "core.home.apps"
+}

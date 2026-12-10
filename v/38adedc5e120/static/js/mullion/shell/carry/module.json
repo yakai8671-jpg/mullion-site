@@ -1,0 +1,15 @@
+{
+  "name": "carry",
+  "version": "1.0.0",
+  "role": "base",
+  "deps": [],
+  "api": [
+    "registerReceiver",
+    "carriedPort",
+    "offersFor",
+    "receiverNames"
+  ],
+  "events": [],
+  "slots": [],
+  "fills": []
+}

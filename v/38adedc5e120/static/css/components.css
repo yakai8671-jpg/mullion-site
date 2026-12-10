@@ -1,0 +1,731 @@
+/* The shared widgets: buttons, inputs, panels, the corner notice. Controls are
+ * built out of these, which is why an item written by a plugin looks like
+ * one written here. */
+/* -- Buttons ---------------------------------------------------------- */
+.btn {
+  appearance: none;
+  border: var(--border-width) solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--fg);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.btn:hover {
+  background: var(--bg-hover);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.btn-danger {
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  background: var(--danger);
+  color: var(--danger-fg);
+}
+
+/* -- Inputs / select --------------------------------------------------- */
+.input,
+.select {
+  appearance: none;
+  border: var(--border-width) solid var(--border);
+  background: var(--input-bg);
+  color: var(--fg);
+  border-radius: var(--radius);
+  padding: 6px 8px;
+}
+
+.input:focus,
+.select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* -- Panel / card -------------------------------------------------- */
+.panel {
+  background: var(--bg-elevated);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* -- Badge ------------------------------------------------------------ */
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--bg-hover);
+  color: var(--fg-muted);
+}
+
+/* -- Empty state -------------------------------------------------- */
+.empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  color: var(--fg-muted);
+  padding: var(--space-5);
+  text-align: center;
+}
+
+.empty-state .icon {
+  font-size: 32px;
+}
+
+/* -- A notice with nobody to ask: a corner, not a screen -------------- */
+.mu-toasts {
+  position: fixed;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: min(420px, 90vw);
+}
+
+.mu-toast {
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-elevated);
+  border: var(--border-width) solid var(--danger);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+/* A record card with no value shows its guide without a frame. */
+.mu-recordcard-remove { margin-left: var(--space-1); }
+.mu-recordcard-remove[hidden] { display: none; }
+
+/* Nothing selected: only the guide, with no frame of its own. */
+.mu-recordcard.is-empty {
+  border-color: transparent;
+  background: transparent;
+}
+
+.mu-recordcard.is-empty > .mu-sidecard-head { display: none; }
+
+.mu-recordcard.is-empty .mu-fieldform {
+  border-color: transparent;
+  background: transparent;
+}
+
+.mu-detail-summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.mu-detail-summary-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mu-detail-summary-meta {
+  color: var(--fg-muted);
+  font-size: var(--font-size-small);
+}
+
+.mu-detail-summary.has-problems .mu-detail-summary-meta {
+  color: var(--danger);
+}
+
+.mu-image-summary { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.mu-image-summary-picture { flex: 0 0 auto; width: 2.5rem; height: 2.5rem; border: var(--border-width) solid var(--border); border-radius: var(--radius); background: var(--bg-inset); object-fit: cover; }
+.mu-image-summary-picture[hidden] { display: none; }
+.mu-image-summary-text { display: flex; flex-direction: column; min-width: 0; }
+.mu-image-summary-name, .mu-image-summary-detail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-image-summary-name { font-weight: 600; }
+.mu-image-summary-detail { color: var(--fg-muted); font-size: var(--font-size-small); }
+
+/* One run inside its card: the picture, then when it ran and what went in and came out. */
+.mu-media-details {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.mu-media-details-thumb {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--bg-inset);
+  color: var(--fg-muted);
+  font-size: 1.25rem;
+}
+
+.mu-media-details-thumb img,
+.mu-media-details-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mu-media-details-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mu-media-details-title {
+  font-weight: 600;
+  font-size: var(--font-size-small);
+}
+
+.mu-media-details-line,
+.mu-media-details-line.is-output {
+  overflow: hidden;
+  color: var(--fg-muted);
+  font-size: var(--font-size-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mu-media-details-line.is-output {
+  font-family: var(--font-mono);
+}
+
+/* ---- the box model: one box ---- */
+/* Centred: the fields outside the element (a margin) round a dashed box -- the element's edge, where its border
+   is -- with the fields inside it (a padding) round what it holds; under it the shorthands. */
+.mu-edgeform {
+  display: flex;
+  flex-direction: column;
+  /* Centred while it fits; narrower than the box, it scrolls from its start rather than being cut at both ends. */
+  align-items: safe center;
+  overflow-x: auto;
+  /* The whole width of its place (a control's box lays it out as a flex item, which would fit it to its content). */
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  gap: 0.375rem;
+}
+
+.mu-edgeform-ring,
+.mu-edgeform-box {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  justify-content: center;
+  justify-items: center;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.mu-edgeform-box {
+  grid-column: 2;
+  grid-row: 2;
+  padding: 0.375rem;
+  border: 1px dashed var(--border, rgba(127, 127, 127, 0.5));
+  border-radius: var(--radius, 6px);
+}
+
+.mu-edgeform-ring .mu-edgeform-part { min-width: max-content; }
+/* The choices round the box keep their words: they are short, and a cut one says nothing. */
+.mu-edgeform-ring .mu-fieldform-cell,
+.mu-edgeform-ring .mu-fieldform-select { flex-shrink: 0; width: 3.5rem; }
+.mu-edgeform-ring .mu-fieldform-cell { padding: 0.125rem 0.25rem; }
+.mu-edgeform-ring, .mu-edgeform-box { gap: 0.25rem; }
+.mu-edgeform-box { padding: 0.25rem; }
+.mu-edgeform-part[hidden] { display: none; }
+.mu-edgeform-part.is-top, .mu-edgeform-part.is-innerTop { grid-column: 2; grid-row: 1; }
+.mu-edgeform-part.is-start, .mu-edgeform-part.is-innerStart { grid-column: 1; grid-row: 2; }
+.mu-edgeform-part.is-end, .mu-edgeform-part.is-innerEnd { grid-column: 3; grid-row: 2; }
+.mu-edgeform-part.is-bottom, .mu-edgeform-part.is-innerBottom { grid-column: 2; grid-row: 3; }
+.mu-edgeform-center { grid-column: 2; grid-row: 2; min-width: 1rem; min-height: 1.5rem; border-radius: var(--radius, 6px); background: var(--bg-elevated); }
+.mu-edgeform-part.is-first, .mu-edgeform-part.is-second { display: flex; flex-wrap: wrap; align-self: stretch; }
+.mu-edgeform-part.is-first { margin-top: 0.25rem; }
+
+.mu-edgeform-part.is-first .mu-fieldform-cell,
+.mu-edgeform-part.is-second .mu-fieldform-cell { flex: 1 1 auto; }
+
+.mu-prose { margin: 0; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+.mu-inforow { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem; min-width: 0; padding: 0.25rem 0.375rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elevated); }
+.mu-inforow-icon[hidden] { display: none; }
+.mu-inforow-label { flex: 0 0 auto; min-width: 0; max-width: 40%; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); padding: 0 0.375rem; font-family: var(--font-mono); font-size: var(--font-size-small); text-overflow: ellipsis; white-space: nowrap; }
+/* Quiet text that clips: an info row's, a status row's (flex there), a
+   plugin's line of the same kind. */
+.mu-inforow-text,
+.mu-statusrow-text { flex: 1 1 4rem; min-width: 0; overflow: hidden; color: var(--fg-muted); font-size: var(--font-size-small); text-overflow: ellipsis; white-space: nowrap; }
+
+.mu-choicebutton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.mu-choicebutton-select {
+  flex: 0 0 9.5rem;
+  min-width: 0;
+}
+
+.mu-choicebutton-button {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.mu-choicebutton-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mu-choicebutton-button.is-empty {
+  border-style: dashed;
+  color: var(--fg-muted);
+}
+
+.mu-choicebutton-button.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mu-choicebutton.is-missing .mu-choicebutton-button {
+  color: var(--danger, #c0392b);
+}
+
+.mu-outputtext-body { min-width: 0; padding: var(--space-2); overflow-wrap: anywhere; }
+.mu-outputtext-body.is-empty,
+.mu-textparts.is-empty { display: flex; align-items: center; justify-content: center; min-height: 5rem; color: var(--fg-muted); text-align: center; }
+.mu-outputtext-body.is-shrunk { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-outputtext-body.is-empty.is-shrunk { display: block; min-height: 0; }
+
+/* -- part: a name and its tags as chips -------------------------------- */
+.mu-taggedrecord,
+.mu-grouppick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  min-width: 0;
+}
+
+.mu-taggedrecord-name {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+
+.mu-taggedrecord-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.mu-taggedrecord-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  max-width: 12rem;
+  padding: 0.0625rem 0.125rem 0.0625rem var(--space-2);
+  border: var(--border-width) solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-inset);
+  color: var(--fg);
+  font-size: var(--font-size-small);
+}
+
+.mu-taggedrecord-chip > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mu-taggedrecord-remove {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg-muted);
+  cursor: pointer;
+  font-size: var(--font-size-small);
+  line-height: 1;
+}
+
+.mu-taggedrecord-remove:hover {
+  background: var(--danger);
+  color: var(--danger-fg);
+}
+
+.mu-taggedrecord-add {
+  flex: 1 1 6rem;
+  min-width: 4rem;
+}
+
+/* A word from a dropdown, or typed over it: the text box leaves the dropdown's own button free. */
+.mu-wordpick { position: relative; flex: 1 1 auto; width: 100%; min-width: 0; }
+.mu-wordpick > .mu-prop-select { width: 100%; padding-right: 1.75rem; text-overflow: ellipsis; }
+.mu-wordpick > .mu-wordpick-caret { position: absolute; top: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; width: 1.75rem; color: var(--fg-muted); font-size: 0.75rem; pointer-events: none; }
+.mu-wordpick > .mu-wordpick-input { position: absolute; top: 0; left: 0; bottom: 0; width: calc(100% - 1.75rem); border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.mu-wordpick > .mu-wordpick-input[hidden] { display: none; }
+
+.mu-picture-preview { display: flex; justify-content: center; }
+.mu-picture-preview > img { display: block; max-width: 100%; max-height: 12rem; border-radius: var(--radius); }
+
+.mu-nodegrid { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }
+.mu-nodegrid-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); align-content: start; gap: var(--space-2); min-width: 0; }
+.mu-nodegrid-empty, .mu-mediaelement-empty { padding: var(--space-2); color: var(--fg-muted); text-align: center; }
+.mu-nodegrid-empty[hidden] { display: none; }
+.mu-mediaelement-media { display: block; width: 100%; max-height: 18rem; object-fit: contain; border-radius: var(--radius); background: var(--bg-elevated); }
+.mu-mediaelement-text { overflow-wrap: anywhere; white-space: pre-wrap; }
+.mu-mediaelement { min-width: 0; width: 100%; }
+
+/* -- a picture, a video or a character, as an input ---------------------- */
+.mu-mediacard-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-1);
+}
+
+.mu-mediacard-shown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 7rem;
+  max-height: 14rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: repeating-conic-gradient(var(--bg-inset) 0 25%, var(--bg-elevated) 0 50%) 50% / 12px 12px;
+}
+
+.mu-mediacard-shown.is-empty {
+  cursor: pointer;
+}
+
+.mu-mediacard-shown > img,
+.mu-mediacard-shown > video {
+  max-width: 100%;
+  max-height: 14rem;
+  object-fit: contain;
+}
+
+.mu-mediacard-empty {
+  padding: var(--space-2);
+  color: var(--fg-muted);
+  font-size: var(--font-size-small);
+  text-align: center;
+}
+
+.mu-notice { display: flex; align-items: center; gap: var(--space-1); color: var(--fg-muted); font-size: var(--font-size-small); }
+.mu-notice[data-state="error"] { color: var(--danger); }
+
+.mu-notice[data-state="ok"] > i { color: var(--accent); }
+
+.mu-textparts { padding: var(--space-2); overflow-wrap: anywhere; }
+.mu-textparts.is-cards { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.mu-textparts-part { display: flex; align-items: baseline; gap: var(--space-1); max-width: 100%; padding: 0 var(--space-2); border: var(--border-width) solid var(--border); border-radius: var(--radius); background: var(--bg-elevated); font-size: var(--font-size-small); line-height: 1.6; }
+.mu-textparts-part > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-textparts-weight { flex: 0 0 auto; color: var(--fg-muted); font-family: var(--font-mono); }
+
+/* One thing put down: a card, its header, what it is. */
+.mu-valuecard {
+  position: relative;
+}
+
+.mu-valuecard-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-2);
+}
+
+.mu-valuecard-text {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.mu-valuecard-picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 10rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: repeating-conic-gradient(var(--bg-inset) 0 25%, var(--bg-elevated) 0 50%) 50% / 12px 12px;
+}
+
+.mu-valuecard-picture > img,
+.mu-valuecard-picture > video {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.mu-valuecard-said {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.mu-valuecard-said.is-empty {
+  color: var(--fg-muted);
+  text-align: center;
+}
+
+/* Shrunk: a 4rem picture and one line of what it says. */
+.mu-valuecard.is-shrunk .mu-valuecard-picture {
+  height: 4rem;
+}
+
+.mu-valuecard.is-shrunk .mu-valuecard-said,
+.mu-valuecard.is-shrunk .mu-valuecard-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mu-valuecard.is-shrunk .mu-valuecard-text {
+  height: 2rem;
+  resize: none;
+}
+
+/* A card that has a name of its own (a property group's entry): a field
+ * above the value, folded away with the rest when the card is shrunk. */
+.mu-valuecard-name {
+  padding: var(--space-2) var(--space-2) 0;
+}
+
+.mu-valuecard-name .input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.mu-valuecard.is-shrunk .mu-valuecard-name {
+  display: none;
+}
+
+/* The value alone, inside a card of the shell's. */
+.mu-valuecard.is-bare {
+  border: 0;
+  background: none;
+}
+
+.mu-valuecard.is-bare .mu-valuecard-body {
+  padding: 0;
+}
+
+.mu-valuecard.is-bare > .mu-valuecard-head {
+  display: none !important;
+}
+
+/* LoRA Training: the training pictures, each with its caption under it. */
+.mu-captionedimages-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.mu-captionedimages-label {
+  color: var(--fg-muted);
+  font-size: var(--font-size-small);
+}
+
+.mu-captionedimages-gap {
+  flex: 1;
+}
+
+.mu-captionedimages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: var(--space-2);
+  padding: var(--space-2);
+}
+
+.mu-captionedimages-grid:empty {
+  display: none;
+}
+
+.mu-captionedimage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.mu-captionedimage-picture {
+  position: relative;
+  overflow: hidden;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius);
+  background: repeating-conic-gradient(var(--bg-inset) 0 25%, var(--bg-elevated) 0 50%) 50% / 12px 12px;
+}
+
+.mu-captionedimage-picture > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.mu-captionedimage-tools {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: flex;
+  gap: 2px;
+}
+
+.mu-captionedimage-tools > .mu-icon-button {
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+}
+
+.mu-captionedimage-caption {
+  width: 100%;
+  min-height: 4.5em;
+  resize: vertical;
+  font-size: var(--font-size-small);
+}
+
+.mu-captionedimage.is-busy .mu-captionedimage-caption {
+  opacity: 0.6;
+}
+
+/* .mu-aidedtext: also the card plugins hold their own text parts in. */
+.mu-aidedtext {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+}
+
+.mu-aidedtext-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  padding-bottom: var(--space-1);
+  border-bottom: var(--border-width) solid var(--border);
+}
+
+.mu-aidedtext-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.mu-aidedtext-instruction {
+  width: 100%;
+  resize: vertical;
+}
+
+.mu-aidedtext-note {
+  color: var(--fg-muted);
+  font-size: var(--font-size-small);
+}
+
+/* The view not chosen, and the header when there is nothing to switch. */
+.mu-aidedtext [hidden] {
+  display: none;
+}
+
+/* The sentence itself, in the sentence card: the width of the card and
+   tall enough to read a few lines without scrolling. */
+.mu-aidedtext-text {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 6em;
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+/* -- shared looks for plugins -------------------------------------------
+   A look more than one plugin draws: written once here, the plugin's own
+   class keeping only what differs. */
+
+/* A small pill button: a view switch, an add, a toolbar toggle. */
+.mu-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 1.5rem;
+  padding: 0 0.6rem;
+  border: var(--border-width) solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg-muted);
+  font: inherit;
+  font-size: var(--font-size-small);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* :where keeps it light, so a plugin's own hover or active wins. */
+:where(.mu-pill:not(:disabled)):hover {
+  background: var(--bg-hover);
+  color: var(--fg);
+}
+
+/* bubbles: a conversation as speech bubbles (plugins/core/scripts/bubbles.js). */
+.mu-bubbles { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-2); overflow: auto; }
+.mu-bubbles-empty { padding: var(--space-2); color: var(--fg-muted); text-align: center; }
+.mu-bubble-row { display: flex; cursor: pointer; }
+.mu-bubble-row.is-right { justify-content: flex-end; }
+.mu-bubble-row.is-narration { justify-content: center; }
+.mu-bubble { position: relative; display: flex; flex-direction: column; gap: 2px; max-width: 80%; padding: var(--space-1) var(--space-2); border: 1px solid var(--border); border-radius: calc(var(--radius) * 3); background: var(--bg-elevated); overflow-wrap: anywhere; white-space: pre-wrap; }
+.mu-bubble-row.is-left .mu-bubble { border-bottom-left-radius: var(--radius); }
+.mu-bubble-row.is-right .mu-bubble { border-bottom-right-radius: var(--radius); }
+.mu-bubble-row.is-thought .mu-bubble { border-style: dashed; border-radius: calc(var(--radius) * 5); background: transparent; font-style: italic; }
+.mu-bubble-row.is-narration .mu-bubble { max-width: 100%; border-color: transparent; background: transparent; color: var(--fg-muted); text-align: center; }
+.mu-bubble-name { font-size: 0.8em; font-weight: 600; color: var(--accent); }
+.mu-bubble-row.is-right .mu-bubble-name { text-align: right; }
+.mu-bubble-sound { position: absolute; right: -1.2em; bottom: 0; font-size: 0.8em; color: var(--fg-muted); }
+.mu-bubble-row.is-right .mu-bubble-sound { right: auto; left: -1.2em; }
+.mu-player-options { min-width: 11rem; }
+.mu-player-options .mu-popcheck-text { flex: none; }
+.mu-player-options select { flex: 1; min-width: 0; }
+.mu-bubble-row.is-current .mu-bubble { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }

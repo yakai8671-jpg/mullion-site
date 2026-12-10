@@ -1,0 +1,22 @@
+{
+  "id": "paint.history",
+  "params": {
+    "layers": {
+      "type": "layer"
+    },
+    "history": {
+      "type": "data"
+    },
+    "direction": {
+      "type": "number"
+    }
+  },
+  "results": {
+    "layers": {
+      "type": "layer"
+    },
+    "history": {
+      "type": "data"
+    }
+  }
+}

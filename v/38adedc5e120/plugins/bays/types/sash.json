@@ -1,0 +1,42 @@
+{
+  "id": "bays.sash",
+  "label": "bays.vtype.sash",
+  "icon": "window-stack",
+  "storable": false,
+  "fields": {
+    "bay": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "tree": {
+      "type": "data"
+    },
+    "hasTree": {
+      "type": "boolean"
+    },
+    "windows": {
+      "type": "number"
+    }
+  },
+  "port": "bays.sash",
+  "portAccepts": [],
+  "defaultControl": "summary",
+  "format": {
+    "field": "title"
+  },
+  "list": {},
+  "preset": {
+    "list": {
+      "label": "bays.vtype.sashes",
+      "icon": "window-stack"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "vector",
+  "writes": true,
+  "label": "mu.control.vector",
+  "script": true,
+  "why": "Several numbers on one line. Each axis is a label and a value until it is picked; then it becomes a stepper and the others fold back to their label. Nothing is rebuilt when that happens -- both halves of every axis exist from the start and one of them is hidden -- so a value can be typed into without the row moving under the caret.",
+  "params": {
+    "step": {
+      "type": "number"
+    },
+    "ordered": {
+      "type": "boolean"
+    },
+    "locked": {
+      "type": "data",
+      "bind": "read"
+    },
+    "change": {
+      "type": "action",
+      "payload": {
+        "value": "data"
+      }
+    }
+  },
+  "needs": [
+    "axes",
+    "axisValue",
+    "setAxis"
+  ],
+  "requiresParams": [
+    "axes"
+  ]
+}

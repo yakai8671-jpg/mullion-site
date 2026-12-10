@@ -1,0 +1,54 @@
+{
+  "id": "paint.layer",
+  "label": "paint.vtype.layer",
+  "icon": "layers",
+  "port": "paint.layer",
+  "fields": {
+    "modifiers": {
+      "type": "list",
+      "each": {
+        "type": "paint.modifier"
+      },
+      "label": "paint.section.modifiers",
+      "default": [
+        {
+          "kind": "create",
+          "amount": 0,
+          "on": true,
+          "name": "",
+          "size": [
+            1024,
+            768
+          ],
+          "blend": "source-over",
+          "image": "",
+          "x": 0,
+          "y": 0,
+          "scale": 100,
+          "rotation": 0,
+          "opacity": 100,
+          "fill": ""
+        },
+        {
+          "kind": "transform",
+          "amount": 0,
+          "on": true,
+          "name": "",
+          "size": [
+            1024,
+            768
+          ],
+          "blend": "source-over",
+          "image": "",
+          "x": 0,
+          "y": 0,
+          "scale": 100,
+          "rotation": 0,
+          "opacity": 100,
+          "fill": ""
+        }
+      ]
+    }
+  },
+  "defaultControl": "summary"
+}

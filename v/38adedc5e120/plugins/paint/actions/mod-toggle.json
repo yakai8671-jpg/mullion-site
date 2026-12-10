@@ -1,0 +1,24 @@
+{
+  "id": "paint.mod.toggle",
+  "params": {
+    "mods": {
+      "type": "list",
+      "each": {
+        "type": "paint.modifier"
+      },
+      "entries": true
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "results": {
+    "mods": {
+      "type": "list",
+      "each": {
+        "type": "paint.modifier"
+      },
+      "entries": true
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "swatches",
+  "writes": true,
+  "label": "mu.control.swatches",
+  "script": true,
+  "why": "A choice of colour, as the colours. The option with no value is the theme's own accent, drawn with a slash so it reads as \"none chosen\".",
+  "params": {},
+  "needs": [
+    "set",
+    "options"
+  ]
+}

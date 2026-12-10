@@ -1,0 +1,81 @@
+{
+  "id": "paint.tools",
+  "label": "paint.item.tools",
+  "icon": "tools",
+  "standalone": true,
+  "properties": {
+    "tool": {
+      "type": "paint.tool",
+      "label": "paint.prop.tool",
+      "default": "brush"
+    },
+    "color": {
+      "type": "color",
+      "label": "paint.prop.color",
+      "default": "#202020"
+    },
+    "size": {
+      "type": "number",
+      "label": "paint.prop.size",
+      "default": 12,
+      "min": 1,
+      "max": 400,
+      "step": 1
+    },
+    "tolerance": {
+      "type": "number",
+      "label": "paint.prop.tolerance",
+      "default": 32,
+      "min": 0,
+      "max": 255,
+      "step": 1
+    }
+  },
+  "derived": {
+    "tiles": {
+      "type": "data",
+      "label": "paint.prop.tool",
+      "from": {
+        "script": "paint.toolTiles"
+      }
+    }
+  },
+  "actions": {
+    "setTool": {
+      "use": "paint.tool",
+      "inputs": {
+        "value": {
+          "payload": "value"
+        }
+      },
+      "outputs": [
+        "tool"
+      ]
+    }
+  },
+  "layout": [
+    {
+      "control": "card",
+      "key": "pick",
+      "options": {
+        "label": "paint.section.tools"
+      },
+      "layout": [
+        {
+          "control": "tiles",
+          "key": "tool-tiles",
+          "options": {
+            "options": {
+              "bind": "tiles"
+            },
+            "layout": "grid",
+            "change": "setTool",
+            "value": {
+              "bind": "tool"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "jsoneditor.editor",
+  "label": "jsoneditor.item.editor",
+  "standalone": true,
+  "icon": "braces",
+  "presets": { "exclude": ["picked", "mode"] },
+  "properties": {
+    "text": {
+      "label": "jsoneditor.prop.text",
+      "type": "string",
+      "control": "jsoneditor.card",
+      "placeholder": "jsoneditor.placeholder",
+      "default": ""
+    },
+    "mode": {
+      "label": "jsoneditor.prop.mode",
+      "type": "string",
+      "default": "blocks"
+    },
+    "picked": {
+      "label": "jsoneditor.prop.picked",
+      "type": "string",
+      "default": ""
+    }
+  },
+  "derived": {
+    "tree": {
+      "type": "layer",
+      "types": [
+        "jsoneditor.value"
+      ],
+      "label": "jsoneditor.mode.blocks",
+      "from": {
+        "script": "jsoneditor.tree"
+      },
+      "writable": true
+    },
+    "pickedValue": {
+      "type": "jsoneditor.value",
+      "label": "jsoneditor.prop.picked",
+      "from": {
+        "script": "jsoneditor.picked"
+      },
+      "writable": true
+    },
+    "problem": {
+      "type": "string",
+      "label": "jsoneditor.prop.text",
+      "from": {
+        "script": "jsoneditor.problem"
+      }
+    },
+    "bad": {
+      "type": "boolean",
+      "label": "jsoneditor.prop.text",
+      "from": {
+        "script": "jsoneditor.bad"
+      }
+    }
+  },
+  "actions": {
+    "pick": {
+      "use": "jsoneditor.pick",
+      "inputs": {
+        "value": {
+          "payload": "value"
+        }
+      },
+      "outputs": [
+        "picked"
+      ]
+    }
+  },
+  "layout": [
+    {
+      "control": "jsoneditor.card",
+      "key": "document",
+      "options": {
+        "value": {
+          "bind": "text"
+        },
+        "fill": true,
+        "scrollKey": {
+          "item": "id"
+        },
+        "view": {
+          "bind": "mode"
+        },
+        "placeholder": "jsoneditor.placeholder"
+      },
+      "views": {
+        "text": {
+          "label": "jsoneditor.mode.text",
+          "icon": "code-slash"
+        },
+        "blocks": {
+          "label": "jsoneditor.mode.blocks",
+          "icon": "diagram-3",
+          "layout": [
+            {
+              "control": "layer",
+              "key": "tree",
+              "options": {
+                "value": {
+                  "bind": "tree"
+                },
+                "selected": {
+                  "bind": "picked"
+                },
+                "select": "pick"
+              }
+            },
+            {
+              "control": "recordcard",
+              "key": "picked",
+              "options": {
+                "value": {
+                  "bind": "pickedValue"
+                },
+                "empty": "jsoneditor.status.nothingPicked",
+                "emptyLabel": "jsoneditor.prop.picked"
+              }
+            }
+          ]
+        }
+      },
+      "slots": {
+        "bars": [
+          [
+            {
+              "control": "notice",
+              "key": "problem",
+              "visible": {
+                "bind": "bad"
+              },
+              "options": {
+                "text": {
+                  "bind": "problem"
+                },
+                "error": true
+              }
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "propgroup.app",
+  "label": "propgroup.item.app",
+  "icon": "collection",
+  "standalone": true,
+  "permissions": [],
+  "presets": { "exclude": ["picked"] },
+  "properties": {
+    "shown": {
+      "label": "propgroup.item.group",
+      "type": "propgroup"
+    },
+    "picked": {
+      "label": "propgroup.prop.picked",
+      "type": "string",
+      "default": ""
+    },
+    "apps": {
+      "label": "propgroup.prop.apps",
+      "type": "list",
+      "link": true,
+      "default": [],
+      "itemType": {
+        "kind": "surfaced",
+        "exclude": [
+          "propgroup.app"
+        ]
+      }
+    }
+  },
+  "derived": {
+    "pickedEntry": {
+      "label": "propgroup.vtype.entry",
+      "type": "portvalue",
+      "writable": true,
+      "from": {
+        "script": "pickedEntry"
+      }
+    },
+    "layer": {
+      "label": "propgroup.item.group",
+      "type": "layer",
+      "under": {
+        "": [
+          "propgroup"
+        ],
+        "propgroup": [
+          "propgroup",
+          "propgroup.item"
+        ],
+        "propgroup.item": []
+      },
+      "writable": true,
+      "from": {
+        "script": "groupLayer"
+      }
+    }
+  },
+  "actions": {
+    "pick": {
+      "use": "propgroup.pick",
+      "inputs": {
+        "value": {
+          "payload": "value"
+        }
+      },
+      "outputs": {
+        "picked": "picked"
+      }
+    },
+    "setVariable": {
+      "use": "propgroup.setVariable",
+      "inputs": {
+        "shown": "shown",
+        "path": {
+          "payload": "path"
+        },
+        "value": {
+          "payload": "value"
+        }
+      },
+      "outputs": {
+        "shown": "shown"
+      },
+      "block": {
+        "label": "propgroup.block.setVariable",
+        "icon": "braces",
+        "fields": {
+          "path": "propgroup.block.path",
+          "value": "propgroup.block.value"
+        }
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "layer",
+      "key": "entries",
+      "options": {
+        "value": {
+          "bind": "layer"
+        },
+        "selected": {
+          "bind": "picked"
+        },
+        "select": "pick",
+        "selectedPort": "pickedEntry"
+      }
+    }
+  ]
+}

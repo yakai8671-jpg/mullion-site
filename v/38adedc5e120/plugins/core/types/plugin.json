@@ -1,0 +1,62 @@
+{
+  "id": "core.plugin",
+  "label": "mu.item.pluginstatus",
+  "port": false,
+  "storable": false,
+  "presetNew": false,
+  "fields": {
+    "id": {
+      "type": "string",
+      "label": "mu.field.id"
+    },
+    "title": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "label": "mu.field.id"
+    },
+    "status": {
+      "type": "string",
+      "label": "mu.field.status"
+    },
+    "error": {
+      "type": "string",
+      "label": "mu.field.error"
+    },
+    "hasError": {
+      "type": "boolean"
+    },
+    "requires": {
+      "type": "string",
+      "label": "mu.field.requires"
+    },
+    "requiredBy": {
+      "type": "string",
+      "label": "mu.field.requiredBy"
+    },
+    "permissions": {
+      "type": "string",
+      "label": "mu.field.permissions"
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "switchable": {
+      "type": "boolean"
+    },
+    "switchVerb": {
+      "type": "string"
+    },
+    "switchTitle": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string"
+    }
+  },
+  "defaultControl": "summary",
+  "format": {
+    "field": "title"
+  }
+}

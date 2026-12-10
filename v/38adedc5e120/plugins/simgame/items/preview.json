@@ -1,0 +1,220 @@
+{
+  "id": "simgame.preview",
+  "label": "simgame.item.preview",
+  "icon": "play-btn",
+  "standalone": true,
+  "presets": { "exclude": ["at", "turn"] },
+  "properties": {
+    "scenes": {
+      "type": "layer",
+      "label": "simgame.prop.scenes",
+      "levels": [
+        [
+          "simgame.project"
+        ],
+        [
+          "simgame.scene"
+        ],
+        [
+          "simgame.sprite",
+          "simgame.dialogue",
+          "simgame.sound"
+        ]
+      ],
+      "depth": 3,
+      "most": {
+        "simgame.project": 1
+      },
+      "default": []
+    },
+    "at": {
+      "type": "string",
+      "label": "simgame.prop.at",
+      "default": "",
+      "port": false
+    },
+    "turn": {
+      "type": "number",
+      "label": "simgame.prop.turn",
+      "default": 0,
+      "port": false
+    }
+  },
+  "derived": {
+    "choices": {
+      "type": "list",
+      "each": {
+        "type": "core.choice"
+      },
+      "label": "simgame.section.jump",
+      "from": {
+        "script": "simgame.choices"
+      }
+    },
+    "any": {
+      "type": "boolean",
+      "label": "simgame.section.jump",
+      "from": {
+        "script": "simgame.any"
+      }
+    }
+  },
+  "actions": {
+    "restart": {
+      "use": "simgame.jump",
+      "outputs": [
+        "at",
+        "turn"
+      ],
+      "inputs": {
+        "scenes": "scenes",
+        "at": "at",
+        "turn": "turn"
+      },
+      "with": {
+        "value": "",
+        "step": "restart"
+      }
+    },
+    "prev": {
+      "use": "simgame.jump",
+      "outputs": [
+        "at",
+        "turn"
+      ],
+      "inputs": {
+        "scenes": "scenes",
+        "at": "at",
+        "turn": "turn"
+      },
+      "with": {
+        "value": "",
+        "step": "prev"
+      }
+    },
+    "next": {
+      "use": "simgame.jump",
+      "outputs": [
+        "at",
+        "turn"
+      ],
+      "inputs": {
+        "scenes": "scenes",
+        "at": "at",
+        "turn": "turn"
+      },
+      "with": {
+        "value": "",
+        "step": "next"
+      }
+    },
+    "jump": {
+      "use": "simgame.jump",
+      "outputs": [
+        "at",
+        "turn"
+      ],
+      "inputs": {
+        "scenes": "scenes",
+        "at": "at",
+        "turn": "turn",
+        "value": {
+          "payload": "value"
+        }
+      },
+      "with": {
+        "step": "to"
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "section",
+      "key": "preview",
+      "options": {
+        "label": "simgame.section.preview"
+      },
+      "layout": [
+        {
+          "control": "card",
+          "key": "game",
+          "slots": {
+            "bars": [
+              [
+                {
+                  "control": "toolbuttons",
+                  "key": "debug",
+                  "options": {
+                    "buttons": [
+                      {
+                        "key": "restart",
+                        "verb": "reset",
+                        "title": "simgame.action.restart",
+                        "action": "restart"
+                      },
+                      {
+                        "key": "prev",
+                        "verb": "prev",
+                        "title": "simgame.action.prev",
+                        "action": "prev"
+                      },
+                      {
+                        "key": "next",
+                        "verb": "next",
+                        "title": "simgame.action.next",
+                        "action": "next"
+                      }
+                    ]
+                  }
+                }
+              ]
+            ],
+            "body": [
+              {
+                "control": "simgame.stage",
+                "key": "stage",
+                "options": {
+                  "scenes": {
+                    "bind": "scenes"
+                  },
+                  "at": {
+                    "bind": "at"
+                  },
+                  "turn": {
+                    "bind": "turn"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "control": "section",
+      "key": "jump",
+      "options": {
+        "label": "simgame.section.jump"
+      },
+      "layout": [
+        {
+          "control": "tiles",
+          "key": "choices",
+          "options": {
+            "options": {
+              "bind": "choices"
+            },
+            "layout": "list",
+            "change": "jump",
+            "value": {
+              "bind": "at"
+            }
+          }
+        }
+      ],
+      "visible": {
+        "bind": "any"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "mediaelement",
+  "writes": false,
+  "label": "mu.control.mediaelement",
+  "script": true,
+  "standalone": true,
+  "why": "A read-only picture, video, sound or text",
+  "params": {
+    "kind": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    },
+    "alt": {
+      "type": "string"
+    },
+    "empty": {
+      "type": "string"
+    }
+  }
+}

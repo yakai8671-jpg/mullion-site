@@ -1,0 +1,54 @@
+{
+  "id": "popupchecklist",
+  "writes": true,
+  "label": "mu.control.popupchecklist",
+  "script": true,
+  "why": "Several things to tick, behind one button: it says what the list is for and how many are ticked, and opens a popup of check boxes beside it. The popup stays open while boxes are ticked and closes on a press outside it or Escape. `items` is [{value, label, checked, swatch}] (`swatch` is a colour for a dot before the label); `onChange(values)` gets every ticked value. Declared, `change` is the action given { value: [ticked values] }; `count: false` leaves the count off the button (a menu of options), `all: false` leaves out the button that ticks all or none.",
+  "standalone": true,
+  "params": {
+    "items": {
+      "type": "data",
+      "bind": "read"
+    },
+    "label": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "onChange": {
+      "type": "function"
+    },
+    "change": {
+      "type": "action",
+      "payload": {
+        "value": "data"
+      }
+    },
+    "count": {
+      "type": "boolean"
+    },
+    "all": {
+      "type": "boolean"
+    }
+  },
+  "sampleParams": {
+    "icon": "layers",
+    "label": "Layers",
+    "items": [
+      {
+        "value": "a",
+        "label": "A",
+        "checked": true
+      },
+      {
+        "value": "b",
+        "label": "B",
+        "checked": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "type": "paint.canvas",
+  "name": "paint.app.name",
+  "home": "image",
+  "homeOrder": 80,
+  "layout": {
+    "dir": "row",
+    "ratio": 0.16,
+    "children": [
+      {
+        "dir": "col",
+        "ratio": 0.45,
+        "children": [
+          {
+            "add": "paint.tools",
+            "tag": "tools"
+          },
+          {
+            "add": "paint.toolSettings",
+            "tag": "settings"
+          }
+        ]
+      },
+      {
+        "dir": "row",
+        "ratio": 0.7,
+        "children": [
+          "self",
+          {
+            "dir": "col",
+            "ratio": 0.45,
+            "children": [
+              {
+                "add": "paint.layers",
+                "tag": "layers"
+              },
+              {
+                "add": "paint.edit",
+                "tag": "edit"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "to": {
+          "at": "+tools",
+          "key": "tool"
+        },
+        "from": {
+          "at": "self",
+          "key": "tool"
+        },
+        "share": true
+      },
+      {
+        "to": {
+          "at": "+tools",
+          "key": "color"
+        },
+        "from": {
+          "at": "self",
+          "key": "color"
+        },
+        "share": true
+      },
+      {
+        "to": {
+          "at": "+tools",
+          "key": "size"
+        },
+        "from": {
+          "at": "self",
+          "key": "size"
+        },
+        "share": true
+      },
+      {
+        "to": {
+          "at": "+tools",
+          "key": "tolerance"
+        },
+        "from": {
+          "at": "self",
+          "key": "tolerance"
+        },
+        "share": true
+      },
+      {
+        "to": {
+          "at": "+layers",
+          "key": "layers"
+        },
+        "from": {
+          "at": "self",
+          "key": "layers"
+        },
+        "share": true
+      },
+      {
+        "to": {
+          "at": "+layers",
+          "key": "picked"
+        },
+        "from": {
+          "at": "self",
+          "key": "picked"
+        },
+        "share": true
+      },
+      {
+        "to": {
+          "at": "+edit",
+          "key": "layers"
+        },
+        "from": {
+          "at": "self",
+          "key": "layers"
+        },
+        "share": true
+      },
+      {
+        "to": {
+          "at": "+edit",
+          "key": "held"
+        },
+        "from": {
+          "at": "self",
+          "key": "held"
+        },
+        "share": true
+      }
+    ],
+    "appLinks": [
+      {
+        "at": "+settings",
+        "key": "tools",
+        "to": [
+          "+tools"
+        ]
+      }
+    ]
+  }
+}

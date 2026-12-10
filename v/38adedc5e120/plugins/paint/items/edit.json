@@ -1,0 +1,374 @@
+{
+  "id": "paint.edit",
+  "label": "paint.item.edit",
+  "icon": "sliders",
+  "standalone": true,
+  "permissions": [
+    "store:write"
+  ],
+  "properties": {
+    "layers": {
+      "type": "layer",
+      "label": "paint.prop.layers",
+      "levels": [
+        [
+          "paint.project"
+        ],
+        [
+          "paint.layer"
+        ]
+      ],
+      "depth": 2,
+      "most": {
+        "paint.project": 1
+      },
+      "default": []
+    },
+    "held": {
+      "type": "paint.held",
+      "label": "paint.vtype.held"
+    }
+  },
+  "derived": {
+    "heldType": {
+      "type": "string",
+      "label": "paint.vtype.held",
+      "from": {
+        "script": "paint.heldType"
+      }
+    },
+    "mods": {
+      "type": "list",
+      "each": {
+        "type": "paint.modifier"
+      },
+      "label": "paint.section.modifiers",
+      "writable": true,
+      "from": {
+        "script": "paint.mods"
+      }
+    },
+    "size": {
+      "type": "vector",
+      "label": "paint.prop.sheetSize",
+      "axes": [
+        "W",
+        "H"
+      ],
+      "min": 16,
+      "max": 4096,
+      "step": 1,
+      "writable": true,
+      "from": {
+        "script": "paint.project.size"
+      }
+    },
+    "paper": {
+      "type": "color",
+      "label": "paint.prop.paper",
+      "writable": true,
+      "from": {
+        "script": "paint.project.paper"
+      }
+    },
+    "output": {
+      "type": "image",
+      "label": "paint.prop.output",
+      "writable": true,
+      "from": {
+        "script": "paint.project.output"
+      }
+    }
+  },
+  "actions": {
+    "addMod": {
+      "use": "paint.mod.add",
+      "inputs": {
+        "mods": "mods",
+        "heldType": "heldType",
+        "value": {
+          "payload": "value"
+        }
+      },
+      "outputs": [
+        "mods"
+      ]
+    },
+    "export": {
+      "use": "paint.export",
+      "inputs": {
+        "layers": "layers"
+      },
+      "outputs": [
+        "output"
+      ]
+    },
+    "toggleMod": {
+      "use": "paint.mod.toggle",
+      "inputs": {
+        "mods": "mods",
+        "id": {
+          "payload": "id"
+        }
+      },
+      "outputs": [
+        "mods"
+      ]
+    }
+  },
+  "layout": [
+    {
+      "key": "held",
+      "switch": {
+        "bind": "heldType"
+      },
+      "cases": {
+        "paint.project": [
+          {
+            "control": "section",
+            "key": "preview",
+            "options": {
+              "label": "paint.section.preview"
+            },
+            "layout": [
+              {
+                "control": "output",
+                "key": "picture",
+                "options": {
+                  "value": {
+                    "bind": "output"
+                  },
+                  "run": "export",
+                  "runTitle": "paint.action.export",
+                  "again": true
+                }
+              }
+            ]
+          },
+          {
+            "control": "section",
+            "key": "sheet",
+            "options": {
+              "label": "paint.section.sheet"
+            },
+            "layout": [
+              {
+                "control": "props",
+                "key": "sheet-props",
+                "options": {
+                  "entries": [
+                    "size",
+                    "paper"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "paint.layer": [
+          {
+            "control": "list",
+            "key": "mods-list",
+            "options": {
+              "port": {
+                "bind": "mods"
+              },
+              "icon": "sliders",
+              "add": {
+                "action": "addMod",
+                "title": "paint.action.addMod",
+                "presets": true
+              }
+            },
+            "layout": [
+              {
+                "control": "card",
+                "key": "mod",
+                "each": {
+                  "bind": "mods"
+                },
+                "as": "mod",
+                "options": {
+                  "label": {
+                    "bind": "mod.title"
+                  },
+                  "port": true,
+                  "discard": true
+                },
+                "slots": {
+                  "lead": [
+                    {
+                      "key": "on",
+                      "verb": "enable",
+                      "title": "paint.action.toggleMod",
+                      "action": "toggleMod",
+                      "active": {
+                        "bind": "mod.on"
+                      }
+                    }
+                  ],
+                  "body": [
+                    {
+                      "key": "mod-rows",
+                      "switch": {
+                        "bind": "mod.kind"
+                      },
+                      "cases": {
+                        "create": [
+                          {
+                            "control": "textbox",
+                            "key": "name",
+                            "row": true,
+                            "options": {
+                              "value": {
+                                "bind": "mod.name"
+                              }
+                            }
+                          },
+                          {
+                            "control": "vector",
+                            "key": "size",
+                            "row": true,
+                            "options": {
+                              "value": {
+                                "bind": "mod.size"
+                              }
+                            }
+                          },
+                          {
+                            "control": "select",
+                            "key": "blend",
+                            "row": true,
+                            "options": {
+                              "value": {
+                                "bind": "mod.blend"
+                              }
+                            }
+                          },
+                          {
+                            "control": "colorcard",
+                            "key": "fill",
+                            "options": {
+                              "value": {
+                                "bind": "mod.fill"
+                              }
+                            }
+                          }
+                        ],
+                        "image": [
+                          {
+                            "control": "select",
+                            "key": "blend",
+                            "row": true,
+                            "options": {
+                              "value": {
+                                "bind": "mod.blend"
+                              }
+                            }
+                          },
+                          {
+                            "control": "imageinput",
+                            "key": "image",
+                            "options": {
+                              "value": {
+                                "bind": "mod.image"
+                              }
+                            }
+                          }
+                        ],
+                        "transform": [
+                          {
+                            "control": "slider",
+                            "key": "x",
+                            "row": true,
+                            "options": {
+                              "value": {
+                                "bind": "mod.x"
+                              }
+                            }
+                          },
+                          {
+                            "control": "slider",
+                            "key": "y",
+                            "row": true,
+                            "options": {
+                              "value": {
+                                "bind": "mod.y"
+                              }
+                            }
+                          },
+                          {
+                            "control": "slider",
+                            "key": "scale",
+                            "row": true,
+                            "options": {
+                              "value": {
+                                "bind": "mod.scale"
+                              }
+                            }
+                          },
+                          {
+                            "control": "slider",
+                            "key": "rotation",
+                            "row": true,
+                            "options": {
+                              "value": {
+                                "bind": "mod.rotation"
+                              }
+                            }
+                          },
+                          {
+                            "control": "slider",
+                            "key": "opacity",
+                            "row": true,
+                            "options": {
+                              "value": {
+                                "bind": "mod.opacity"
+                              }
+                            }
+                          },
+                          {
+                            "control": "select",
+                            "key": "blend",
+                            "row": true,
+                            "options": {
+                              "value": {
+                                "bind": "mod.blend"
+                              }
+                            }
+                          }
+                        ],
+                        "default": [
+                          {
+                            "control": "select",
+                            "key": "kind",
+                            "row": true,
+                            "options": {
+                              "value": {
+                                "bind": "mod.kind"
+                              }
+                            }
+                          },
+                          {
+                            "control": "numberbox",
+                            "key": "amount",
+                            "row": true,
+                            "options": {
+                              "value": {
+                                "bind": "mod.amount"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

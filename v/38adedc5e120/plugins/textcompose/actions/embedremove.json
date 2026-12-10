@@ -1,0 +1,23 @@
+{
+  "id": "textcompose.embed.remove",
+  "permissions": [],
+  "params": {
+    "text": {
+      "type": "compose.text"
+    },
+    "embeds": {
+      "type": "list", "each": { "type": "compose.embed" }, "entries": true
+    },
+    "id": {
+      "type": "string"
+    }
+  },
+  "results": {
+    "text": {
+      "type": "compose.text"
+    },
+    "embeds": {
+      "type": "list", "each": { "type": "compose.embed" }, "entries": true
+    }
+  }
+}
