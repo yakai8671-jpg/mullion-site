@@ -162,7 +162,7 @@ function targetOf(surface) {
   }
   if (!state.pending) state.pending = newId("l");
   if (!state.made || state.made.layer !== state.pending) state.made = { layer: state.pending, mod: newId("m") };
-  return { id: state.pending, mod: state.made.mod, create: true, draw: { size: { w: sheet.w, h: sheet.h }, place: { scale: 1 }, matrix: [1, 0, 0, 1, 0, 0] } };
+  return { id: state.pending, mod: state.made.mod, create: true, draw: { size: { w: sheet.w, h: sheet.h }, bounds: { x: 0, y: 0, w: sheet.w, h: sheet.h }, place: { scale: 1, factor: 1 }, matrix: [1, 0, 0, 1, 0, 0] } };
 }
 
 const asDataUrl = (blob) =>
@@ -473,8 +473,9 @@ function drawOutlines(surface, g, place, theme) {
   const layers = layersOf(p.layers).filter((node) => all || node.id === p.picked);
   for (const node of layers) {
     const draw = drawOf(node.value, sheetOf(p));
-    const { w, h } = draw.size;
-    const corners = [{ x: 0, y: 0 }, { x: w, y: 0 }, { x: w, y: h }, { x: 0, y: h }].map((one) => toScreen(place, apply(draw.matrix, one)));
+    // (Pages site: round the layer's picture, grown or not.)
+    const { x, y, w, h } = draw.bounds;
+    const corners = [{ x, y }, { x: x + w, y }, { x: x + w, y: y + h }, { x, y: y + h }].map((one) => toScreen(place, apply(draw.matrix, one)));
     const picked = node.id === p.picked;
     // A light line under dashes, so the dashes are seen on a dark picture and on a light one.
     for (const [color, width, dash] of [["rgba(255,255,255,0.9)", 1.5, []], [picked ? theme.accent : "rgba(0,0,0,0.85)", 1.5, [6, 4]]]) {
@@ -592,7 +593,7 @@ export const canvases = {
           if (!dropper()) {
             const target = targetOf(surface);
             // A layer at a scale of 0 is drawn at no size: there is nowhere on it to paint.
-            if (!target.draw.place.scale) return surface.requestDraw();
+            if (!target.draw.place.factor) return surface.requestDraw();
             const { w, h } = target.draw.size;
             const entry = pixelsOf(surface, `${target.id}/${target.mod}`, undefined, w, h);
             const back = invertOf(target.draw.matrix);
@@ -600,7 +601,7 @@ export const canvases = {
             if (p.tool === "fill") {
               if (fill(surface, entry, here, target.draw.matrix)) commit(surface, target.id, target.mod, target.create);
             } else {
-              const size = Math.max(0.5, (Number(p.size) || 12) / (target.draw.place.scale || 1));
+              const size = Math.max(0.5, (Number(p.size) || 12) / (target.draw.place.factor || 1));
               state.stroke = { ...target, entry, back, size, last: here, apart: apartOf(surface, entry) };
               paintLine(surface, entry, here, here, size, state.stroke);
             }
