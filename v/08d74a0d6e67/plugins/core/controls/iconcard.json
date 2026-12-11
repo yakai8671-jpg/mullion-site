@@ -1,8 +1,0 @@
-{
-  "id": "iconcard",
-  "label": "mu.control.iconcard",
-  "script": true,
-  "why": "An icon, as a card: the icon and its name, and \"choose\" -- the icon picker, one step along the window, writes the one chosen back here. Its header runs down its left side, the grip and \"choose\", which is only ever its icon there; what the icon is for is said outside it, by the row it sits in.",
-  "params": {},
-  "sampleParams": {}
-}

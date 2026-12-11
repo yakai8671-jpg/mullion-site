@@ -1,7 +1,0 @@
-{
-  "id": "icon",
-  "base": "string",
-  "label": "mu.vtype.icon",
-  "icon": "emoji-smile",
-  "defaultControl": "iconcard"
-}

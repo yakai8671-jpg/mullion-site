@@ -1,7 +1,0 @@
-{
-  "id": "core.profile.create",
-  "permissions": ["app:control", "window:write"],
-  "params": { "name": { "type": "string" }, "dir": { "type": "filepath" } },
-  "results": { "name": { "type": "string" }, "dir": { "type": "filepath" } },
-  "requires": { "name": "nonEmpty" }
-}

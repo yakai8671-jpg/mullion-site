@@ -1,8 +1,0 @@
-{
-  "id": "chain.open",
-  "permissions": [
-    "window:write"
-  ],
-  "params": {},
-  "results": {}
-}
