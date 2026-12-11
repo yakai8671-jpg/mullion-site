@@ -121,16 +121,17 @@ const imageMod = (value) => {
   };
 };
 // "Transform": where the layer is on the sheet, how big, how turned (about its middle), how faded, and the
-// blend it goes onto the sheet with.
+// blend it goes onto the sheet with. (On the Pages site the position and the scale take any number typed --
+// the scale from 0 --; the sliders go over less, see reachOf.)
 const transformMod = (value) => {
   const v = record(value);
   return {
     id: text(v.id) || newId("m"),
     kind: TRANSFORM,
     on: v.on !== false,
-    x: numberIn(v.x, -4096, 4096, 0),
-    y: numberIn(v.y, -4096, 4096, 0),
-    scale: numberIn(v.scale, 1, 800, 100),
+    x: numberIn(v.x, -Infinity, Infinity, 0),
+    y: numberIn(v.y, -Infinity, Infinity, 0),
+    scale: numberIn(v.scale, 0, Infinity, 100),
     rotation: numberIn(v.rotation, -180, 180, 0),
     opacity: numberIn(v.opacity, 0, 100, 100),
     blend: BLENDS.includes(v.blend) ? v.blend : "source-over",
@@ -287,7 +288,7 @@ const heldOf = (value) =>
   value && typeof value === "object" && typeof value.id === "string" && value.id ? { id: value.id, type: text(value.type), value: record(value.value) } : null;
 
 // Every field of a modifier, as the type keeps it (what an offer must be).
-const WHOLE = { kind: "brightness", amount: 120, on: true, name: "", size: [...SHEET], fill: "", blend: "source-over", image: "", x: 0, y: 0, scale: 100, rotation: 0, opacity: 100, title: "" };
+const WHOLE = { kind: "brightness", amount: 120, on: true, name: "", size: [...SHEET], fill: "", blend: "source-over", image: "", x: 0, y: 0, scale: 100, rotation: 0, opacity: 100, title: "", reachX: [-SHEET[0], SHEET[0]], reachY: [-SHEET[1], SHEET[1]] };
 
 export const types = {
   "paint.project": {
@@ -363,10 +364,25 @@ const heldProject = (api, item) => {
 // whole (every field of the type, those of other kinds at their starting values), as the type would keep it:
 // so a step kept as a preset from its card is one the type takes back (only its own kind's fields are kept
 // in the layer).
-const shownMod = ({ id, ...one }) => ({ id, value: { ...WHOLE, size: [...SHEET], ...one, title: t(`paint.mod.${one.kind}`) } });
+// A transform's position sliders go from where the layer (at 100%, not turned) is wholly off the sheet on one
+// side to where it is wholly off on the other: from minus the layer's width to the sheet's width (-W to +W
+// where the layer is the sheet's size), and so for the height. Shown with each step, not kept.
+const reachOf = (layerValue, sheet) => {
+  const { size } = drawOf(layerValue, sheet);
+  const w = sheet ? sheet.w : size.w;
+  const h = sheet ? sheet.h : size.h;
+  return { reachX: [-size.w, w], reachY: [-size.h, h] };
+};
+const shownMod = ({ id, ...one }, reach = {}) => ({ id, value: { ...WHOLE, size: [...SHEET], ...one, ...reach, title: t(`paint.mod.${one.kind}`) } });
 const keptMod = (one) => {
-  const { title, ...rest } = readMod(one);
+  const { title, reachX, reachY, ...rest } = readMod(one);
   return rest;
+};
+// The layers the layer edit window shares with the canvas (to export them), and so the sheet.
+const sheetIn = (api, item) => {
+  const shared = api && api.props && typeof api.props.shared === "function" ? api.props.shared("layers") : null;
+  const project = projectOf(shared ? shared.read() : item.props.layers);
+  return project ? sheetOf(project) : null;
 };
 const projectValue = (v) => {
   const { width, height, ...rest } = { ...blankProject(), ...record(v) };
@@ -400,7 +416,9 @@ export const derived = {
   "paint.mods": {
     read: (api, item) => {
       const held = heldLayer(api, item);
-      return held ? stackOf(held.value).map(shownMod) : [];
+      if (!held) return [];
+      const reach = reachOf(held.value, sheetIn(api, item));
+      return stackOf(held.value).map((one) => shownMod(one, reach));
     },
     write: (api, value, item) => {
       const held = heldLayer(api, item);
