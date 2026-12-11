@@ -1,10 +1,1 @@
-{
-  "type": "apps.editor",
-  "home": "mullion",
-  "homeOrder": 100,
-  "layout": {
-    "children": [
-      "self"
-    ]
-  }
-}
+{"type":"apps.editor","home":"mullion","homeOrder":100,"layout":{"children":["self"]}}

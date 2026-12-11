@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Tools for this site only (see slim.mjs). Not served code.",
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

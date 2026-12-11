@@ -1,13 +1,1 @@
-{
-  "id": "jsoneditor.format",
-  "params": {
-    "text": {
-      "type": "string"
-    }
-  },
-  "results": {
-    "text": {
-      "type": "string"
-    }
-  }
-}
+{"id":"jsoneditor.format","params":{"text":{"type":"string"}},"results":{"text":{"type":"string"}}}

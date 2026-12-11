@@ -1,10 +1,1 @@
-{
-  "id": "bseditor.structure",
-  "writes": true,
-  "extends": "nodes",
-  "label": "bseditor.section.structure",
-  "why": "what the picked cell is made of: which rows there are depends on the cell (its tag, a grid, a table)",
-  "standalone": true,
-  "script": true,
-  "params": {}
-}
+{"id":"bseditor.structure","writes":true,"extends":"nodes","label":"bseditor.section.structure","why":"what the picked cell is made of: which rows there are depends on the cell (its tag, a grid, a table)","standalone":true,"script":true,"params":{}}

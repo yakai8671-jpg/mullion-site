@@ -1,9 +1,1 @@
-import { connect } from "./deps.js";
-import { diskAddress, extensionOf, locate, mediaOfName } from "./media.js";
-
-export default {
-  setup(ctx) {
-    connect({ server: ctx.use("server") });
-    return { extensionOf, mediaOfName, locate, diskAddress };
-  },
-};
+import{connect as r}from"./deps.js";import{diskAddress as t,extensionOf as o,locate as s,mediaOfName as m}from"./media.js";export default{setup(e){return r({server:e.use("server")}),{extensionOf:o,mediaOfName:m,locate:s,diskAddress:t}}};

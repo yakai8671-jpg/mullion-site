@@ -1,8 +1,1 @@
-{
-  "id": "compose.text",
-  "base": "string",
-  "label": "compose.vtype.text",
-  "icon": "braces-asterisk",
-  "port": "text",
-  "default": ""
-}
+{"id":"compose.text","base":"string","label":"compose.vtype.text","icon":"braces-asterisk","port":"text","default":""}

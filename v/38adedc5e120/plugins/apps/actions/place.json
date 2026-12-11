@@ -1,13 +1,1 @@
-{
-  "id": "apps.place",
-  "permissions": [
-    "apps:read",
-    "apps:write"
-  ],
-  "params": {
-    "id": {
-      "type": "string"
-    }
-  },
-  "results": {}
-}
+{"id":"apps.place","permissions":["apps:read","apps:write"],"params":{"id":{"type":"string"}},"results":{}}

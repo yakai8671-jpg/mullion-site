@@ -1,5 +1,1 @@
-import { envOf } from "./env.js";
-
-export default {
-  setup: () => envOf(),
-};
+import{envOf as e}from"./env.js";export default{setup:()=>e()};

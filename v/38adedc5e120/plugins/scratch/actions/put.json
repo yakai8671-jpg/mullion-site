@@ -1,11 +1,1 @@
-{
-  "id": "scratch.put",
-  "params": {
-    "entries": { "type": "list", "each": { "type": "scratch.thing" } },
-    "value": { "type": "data" },
-    "kind": { "type": "string" }
-  },
-  "results": {
-    "entries": { "type": "list", "each": { "type": "scratch.thing" } }
-  }
-}
+{"id":"scratch.put","params":{"entries":{"type":"list","each":{"type":"scratch.thing"}},"value":{"type":"data"},"kind":{"type":"string"}},"results":{"entries":{"type":"list","each":{"type":"scratch.thing"}}}}

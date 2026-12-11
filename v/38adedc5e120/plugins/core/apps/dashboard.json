@@ -1,5 +1,1 @@
-{
-  "type": "dashboard",
-  "home": "mullion",
-  "homeOrder": 10
-}
+{"type":"dashboard","home":"mullion","homeOrder":10}

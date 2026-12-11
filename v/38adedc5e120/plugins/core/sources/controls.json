@@ -1,13 +1,1 @@
-{
-  "id": "core.controls",
-  "label": "mu.item.controlcatalog",
-  "type": "list",
-  "each": {
-    "type": "catalog.entry"
-  },
-  "permissions": [
-    "props:read"
-  ],
-  "script": "core.controls",
-  "refreshMs": 0
-}
+{"id":"core.controls","label":"mu.item.controlcatalog","type":"list","each":{"type":"catalog.entry"},"permissions":["props:read"],"script":"core.controls","refreshMs":0}

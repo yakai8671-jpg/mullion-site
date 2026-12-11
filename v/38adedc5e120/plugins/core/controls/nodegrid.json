@@ -1,17 +1,1 @@
-{
-  "id": "nodegrid",
-  "writes": false,
-  "label": "mu.control.nodegrid",
-  "script": true,
-  "standalone": true,
-  "nestedNodes": true,
-  "why": "A grid of declared cards",
-  "params": {
-    "nodes": {
-      "type": "data"
-    },
-    "empty": {
-      "type": "string"
-    }
-  }
-}
+{"id":"nodegrid","writes":false,"label":"mu.control.nodegrid","script":true,"standalone":true,"nestedNodes":true,"why":"A grid of declared cards","params":{"nodes":{"type":"data"},"empty":{"type":"string"}}}

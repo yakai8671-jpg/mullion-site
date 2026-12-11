@@ -1,8 +1,1 @@
-{
-  "id": "summary",
-  "writes": false,
-  "label": "mu.control.summary",
-  "script": true,
-  "why": "a value said in a line, as its type formats it",
-  "params": {}
-}
+{"id":"summary","writes":false,"label":"mu.control.summary","script":true,"why":"a value said in a line, as its type formats it","params":{}}

@@ -1,14 +1,1 @@
-{
-  "id": "propgroup.entry",
-  "writes": false,
-  "label": "propgroup.control.entry",
-  "extends": "nodes",
-  "script": true,
-  "standalone": true,
-  "why": "A variable shown, not edited: its name, and its value in the card of its own kind (a text in a text card, a picture on a stage), by the kind it holds at run time. It only shows the variable; propgroup.entryeditor is the one that writes it",
-  "params": {
-    "port": {
-      "type": "data"
-    }
-  }
-}
+{"id":"propgroup.entry","writes":false,"label":"propgroup.control.entry","extends":"nodes","script":true,"standalone":true,"why":"A variable shown, not edited: its name, and its value in the card of its own kind (a text in a text card, a picture on a stage), by the kind it holds at run time. It only shows the variable; propgroup.entryeditor is the one that writes it","params":{"port":{"type":"data"}}}

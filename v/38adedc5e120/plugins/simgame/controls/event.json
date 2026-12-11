@@ -1,17 +1,1 @@
-{
-  "id": "simgame.event",
-  "writes": true,
-  "extends": "nodes",
-  "label": "simgame.vtype.event",
-  "why": "what an event is made of: which rows there are, and what can be chosen in them, depends on its condition and action and on the game",
-  "script": true,
-  "params": {
-    "refs": {
-      "type": "data",
-      "bind": "read"
-    },
-    "port": {
-      "type": "data"
-    }
-  }
-}
+{"id":"simgame.event","writes":true,"extends":"nodes","label":"simgame.vtype.event","why":"what an event is made of: which rows there are, and what can be chosen in them, depends on its condition and action and on the game","script":true,"params":{"refs":{"type":"data","bind":"read"},"port":{"type":"data"}}}

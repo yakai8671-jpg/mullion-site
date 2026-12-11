@@ -1,16 +1,1 @@
-{
-  "id": "home.group",
-  "label": "mu.vtype.homeGroup",
-  "icon": "collection",
-  "port": "home.group",
-  "portAccepts": [],
-  "storable": false,
-  "presetNew": false,
-  "fields": {
-    "id": { "type": "string" },
-    "name": { "type": "string" },
-    "apps": { "type": "data" }
-  },
-  "defaultControl": "summary",
-  "format": { "field": "name" }
-}
+{"id":"home.group","label":"mu.vtype.homeGroup","icon":"collection","port":"home.group","portAccepts":[],"storable":false,"presetNew":false,"fields":{"id":{"type":"string"},"name":{"type":"string"},"apps":{"type":"data"}},"defaultControl":"summary","format":{"field":"name"}}

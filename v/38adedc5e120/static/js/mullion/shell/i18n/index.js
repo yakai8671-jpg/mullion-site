@@ -1,9 +1,1 @@
-import { connect } from "./deps.js";
-import { language, languages, registerTranslations, t, translationTables } from "./i18n.js";
-
-export default {
-  setup(ctx) {
-    connect({ server: ctx.use("server"), preload: ctx.use("preload") });
-    return { t, language, languages, translationTables, registerTranslations };
-  },
-};
+import{connect as r}from"./deps.js";import{language as a,languages as s,registerTranslations as t,t as o,translationTables as n}from"./i18n.js";export default{setup(e){return r({server:e.use("server"),preload:e.use("preload")}),{t:o,language:a,languages:s,translationTables:n,registerTranslations:t}}};

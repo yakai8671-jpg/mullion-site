@@ -1,8 +1,1 @@
-{
-  "id": "core.icons.names",
-  "label": "mu.item.iconpicker",
-  "type": "data",
-  "permissions": [],
-  "script": "core.icons.names",
-  "refreshMs": 0
-}
+{"id":"core.icons.names","label":"mu.item.iconpicker","type":"data","permissions":[],"script":"core.icons.names","refreshMs":0}

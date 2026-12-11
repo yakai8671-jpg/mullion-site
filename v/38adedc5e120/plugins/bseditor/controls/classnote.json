@@ -1,9 +1,1 @@
-{
-  "id": "bseditor.classnote",
-  "writes": false,
-  "label": "bseditor.control.classnote",
-  "extends": "nodes",
-  "script": true,
-  "why": "what a class is for",
-  "params": {}
-}
+{"id":"bseditor.classnote","writes":false,"label":"bseditor.control.classnote","extends":"nodes","script":true,"why":"what a class is for","params":{}}

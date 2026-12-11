@@ -1,9 +1,1 @@
-import { connect } from "./registry.js";
-import { API_VERSIONS, buildPlugin } from "./build.js";
-
-export default {
-  setup(ctx) {
-    connect(ctx.use("registry"), ctx.use("values"));
-    return { API_VERSIONS, buildPlugin };
-  },
-};
+import{connect as r}from"./registry.js";import{API_VERSIONS as u,buildPlugin as t}from"./build.js";export default{setup(e){return r(e.use("registry"),e.use("values")),{API_VERSIONS:u,buildPlugin:t}}};

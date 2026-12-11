@@ -1,8 +1,1 @@
-{
-  "id": "core.home.groups",
-  "label": "mu.vtype.homeGroups",
-  "type": "list",
-  "each": { "type": "home.group" },
-  "permissions": ["apps:read"],
-  "script": "core.home.groups"
-}
+{"id":"core.home.groups","label":"mu.vtype.homeGroups","type":"list","each":{"type":"home.group"},"permissions":["apps:read"],"script":"core.home.groups"}

@@ -1,10 +1,1 @@
-import * as registry from "./registry.js";
-
-const { connect, ...api } = registry;
-
-export default {
-  setup(ctx) {
-    connect(ctx.use("i18n"), { write: ctx.slot("write"), defaultOf: ctx.slot("defaultOf"), format: ctx.slot("format") });
-    return { ...api };
-  },
-};
+import*as e from"./registry.js";const{connect:r,...o}=e;export default{setup(t){return r(t.use("i18n"),{write:t.slot("write"),defaultOf:t.slot("defaultOf"),format:t.slot("format")}),{...o}}};

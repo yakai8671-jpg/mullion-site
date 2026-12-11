@@ -1,5 +1,1 @@
-{
-  "type": "notepad.editor",
-  "home": "utility",
-  "homeOrder": 10
-}
+{"type":"notepad.editor","home":"utility","homeOrder":10}

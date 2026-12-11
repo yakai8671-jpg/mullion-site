@@ -1,13 +1,1 @@
-{
-  "id": "picturepreview",
-  "writes": false,
-  "label": "mu.control.picturepreview",
-  "script": true,
-  "standalone": true,
-  "why": "A picture inside a card",
-  "params": {
-    "src": {
-      "type": "string"
-    }
-  }
-}
+{"id":"picturepreview","writes":false,"label":"mu.control.picturepreview","script":true,"standalone":true,"why":"A picture inside a card","params":{"src":{"type":"string"}}}

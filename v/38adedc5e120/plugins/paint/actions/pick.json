@@ -1,5 +1,1 @@
-{
-  "id": "paint.pick",
-  "params": { "value": { "type": "string" } },
-  "results": { "picked": { "type": "string" } }
-}
+{"id":"paint.pick","params":{"value":{"type":"string"}},"results":{"picked":{"type":"string"}}}

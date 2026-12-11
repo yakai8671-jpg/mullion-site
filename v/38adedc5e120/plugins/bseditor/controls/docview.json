@@ -1,9 +1,1 @@
-{
-  "id": "bseditor.docview",
-  "writes": false,
-  "label": "bseditor.control.docview",
-  "extends": "nodes",
-  "script": true,
-  "why": "a document shown as its page, its HTML or its JSON, switched in the card",
-  "params": {}
-}
+{"id":"bseditor.docview","writes":false,"label":"bseditor.control.docview","extends":"nodes","script":true,"why":"a document shown as its page, its HTML or its JSON, switched in the card","params":{}}

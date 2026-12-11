@@ -1,5 +1,1 @@
-{
-  "type": "compose.app",
-  "home": "utility",
-  "homeOrder": 70
-}
+{"type":"compose.app","home":"utility","homeOrder":70}

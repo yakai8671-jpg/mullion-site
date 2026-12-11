@@ -1,13 +1,1 @@
-{
-  "id": "paint.tool",
-  "params": {
-    "value": {
-      "type": "string"
-    }
-  },
-  "results": {
-    "tool": {
-      "type": "paint.tool"
-    }
-  }
-}
+{"id":"paint.tool","params":{"value":{"type":"string"}},"results":{"tool":{"type":"paint.tool"}}}

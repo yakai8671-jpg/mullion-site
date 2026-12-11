@@ -1,16 +1,1 @@
-{
-  "id": "paint.zoom",
-  "params": {
-    "view": {
-      "type": "data"
-    },
-    "by": {
-      "type": "number"
-    }
-  },
-  "results": {
-    "view": {
-      "type": "data"
-    }
-  }
-}
+{"id":"paint.zoom","params":{"view":{"type":"data"},"by":{"type":"number"}},"results":{"view":{"type":"data"}}}

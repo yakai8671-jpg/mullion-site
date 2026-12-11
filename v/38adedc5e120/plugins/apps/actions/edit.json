@@ -1,13 +1,1 @@
-{
-  "id": "apps.edit",
-  "permissions": [
-    "apps:read",
-    "layout:place"
-  ],
-  "params": {
-    "id": {
-      "type": "string"
-    }
-  },
-  "results": {}
-}
+{"id":"apps.edit","permissions":["apps:read","layout:place"],"params":{"id":{"type":"string"}},"results":{}}

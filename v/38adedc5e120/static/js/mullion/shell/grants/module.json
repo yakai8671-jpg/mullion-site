@@ -1,12 +1,1 @@
-{
-  "name": "grants",
-  "version": "1.0.0",
-  "role": "base",
-  "deps": [],
-  "api": [
-    "grants"
-  ],
-  "events": [],
-  "slots": [],
-  "fills": []
-}
+{"name":"grants","version":"1.0.0","role":"base","deps":[],"api":["grants"],"events":[],"slots":[],"fills":[]}

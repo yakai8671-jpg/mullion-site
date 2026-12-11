@@ -1,17 +1,1 @@
-import { connect } from "./deps.js";
-import * as main from "./mount.js";
-import meta from "./module.json" with { type: "json" };
-
-const all = { ...main };
-const { connectEvents } = all;
-// What other modules, plugins and the page use (module.json api); the rest of mount.js is its own.
-const api = Object.fromEntries(meta.api.map((name) => [name, all[name]]));
-
-export default {
-  setup(ctx) {
-    connect({ apps: ctx.use("apps"), bays: ctx.use("bays"), items: ctx.use("items"), layout: ctx.use("layout"), registry: ctx.use("registry") });
-    connectEvents(ctx.emitter(), (module, event, fn) => ctx.on(module, event, fn));
-    for (const kind of ["mounted", "mountedAll", "refreshAll", "makeElement"]) all.drawn[kind] = ctx.slot(kind, all.drawn[kind]);
-    return { ...api };
-  },
-};
+import{connect as n}from"./deps.js";import*as a from"./mount.js";import m from"./module.json"with{type:"json"};const t={...a},{connectEvents:i}=t,p=Object.fromEntries(m.api.map(e=>[e,t[e]]));export default{setup(e){n({apps:e.use("apps"),bays:e.use("bays"),items:e.use("items"),layout:e.use("layout"),registry:e.use("registry")}),i(e.emitter(),(s,o,r)=>e.on(s,o,r));for(const s of["mounted","mountedAll","refreshAll","makeElement"])t.drawn[s]=e.slot(s,t.drawn[s]);return{...p}}};

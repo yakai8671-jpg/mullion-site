@@ -1,10 +1,1 @@
-{
-  "id": "paint.held",
-  "label": "paint.vtype.held",
-  "icon": "layers",
-  "port": "paint.held",
-  "storable": false,
-  "presetNew": false,
-  "default": null,
-  "defaultControl": "summary"
-}
+{"id":"paint.held","label":"paint.vtype.held","icon":"layers","port":"paint.held","storable":false,"presetNew":false,"default":null,"defaultControl":"summary"}

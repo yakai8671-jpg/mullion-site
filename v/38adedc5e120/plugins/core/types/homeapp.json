@@ -1,9 +1,1 @@
-{
-  "id": "homeapp",
-  "base": "string",
-  "label": "mu.vtype.homeApp",
-  "icon": "app-indicator",
-  "port": false,
-  "presetNew": false,
-  "sample": { "default": "" }
-}
+{"id":"homeapp","base":"string","label":"mu.vtype.homeApp","icon":"app-indicator","port":false,"presetNew":false,"sample":{"default":""}}

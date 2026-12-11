@@ -1,5 +1,1 @@
-{
-  "id": "paint.color",
-  "params": { "value": { "type": "string" } },
-  "results": { "color": { "type": "color" } }
-}
+{"id":"paint.color","params":{"value":{"type":"string"}},"results":{"color":{"type":"color"}}}

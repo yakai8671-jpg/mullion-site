@@ -1,11 +1,1 @@
-{
-  "id": "swatch",
-  "writes": true,
-  "label": "mu.control.swatch",
-  "script": true,
-  "why": "the shell's swatch control",
-  "params": {},
-  "needs": [
-    "setText"
-  ]
-}
+{"id":"swatch","writes":true,"label":"mu.control.swatch","script":true,"why":"the shell's swatch control","params":{},"needs":["setText"]}

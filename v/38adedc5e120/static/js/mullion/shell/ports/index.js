@@ -1,13 +1,1 @@
-import { connect } from "./deps.js";
-import * as all from "./links.js";
-
-const { connectEvents, registerWithOthers, ...api } = all;
-
-export default {
-  setup(ctx) {
-    connect({ registry: ctx.use("registry"), layout: ctx.use("layout"), items: ctx.use("items"), carry: ctx.use("carry") });
-    connectEvents(ctx.emitter());
-    registerWithOthers();
-    return { ...api };
-  },
-};
+import{connect as r}from"./deps.js";import*as t from"./links.js";const{connectEvents:s,registerWithOthers:i,...o}=t;export default{setup(e){return r({registry:e.use("registry"),layout:e.use("layout"),items:e.use("items"),carry:e.use("carry")}),s(e.emitter()),i(),{...o}}};

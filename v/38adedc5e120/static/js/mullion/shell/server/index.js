@@ -1,9 +1,1 @@
-import { backend, connect, hasService, fetch, fetchJSON, qs, settings } from "./server.js";
-import { serverGrants } from "./grants.js";
-
-export default {
-  setup(ctx) {
-    connect(ctx.emitter(), ctx.slot("problem"), ctx.use("preload"));
-    return { fetchJSON, fetch, qs, settings, backend, hasService, serverGrants };
-  },
-};
+import{backend as r,connect as t,hasService as o,fetch as s,fetchJSON as m,qs as n,settings as p}from"./server.js";import{serverGrants as a}from"./grants.js";export default{setup(e){return t(e.emitter(),e.slot("problem"),e.use("preload")),{fetchJSON:m,fetch:s,qs:n,settings:p,backend:r,hasService:o,serverGrants:a}}};

@@ -1,14 +1,1 @@
-{
-  "name": "history",
-  "version": "1.0.0",
-  "role": "base",
-  "deps": [],
-  "api": [
-    "OperationHistory",
-    "partitionHistory",
-    "applyHistorySnapshot"
-  ],
-  "events": [],
-  "slots": [],
-  "fills": []
-}
+{"name":"history","version":"1.0.0","role":"base","deps":[],"api":["OperationHistory","partitionHistory","applyHistorySnapshot"],"events":[],"slots":[],"fills":[]}

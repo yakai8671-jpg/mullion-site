@@ -1,18 +1,1 @@
-{
-  "id": "compose.template",
-  "label": "compose.vtype.template",
-  "icon": "braces-asterisk",
-  "port": "compose.template",
-  "fields": {
-    "text": {
-      "type": "compose.text"
-    },
-    "embeds": {
-      "type": "list",
-      "each": {
-        "type": "compose.embed"
-      }
-    }
-  },
-  "defaultControl": "compose.templateview"
-}
+{"id":"compose.template","label":"compose.vtype.template","icon":"braces-asterisk","port":"compose.template","fields":{"text":{"type":"compose.text"},"embeds":{"type":"list","each":{"type":"compose.embed"}}},"defaultControl":"compose.templateview"}

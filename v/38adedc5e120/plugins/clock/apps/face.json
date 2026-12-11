@@ -1,5 +1,1 @@
-{
-  "type": "clock.face",
-  "home": "utility",
-  "homeOrder": 50
-}
+{"type":"clock.face","home":"utility","homeOrder":50}

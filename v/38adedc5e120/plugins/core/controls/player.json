@@ -1,13 +1,1 @@
-{
-  "id": "player",
-  "writes": false,
-  "label": "mu.control.player",
-  "script": true,
-  "standalone": true,
-  "why": "The buttons that move through what a card plays (its bubbles): first, previous, play / stop, next, last. A bar part of an output card, which hands it the card's `player`.",
-  "params": {
-    "player": {
-      "type": "string"
-    }
-  }
-}
+{"id":"player","writes":false,"label":"mu.control.player","script":true,"standalone":true,"why":"The buttons that move through what a card plays (its bubbles): first, previous, play / stop, next, last. A bar part of an output card, which hands it the card's `player`.","params":{"player":{"type":"string"}}}

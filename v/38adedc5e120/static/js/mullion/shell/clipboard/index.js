@@ -1,10 +1,1 @@
-import { connect } from "./deps.js";
-import { available, writeText } from "./clipboard.js";
-import { clipboardGrants } from "./grants.js";
-
-export default {
-  setup(ctx) {
-    connect({ env: ctx.use("env") });
-    return { available, writeText, clipboardGrants };
-  },
-};
+import{connect as e}from"./deps.js";import{available as t,writeText as o}from"./clipboard.js";import{clipboardGrants as a}from"./grants.js";export default{setup(r){return e({env:r.use("env")}),{available:t,writeText:o,clipboardGrants:a}}};

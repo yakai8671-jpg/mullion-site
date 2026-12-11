@@ -1,18 +1,1 @@
-{
-  "id": "grouppick",
-  "writes": true,
-  "label": "mu.control.grouppick",
-  "script": true,
-  "why": "A groupset, as one chip per group. Chips rather than rows of checkboxes: a group is a word, so a row each spent a screenful on the filter and left the values it filters below the fold. Which groups are being looked at is said in colour -- a chip is either lit or it is not -- so there is no box to read as well. Folded away by default, showing only the groups that are picked. Most of the time the filter is not the question: either nothing is picked, and every group shows anyway, or it was set from the property that opened the screen, and what matters is which few survived. Whether it is open is view state, like a caret, so it lives on the element and is never written to the layout.",
-  "params": {
-    "layout": {
-      "type": "string"
-    }
-  },
-  "needs": [
-    "offered",
-    "showing",
-    "picked",
-    "toggled"
-  ]
-}
+{"id":"grouppick","writes":true,"label":"mu.control.grouppick","script":true,"why":"A groupset, as one chip per group. Chips rather than rows of checkboxes: a group is a word, so a row each spent a screenful on the filter and left the values it filters below the fold. Which groups are being looked at is said in colour -- a chip is either lit or it is not -- so there is no box to read as well. Folded away by default, showing only the groups that are picked. Most of the time the filter is not the question: either nothing is picked, and every group shows anyway, or it was set from the property that opened the screen, and what matters is which few survived. Whether it is open is view state, like a caret, so it lives on the element and is never written to the layout.","params":{"layout":{"type":"string"}},"needs":["offered","showing","picked","toggled"]}
