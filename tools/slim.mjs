@@ -9,7 +9,8 @@
 // What it does, all in place:
 //  0. Puts in the files of tools/overrides/ in place of the build's own (see
 //     tools/overrides/overrides.json): changes too big to make as a patch
-//     of minified code -- the colour card's alpha and eyedropper, and paint's.
+//     of minified code -- the colour card's alpha and eyedropper, paint's,
+//     and the shell's slider (a track shorter than what may be typed).
 //  1. Minifies every .js and .css file and compacts every .json file under
 //     v/<version>/ (comments and spaces only; the module layout stays the same,
 //     so relative paths and import.meta.url keep working).
@@ -22,7 +23,8 @@
 //     the colour card's least width and centred circle, and the on/off look of
 //     a card's primary switch (the paint layer edit window's "Enable"); the
 //     colour card's alpha, eyedropper and presets, and the paint windows' words
-//     and presets that go with them.
+//     and presets that go with them; the ranges of the layer edit window's
+//     transform (position and scale).
 //  4. Lists every script the start needs in index.html as
 //     <link rel="modulepreload">, so the browser fetches them all at once
 //     instead of discovering them one import (and one plugin) at a time.
@@ -220,6 +222,13 @@ const viewJs = path.join(root, "static/js/mullion/shell/render/view.js");
 // - "New empty layer" is "New empty canvas"; the on/off switch at the front of
 //   each step says "有効" rather than "有効にする"; the colour presets are
 //   white and black in the place of the theme's own; the eyedropper's words.
+// - The transform step of the layer edit window ("基本操作"): its position
+//   sliders go from where the layer is wholly off the sheet on one side to
+//   where it is on the other (-W to +W, -H to +H: the paint scripts give each
+//   step reachX and reachY, which the sliders read as their `range`; parts.js
+//   in the overrides lets a slider take a range), its scale slider from 0 to
+//   400%; a number typed is not held to the slider (position: any, scale: from
+//   0), the slider then stands at its end.
 {
   const snapPath = path.join(root, "static/standalone.json");
   const snap = JSON.parse(fs.readFileSync(snapPath, "utf8"));
@@ -274,6 +283,42 @@ const viewJs = path.join(root, "static/js/mullion/shell/render/view.js");
     if (card.options.presets === true) return false;
     card.options.presets = true;
     return true;
+  });
+  decl("paint", "types", "types/modifier.json", (data) => {
+    const f = data.fields;
+    if (!f?.x || !f?.y || !f?.scale) throw new Error("paint types/modifier.json: no x, y, scale; check it by hand");
+    let changed = false;
+    for (const key of ["x", "y"]) {
+      if ("min" in f[key] || "max" in f[key]) (delete f[key].min, delete f[key].max, (changed = true));
+    }
+    if (f.scale.min !== 0 || "max" in f.scale) (f.scale.min = 0, delete f.scale.max, (changed = true));
+    const reach = (axis) => ({ type: "vector", label: `paint.prop.${axis}`, axes: ["min", "max"], step: 1, default: axis === "x" ? [-1024, 1024] : [-768, 768] });
+    for (const [key, axis] of [["reachX", "x"], ["reachY", "y"]]) {
+      if (JSON.stringify(f[key]) !== JSON.stringify(reach(axis))) (f[key] = reach(axis)), (changed = true);
+    }
+    return changed;
+  });
+  decl("paint", "items", "items/edit.json", (data) => {
+    const find = (nodes) => {
+      for (const one of nodes || []) {
+        if (one.key === "mod-rows" && one.cases?.transform) return one.cases.transform;
+        for (const sub of [one.layout, ...Object.values(one.cases || {}), ...Object.values(one.slots || {})]) {
+          const got = find(sub);
+          if (got) return got;
+        }
+      }
+      return null;
+    };
+    const rows = find(data.layout);
+    if (!rows) throw new Error("paint items/edit.json: no transform rows; check it by hand");
+    const ranges = { x: { bind: "mod.reachX" }, y: { bind: "mod.reachY" }, scale: [0, 400] };
+    let changed = false;
+    for (const [key, range] of Object.entries(ranges)) {
+      const row = rows.find((one) => one.key === key && one.control === "slider");
+      if (!row?.options) throw new Error(`paint items/edit.json: no ${key} slider in the transform rows; check it by hand`);
+      if (JSON.stringify(row.options.range) !== JSON.stringify(range)) (row.options.range = range), (changed = true);
+    }
+    return changed;
   });
   words("paint", { en: { "paint.mod.create": "New empty canvas" }, ja: { "paint.mod.create": "空のキャンバス作成" } });
   words("core", {

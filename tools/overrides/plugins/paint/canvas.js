@@ -451,6 +451,8 @@ export const canvases = {
             else picking.stop();
           } else {
             const target = targetOf(surface);
+            // A layer at a scale of 0 is drawn at no size: there is nowhere on it to paint.
+            if (!target.draw.place.scale) return surface.requestDraw();
             const { w, h } = target.draw.size;
             const entry = pixelsOf(surface, `${target.id}/${target.mod}`, undefined, w, h);
             const back = invertOf(target.draw.matrix);
