@@ -1,17 +1,1 @@
-{
-  "id": "core.homelaunch",
-  "label": "mu.item.dashboard",
-  "port": false,
-  "storable": false,
-  "presetNew": false,
-  "fields": {
-    "id": { "type": "string" },
-    "name": { "type": "string" },
-    "type": { "type": "string" },
-    "icon": { "type": "string" },
-    "accent": { "type": "string" },
-    "running": { "type": "boolean" }
-  },
-  "defaultControl": "summary",
-  "format": { "field": "name" }
-}
+{"id":"core.homelaunch","label":"mu.item.dashboard","port":false,"storable":false,"presetNew":false,"fields":{"id":{"type":"string"},"name":{"type":"string"},"type":{"type":"string"},"icon":{"type":"string"},"accent":{"type":"string"},"running":{"type":"boolean"}},"defaultControl":"summary","format":{"field":"name"}}

@@ -1,9 +1,1 @@
-import { connect } from "./deps.js";
-import * as all from "./seams.js";
-
-export default {
-  setup(ctx) {
-    connect({ layout: ctx.use("layout") });
-    return { ...all };
-  },
-};
+import{connect as o}from"./deps.js";import*as r from"./seams.js";export default{setup(t){return o({layout:t.use("layout")}),{...r}}};

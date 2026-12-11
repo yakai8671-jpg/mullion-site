@@ -1,14 +1,1 @@
-import * as tree from "./tree.js";
-import { connect } from "./deps.js";
-import * as structureAll from "./structure.js";
-
-const { connectEvents, connectSlots, ...structure } = structureAll;
-
-export default {
-  setup(ctx) {
-    connect({ values: ctx.use("values"), registry: ctx.use("registry"), items: ctx.use("items") });
-    connectEvents(ctx.emitter());
-    connectSlots({ defaultLeafBeside: ctx.slot("defaultLeafBeside") });
-    return { ...tree, ...structure };
-  },
-};
+import*as t from"./tree.js";import{connect as s}from"./deps.js";import*as r from"./structure.js";const{connectEvents:u,connectSlots:o,...i}=r;export default{setup(e){return s({values:e.use("values"),registry:e.use("registry"),items:e.use("items")}),u(e.emitter()),o({defaultLeafBeside:e.slot("defaultLeafBeside")}),{...t,...i}}};

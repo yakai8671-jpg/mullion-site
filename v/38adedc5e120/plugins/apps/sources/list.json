@@ -1,13 +1,1 @@
-{
-  "id": "apps.list",
-  "label": "apps.vtype.entries",
-  "type": "list",
-  "each": {
-    "type": "apps.app"
-  },
-  "permissions": [
-    "apps:read"
-  ],
-  "script": "apps.list",
-  "refreshMs": 0
-}
+{"id":"apps.list","label":"apps.vtype.entries","type":"list","each":{"type":"apps.app"},"permissions":["apps:read"],"script":"apps.list","refreshMs":0}

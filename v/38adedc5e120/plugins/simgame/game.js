@@ -1,14 +1,4 @@
-/* The game itself: a page with a script of its own, which runs only in the shell's frame (the document
- * control's `run`), where it reaches nothing of Mullion's. It is told what to play by messages:
- *   { width, height, scenes: [{ id, name, objects: [{ id, kind, ... }], events: [{ condition, action }] }], at, turn, empty }
- * -- the whole game each time it changes; `at` is where to start, and where to go whenever `turn` is a new
- * one -- and by { file, blob }, a file an address in it stands for (the page has no origin to ask for it from);
- * and says { at } when the scene shown is another. The events at work are the shown scene's: `happen` is told
- * what happened, and does the action of the first event whose condition that meets. In a scene with no
- * events a click on the screen goes to the next scene.
- *
- * The screen is width x height, scaled to the room there is. An object's x, y is where its centre is. */
-export const GAME_PAGE = `<!doctype html>
+export const GAME_PAGE=`<!doctype html>
 <html><head><meta charset="utf-8"><style>
 html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
 #stage { position: absolute; left: 50%; top: 50%; overflow: hidden; background: #111; user-select: none; font-family: system-ui, sans-serif; }
@@ -193,4 +183,4 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
     if (to !== was && to !== told.at) say();
   });
 })();
-</script></body></html>`;
+<\/script></body></html>`;

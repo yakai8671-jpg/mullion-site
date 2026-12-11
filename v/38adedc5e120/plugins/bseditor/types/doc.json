@@ -1,13 +1,1 @@
-{
-  "id": "bseditor.doc",
-  "label": "bseditor.vtype.doc",
-  "icon": "layout-text-window",
-  "port": "bseditor.doc",
-  "defaultControl": "summary",
-  "preview": {
-    "control": "bseditor.docview"
-  },
-  "default": {
-    "cells": []
-  }
-}
+{"id":"bseditor.doc","label":"bseditor.vtype.doc","icon":"layout-text-window","port":"bseditor.doc","defaultControl":"summary","preview":{"control":"bseditor.docview"},"default":{"cells":[]}}

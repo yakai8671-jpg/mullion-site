@@ -1,13 +1,1 @@
-import { VALUE_ADAPTERS, adaptDescriptor, useRegistry } from "./adapters.js";
-import { connect, defaultFor, formatValue, packValue, readValue, unpackValue, upgradeValue, versionOf, writeValue } from "./values.js";
-
-export default {
-  setup(ctx) {
-    connect(ctx.emitter(), ctx.use("registry"));
-    useRegistry(ctx.use("registry"));
-    ctx.fill("registry.write", writeValue);
-    ctx.fill("registry.defaultOf", defaultFor);
-    ctx.fill("registry.format", formatValue);
-    return { readValue, writeValue, defaultFor, formatValue, versionOf, upgradeValue, packValue, unpackValue, VALUE_ADAPTERS, adaptDescriptor };
-  },
-};
+import{VALUE_ADAPTERS as i,adaptDescriptor as u,useRegistry as l}from"./adapters.js";import{connect as f,defaultFor as r,formatValue as t,packValue as s,readValue as o,unpackValue as p,upgradeValue as g,versionOf as m,writeValue as a}from"./values.js";export default{setup(e){return f(e.emitter(),e.use("registry")),l(e.use("registry")),e.fill("registry.write",a),e.fill("registry.defaultOf",r),e.fill("registry.format",t),{readValue:o,writeValue:a,defaultFor:r,formatValue:t,versionOf:m,upgradeValue:g,packValue:s,unpackValue:p,VALUE_ADAPTERS:i,adaptDescriptor:u}}};

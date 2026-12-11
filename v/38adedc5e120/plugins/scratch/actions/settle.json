@@ -1,10 +1,1 @@
-{
-  "id": "scratch.settle",
-  "permissions": ["store:write"],
-  "params": {
-    "entries": { "type": "list", "each": { "type": "scratch.thing" }, "entries": true }
-  },
-  "results": {
-    "entries": { "type": "list", "each": { "type": "scratch.thing" }, "entries": true }
-  }
-}
+{"id":"scratch.settle","permissions":["store:write"],"params":{"entries":{"type":"list","each":{"type":"scratch.thing"},"entries":true}},"results":{"entries":{"type":"list","each":{"type":"scratch.thing"},"entries":true}}}

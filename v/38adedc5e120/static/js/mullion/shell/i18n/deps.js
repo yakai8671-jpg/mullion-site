@@ -1,8 +1,1 @@
-/* What this module uses of other modules, handed in by setup (index.js). */
-export let settings;
-export let preload;
-
-export function connect(apis) {
-  ({ settings } = apis.server);
-  preload = apis.preload;
-}
+export let settings,preload;export function connect(e){({settings}=e.server),preload=e.preload}

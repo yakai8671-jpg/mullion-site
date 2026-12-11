@@ -1,5 +1,1 @@
-{
-  "type": "hotkeys.manager",
-  "home": "mullion",
-  "homeOrder": 50
-}
+{"type":"hotkeys.manager","home":"mullion","homeOrder":50}

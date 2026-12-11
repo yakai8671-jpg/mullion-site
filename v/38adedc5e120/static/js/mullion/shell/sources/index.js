@@ -1,10 +1,1 @@
-import * as all from "./sources.js";
-
-const { connect, ...api } = all;
-
-export default {
-  setup(ctx) {
-    connect({ registry: ctx.use("registry"), values: ctx.use("values"), say: ctx.slot("say", (message) => (message && typeof message === "object" ? message.key : String(message ?? ""))), emit: ctx.emitter(), on: ctx.on });
-    return { ...api };
-  },
-};
+import*as r from"./sources.js";const{connect:o,...i}=r;export default{setup(t){return o({registry:t.use("registry"),values:t.use("values"),say:t.slot("say",e=>e&&typeof e=="object"?e.key:String(e??"")),emit:t.emitter(),on:t.on}),{...i}}};

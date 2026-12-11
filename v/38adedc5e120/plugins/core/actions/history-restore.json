@@ -1,15 +1,1 @@
-{
-  "id": "core.history.restore",
-  "permissions": [
-    "history:write"
-  ],
-  "params": {
-    "id": {
-      "type": "string"
-    }
-  },
-  "results": {},
-  "requires": {
-    "id": "nonEmpty"
-  }
-}
+{"id":"core.history.restore","permissions":["history:write"],"params":{"id":{"type":"string"}},"results":{},"requires":{"id":"nonEmpty"}}

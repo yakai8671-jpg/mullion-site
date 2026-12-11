@@ -1,13 +1,1 @@
-{
-  "id": "core.inventory.items",
-  "label": "mu.section.liveItems",
-  "type": "list",
-  "each": {
-    "type": "core.liveitem"
-  },
-  "permissions": [
-    "items:read"
-  ],
-  "script": "core.inventory.items",
-  "refreshMs": 0
-}
+{"id":"core.inventory.items","label":"mu.section.liveItems","type":"list","each":{"type":"core.liveitem"},"permissions":["items:read"],"script":"core.inventory.items","refreshMs":0}

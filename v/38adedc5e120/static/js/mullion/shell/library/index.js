@@ -1,12 +1,1 @@
-import { connect } from "./deps.js";
-import * as library from "./library.js";
-import { libraryGrants } from "./grants.js";
-
-const api = { ...library, libraryGrants };
-
-export default {
-  setup(ctx) {
-    connect({ values: ctx.use("values"), server: ctx.use("server"), media: ctx.use("media") });
-    return { ...api };
-  },
-};
+import{connect as e}from"./deps.js";import*as s from"./library.js";import{libraryGrants as a}from"./grants.js";const o={...s,libraryGrants:a};export default{setup(r){return e({values:r.use("values"),server:r.use("server"),media:r.use("media")}),{...o}}};

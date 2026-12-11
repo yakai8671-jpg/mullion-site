@@ -1,17 +1,1 @@
-{
-  "id": "paint.layers",
-  "label": "paint.item.layers",
-  "icon": "layers",
-  "standalone": true,
-  "presets": { "exclude": ["picked"] },
-  "properties": {
-    "layers": { "type": "layer", "label": "paint.prop.layers", "levels": [["paint.project"], ["paint.layer"]], "depth": 2, "most": { "paint.project": 1 }, "default": [] },
-    "picked": { "type": "string", "label": "paint.vtype.layer", "default": "", "port": false }
-  },
-  "actions": {
-    "pick": { "use": "paint.pick", "inputs": { "value": { "payload": "value" } }, "outputs": ["picked"] }
-  },
-  "layout": [
-    { "control": "layer", "key": "layer-tree", "options": { "value": { "bind": "layers" }, "selected": { "bind": "picked" }, "select": "pick" } }
-  ]
-}
+{"id":"paint.layers","label":"paint.item.layers","icon":"layers","standalone":true,"presets":{"exclude":["picked"]},"properties":{"layers":{"type":"layer","label":"paint.prop.layers","levels":[["paint.project"],["paint.layer"]],"depth":2,"most":{"paint.project":1},"default":[]},"picked":{"type":"string","label":"paint.vtype.layer","default":"","port":false}},"actions":{"pick":{"use":"paint.pick","inputs":{"value":{"payload":"value"}},"outputs":["picked"]}},"layout":[{"control":"layer","key":"layer-tree","options":{"value":{"bind":"layers"},"selected":{"bind":"picked"},"select":"pick"}}]}

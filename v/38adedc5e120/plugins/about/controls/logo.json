@@ -1,18 +1,1 @@
-{
-  "id": "about.logo",
-  "writes": false,
-  "label": "about.control.logo",
-  "extends": "canvas",
-  "script": true,
-  "standalone": true,
-  "why": "Draws Mullion's logo, its name and its version on the shell's canvas, in the theme's colours.",
-  "params": {
-    "version": {
-      "type": "string",
-      "bind": "read"
-    }
-  },
-  "sampleParams": {
-    "version": "1.0.0"
-  }
-}
+{"id":"about.logo","writes":false,"label":"about.control.logo","extends":"canvas","script":true,"standalone":true,"why":"Draws Mullion's logo, its name and its version on the shell's canvas, in the theme's colours.","params":{"version":{"type":"string","bind":"read"}},"sampleParams":{"version":"1.0.0"}}

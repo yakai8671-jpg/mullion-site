@@ -1,6 +1,1 @@
-{
-  "id": "paint.export",
-  "permissions": ["store:write"],
-  "params": { "layers": { "type": "layer" } },
-  "results": { "output": { "type": "image" } }
-}
+{"id":"paint.export","permissions":["store:write"],"params":{"layers":{"type":"layer"}},"results":{"output":{"type":"image"}}}

@@ -1,15 +1,1 @@
-{
-  "id": "preset",
-  "writes": true,
-  "label": "mu.control.preset",
-  "script": true,
-  "why": "How the library reaches an ordinary property. The property is an ordinary one -- a vector, a string -- and keeps its own value; this wraps its normal control with a way into the chooser, and what comes back is a copy. After that the value is the item's and diverges freely. There is no linking alternative: a copy is the only thing the library hands out, which is why deleting a saved value never breaks anything. `inner` names the control to wrap, because the type's default is this one as soon as a spec asks for it.",
-  "params": {
-    "inner": {
-      "type": "string"
-    }
-  },
-  "needs": [
-    "set"
-  ]
-}
+{"id":"preset","writes":true,"label":"mu.control.preset","script":true,"why":"How the library reaches an ordinary property. The property is an ordinary one -- a vector, a string -- and keeps its own value; this wraps its normal control with a way into the chooser, and what comes back is a copy. After that the value is the item's and diverges freely. There is no linking alternative: a copy is the only thing the library hands out, which is why deleting a saved value never breaks anything. `inner` names the control to wrap, because the type's default is this one as soon as a spec asks for it.","params":{"inner":{"type":"string"}},"needs":["set"]}

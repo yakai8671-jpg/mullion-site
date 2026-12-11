@@ -1,13 +1,1 @@
-{
-  "id": "core.propcatalog.types",
-  "label": "mu.item.propcatalog",
-  "type": "list",
-  "each": {
-    "type": "core.valuetype"
-  },
-  "permissions": [
-    "props:read"
-  ],
-  "script": "core.propcatalog.types",
-  "refreshMs": 0
-}
+{"id":"core.propcatalog.types","label":"mu.item.propcatalog","type":"list","each":{"type":"core.valuetype"},"permissions":["props:read"],"script":"core.propcatalog.types","refreshMs":0}

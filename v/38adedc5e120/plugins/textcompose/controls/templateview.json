@@ -1,8 +1,1 @@
-{
-  "id": "compose.templateview",
-  "writes": true,
-  "label": "compose.control.templateview",
-  "extends": "texteditor",
-  "script": true,
-  "why": "A text with variables, edited as Text Compose edits one (the variables as badges named by what the item holding it offers, moved, cut and copied), and read as what it comes to"
-}
+{"id":"compose.templateview","writes":true,"label":"compose.control.templateview","extends":"texteditor","script":true,"why":"A text with variables, edited as Text Compose edits one (the variables as badges named by what the item holding it offers, moved, cut and copied), and read as what it comes to"}

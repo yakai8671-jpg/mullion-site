@@ -1,7 +1,1 @@
-{
-  "id": "propertyid",
-  "label": "mu.vtype.propertyid",
-  "icon": "crosshair",
-  "port": "propertyid",
-  "defaultControl": "propertyid"
-}
+{"id":"propertyid","label":"mu.vtype.propertyid","icon":"crosshair","port":"propertyid","defaultControl":"propertyid"}

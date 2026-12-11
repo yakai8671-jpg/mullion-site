@@ -1,15 +1,1 @@
-import { connect } from "./deps.js";
-import * as f0 from "./properties.js";
-import * as f1 from "./listmove.js";
-
-const files = [f0, f1];
-
-export default {
-  setup(ctx) {
-    connect({ values: ctx.use("values"), server: ctx.use("server"), registry: ctx.use("registry"), items: ctx.use("items"), ports: ctx.use("ports"), i18n: ctx.use("i18n"), media: ctx.use("media"), library: ctx.use("library"), carry: ctx.use("carry") });
-    for (const file of files) if (file.install) file.install();
-    const api = {};
-    for (const file of files) for (const [name, value] of Object.entries(file)) if (name !== "install") api[name] = value;
-    return api;
-  },
-};
+import{connect as f}from"./deps.js";import*as t from"./properties.js";import*as l from"./listmove.js";const o=[t,l];export default{setup(e){f({values:e.use("values"),server:e.use("server"),registry:e.use("registry"),items:e.use("items"),ports:e.use("ports"),i18n:e.use("i18n"),media:e.use("media"),library:e.use("library"),carry:e.use("carry")});for(const s of o)s.install&&s.install();const r={};for(const s of o)for(const[i,a]of Object.entries(s))i!=="install"&&(r[i]=a);return r}};

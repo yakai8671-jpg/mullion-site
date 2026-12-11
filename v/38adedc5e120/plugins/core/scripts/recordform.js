@@ -1,15 +1,1 @@
-// A record's declared fields, drawn through the shell's property rows.
-function recordform({ core }) {
-  const update = (host, desc) => {
-    if (!desc.renderNodes) return;
-    const fields = desc.property.fields().map(name => {
-      const property = desc.property.field(name);
-      // A field given an empty label is unnamed (a list's number entry: the value alone).
-      const label = property.params.label === "" ? "" : property.params.label ? core.t(property.params.label) : name;
-      return core.describeProperty(property, { key: `${desc.key}-${name}`, label });
-    });
-    desc.renderNodes(host, [core.NODES.props("fields", fields)]);
-  };
-  return { render() { return document.createElement("div"); }, update };
-}
-export const controls = { recordform };
+function a({core:t}){return{render(){return document.createElement("div")},update:(p,r)=>{if(!r.renderNodes)return;const n=r.property.fields().map(o=>{const e=r.property.field(o),l=e.params.label===""?"":e.params.label?t.t(e.params.label):o;return t.describeProperty(e,{key:`${r.key}-${o}`,label:l})});r.renderNodes(p,[t.NODES.props("fields",n)])}}}export const controls={recordform:a};

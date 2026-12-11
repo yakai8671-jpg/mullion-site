@@ -1,17 +1,1 @@
-{
-  "id": "propgroup.entryeditor",
-  "writes": true,
-  "label": "propgroup.control.entryeditor",
-  "extends": "nodes",
-  "script": true,
-  "standalone": true,
-  "why": "A variable drawn to be edited: its name, and its value in the card of its own kind (a text in a text card, a list in a list card), by the kind it holds at run time; a variable a connected app provides is shown, not edited. The control that writes it; propgroup.entry is the one that only shows it",
-  "needs": [
-    "set"
-  ],
-  "params": {
-    "port": {
-      "type": "data"
-    }
-  }
-}
+{"id":"propgroup.entryeditor","writes":true,"label":"propgroup.control.entryeditor","extends":"nodes","script":true,"standalone":true,"why":"A variable drawn to be edited: its name, and its value in the card of its own kind (a text in a text card, a list in a list card), by the kind it holds at run time; a variable a connected app provides is shown, not edited. The control that writes it; propgroup.entry is the one that only shows it","needs":["set"],"params":{"port":{"type":"data"}}}

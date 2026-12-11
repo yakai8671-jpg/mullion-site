@@ -1,13 +1,1 @@
-{
-  "id": "core.plugins",
-  "label": "mu.section.plugins",
-  "type": "list",
-  "each": {
-    "type": "core.plugin"
-  },
-  "permissions": [
-    "plugins:read"
-  ],
-  "script": "core.plugins",
-  "refreshMs": 0
-}
+{"id":"core.plugins","label":"mu.section.plugins","type":"list","each":{"type":"core.plugin"},"permissions":["plugins:read"],"script":"core.plugins","refreshMs":0}

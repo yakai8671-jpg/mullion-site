@@ -1,16 +1,1 @@
-import { connect } from "./deps.js";
-import * as all from "./bays.js";
-import { baysGrants } from "./grants.js";
-
-const { connectEvents, registerWithOthers, ...api } = all;
-
-export default {
-  setup(ctx) {
-    connect({ values: ctx.use("values"), layout: ctx.use("layout"), items: ctx.use("items") });
-    connectEvents(ctx.emitter());
-    // What bays asks of others is a slot each, filled by render (or boot); until then the default answers.
-    for (const kind of ["label", "collapsed", "stepping", "name"]) all.baysHooks[kind] = ctx.slot(kind, all.baysHooks[kind]);
-    registerWithOthers();
-    return { ...api, baysGrants };
-  },
-};
+import{connect as t}from"./deps.js";import*as o from"./bays.js";import{baysGrants as a}from"./grants.js";const{connectEvents:r,registerWithOthers:l,...n}=o;export default{setup(e){t({values:e.use("values"),layout:e.use("layout"),items:e.use("items")}),r(e.emitter());for(const s of["label","collapsed","stepping","name"])o.baysHooks[s]=e.slot(s,o.baysHooks[s]);return l(),{...n,baysGrants:a}}};

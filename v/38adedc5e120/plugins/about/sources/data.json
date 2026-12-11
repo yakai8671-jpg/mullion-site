@@ -1,10 +1,1 @@
-{
-  "id": "about.data",
-  "label": "about.prop.data",
-  "type": "string",
-  "permissions": [
-    "about:read"
-  ],
-  "script": "about.data",
-  "refreshMs": 60000
-}
+{"id":"about.data","label":"about.prop.data","type":"string","permissions":["about:read"],"script":"about.data","refreshMs":60000}

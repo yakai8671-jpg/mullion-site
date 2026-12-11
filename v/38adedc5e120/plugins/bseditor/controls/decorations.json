@@ -1,10 +1,1 @@
-{
-  "id": "bseditor.decorations",
-  "writes": true,
-  "extends": "nodes",
-  "label": "bseditor.decor.list",
-  "why": "the decorations in the picked cell's first run of text: which cards there are depends on the markup",
-  "standalone": true,
-  "script": true,
-  "params": {}
-}
+{"id":"bseditor.decorations","writes":true,"extends":"nodes","label":"bseditor.decor.list","why":"the decorations in the picked cell's first run of text: which cards there are depends on the markup","standalone":true,"script":true,"params":{}}

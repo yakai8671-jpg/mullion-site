@@ -1,17 +1,1 @@
-import { connect, connectNotice } from "./deps.js";
-import * as all from "./operations.js";
-import { operationsGrants } from "./grants.js";
-
-const { connectEvents, createHistory, ...api } = all;
-
-export default {
-  setup(ctx) {
-    connect({ server: ctx.use("server"), layout: ctx.use("layout"), items: ctx.use("items"), apps: ctx.use("apps"), history: ctx.use("history"), registry: ctx.use("registry") });
-    connectEvents(ctx.emitter());
-    // What operations asks of others is a slot each, filled by render (or boot); until then the default answers.
-    for (const kind of ["halted", "resizing", "deferring"]) all.operationsHooks[kind] = ctx.slot(kind, all.operationsHooks[kind]);
-    connectNotice(ctx.slot("notice"));
-    createHistory();
-    return { ...api, operationsGrants };
-  },
-};
+import{connect as r,connectNotice as t}from"./deps.js";import*as s from"./operations.js";import{operationsGrants as i}from"./grants.js";const{connectEvents:n,createHistory:a,...p}=s;export default{setup(e){r({server:e.use("server"),layout:e.use("layout"),items:e.use("items"),apps:e.use("apps"),history:e.use("history"),registry:e.use("registry")}),n(e.emitter());for(const o of["halted","resizing","deferring"])s.operationsHooks[o]=e.slot(o,s.operationsHooks[o]);return t(e.slot("notice")),a(),{...p,operationsGrants:i}}};

@@ -1,13 +1,1 @@
-{
-  "id": "simgame.pick",
-  "params": {
-    "value": {
-      "type": "string"
-    }
-  },
-  "results": {
-    "picked": {
-      "type": "string"
-    }
-  }
-}
+{"id":"simgame.pick","params":{"value":{"type":"string"}},"results":{"picked":{"type":"string"}}}

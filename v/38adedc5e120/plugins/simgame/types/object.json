@@ -1,10 +1,1 @@
-{
-  "id": "simgame.object",
-  "label": "simgame.vtype.object",
-  "icon": "box",
-  "port": "simgame.object",
-  "storable": false,
-  "presetNew": false,
-  "default": null,
-  "defaultControl": "summary"
-}
+{"id":"simgame.object","label":"simgame.vtype.object","icon":"box","port":"simgame.object","storable":false,"presetNew":false,"default":null,"defaultControl":"summary"}

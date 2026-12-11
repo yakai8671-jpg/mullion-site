@@ -1,11 +1,1 @@
-{
-  "id": "paint.mod.add",
-  "params": {
-    "mods": { "type": "list", "each": { "type": "paint.modifier" } },
-    "heldType": { "type": "string" },
-    "value": { "type": "paint.modifier" }
-  },
-  "results": {
-    "mods": { "type": "list", "each": { "type": "paint.modifier" } }
-  }
-}
+{"id":"paint.mod.add","params":{"mods":{"type":"list","each":{"type":"paint.modifier"}},"heldType":{"type":"string"},"value":{"type":"paint.modifier"}},"results":{"mods":{"type":"list","each":{"type":"paint.modifier"}}}}

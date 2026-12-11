@@ -1,15 +1,1 @@
-import { connect } from "./deps.js";
-import * as all from "./hotkeys.js";
-import { hotkeysGrants } from "./grants.js";
-
-const { connectEvents, ...api } = all;
-
-export default {
-  setup(ctx) {
-    connect({ items: ctx.use("items"), layout: ctx.use("layout"), apps: ctx.use("apps"), bays: ctx.use("bays"), registry: ctx.use("registry"), operations: ctx.use("operations") });
-    connectEvents(ctx.emitter());
-    // What hotkeys asks of others is a slot each, filled by render (or boot); until then the default answers.
-    for (const kind of ["order", "screenActions"]) all.hotkeysHooks[kind] = ctx.slot(kind, all.hotkeysHooks[kind]);
-    return { ...api, hotkeysGrants };
-  },
-};
+import{connect as r}from"./deps.js";import*as e from"./hotkeys.js";import{hotkeysGrants as t}from"./grants.js";const{connectEvents:n,...a}=e;export default{setup(s){r({items:s.use("items"),layout:s.use("layout"),apps:s.use("apps"),bays:s.use("bays"),registry:s.use("registry"),operations:s.use("operations")}),n(s.emitter());for(const o of["order","screenActions"])e.hotkeysHooks[o]=s.slot(o,e.hotkeysHooks[o]);return{...a,hotkeysGrants:t}}};

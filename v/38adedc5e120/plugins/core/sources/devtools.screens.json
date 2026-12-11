@@ -1,13 +1,1 @@
-{
-  "id": "core.devtools.screens",
-  "label": "mu.item.devtools",
-  "type": "list",
-  "each": {
-    "type": "core.choice"
-  },
-  "permissions": [
-    "items:read"
-  ],
-  "script": "core.devtools.screens",
-  "refreshMs": 0
-}
+{"id":"core.devtools.screens","label":"mu.item.devtools","type":"list","each":{"type":"core.choice"},"permissions":["items:read"],"script":"core.devtools.screens","refreshMs":0}

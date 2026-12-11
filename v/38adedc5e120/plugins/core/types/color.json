@@ -1,7 +1,1 @@
-{
-  "id": "color",
-  "base": "string",
-  "label": "mu.vtype.color",
-  "icon": "palette",
-  "defaultControl": "colorcard"
-}
+{"id":"color","base":"string","label":"mu.vtype.color","icon":"palette","defaultControl":"colorcard"}

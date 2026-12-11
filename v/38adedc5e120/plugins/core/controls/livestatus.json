@@ -1,16 +1,1 @@
-{
-  "id": "livestatus",
-  "writes": false,
-  "label": "mu.control.livestatus",
-  "why": "A live provider supplies the state shown by a common status row",
-  "standalone": true,
-  "script": true,
-  "params": {
-    "service": {
-      "type": "string"
-    },
-    "probe": {
-      "type": "data"
-    }
-  }
-}
+{"id":"livestatus","writes":false,"label":"mu.control.livestatus","why":"A live provider supplies the state shown by a common status row","standalone":true,"script":true,"params":{"service":{"type":"string"},"probe":{"type":"data"}}}

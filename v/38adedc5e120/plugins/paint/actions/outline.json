@@ -1,16 +1,1 @@
-{
-  "id": "paint.outline",
-  "params": {
-    "outline": {
-      "type": "data"
-    },
-    "value": {
-      "type": "data"
-    }
-  },
-  "results": {
-    "outline": {
-      "type": "data"
-    }
-  }
-}
+{"id":"paint.outline","params":{"outline":{"type":"data"},"value":{"type":"data"}},"results":{"outline":{"type":"data"}}}

@@ -1,13 +1,1 @@
-{
-  "id": "jsoneditor.pick",
-  "params": {
-    "value": {
-      "type": "string"
-    }
-  },
-  "results": {
-    "picked": {
-      "type": "string"
-    }
-  }
-}
+{"id":"jsoneditor.pick","params":{"value":{"type":"string"}},"results":{"picked":{"type":"string"}}}
