@@ -15,8 +15,8 @@
  * link to the tool window. The canvas
  * also keeps how it is looked at (`view`), its undo steps (`history`: which layer's pixels went from what to
  * what) and which outlines it draws (`outline`), all pressed from its card's bar. canvas.js draws and paints.
- * (Changed for the Pages site by tools/slim.mjs: colours keep their alpha, and the colour picker is no tool any
- * more -- it is the colour card's eyedropper.) */
+ * (Changed for the Pages site by tools/slim.mjs: colours keep their alpha, the colour picker is no tool any
+ * more -- it is the colour card's eyedropper --, and the tool window holds the brush type too.) */
 
 let t = (key) => key;
 export function initialize({ core }) {
@@ -444,7 +444,7 @@ const linkedValue = (entry, key) => {
   if (entry.props) return entry.props[key];
   return list(entry.properties).find((one) => one.key === key)?.value;
 };
-const TOOL_SETTINGS = { color: "#202020", size: 12, tolerance: 32 };
+const TOOL_SETTINGS = { brush: "round", color: "#202020", size: 12, tolerance: 32 };
 derived["paint.linked.tool"] = (api, item) => text(linkedValue(toolsOf(api, item), "tool"));
 for (const [key, fallback] of Object.entries(TOOL_SETTINGS)) {
   derived[`paint.linked.${key}`] = {

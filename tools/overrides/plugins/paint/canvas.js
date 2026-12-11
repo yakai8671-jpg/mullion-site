@@ -11,10 +11,13 @@
  * kept as a file of the library's and handed back (`stroke`) as that picture. Undo and redo are the item's (its history, pressed from the card's bar or ctrl+z / ctrl+y here).
  * The outlines of the picked layer or of every layer (`outline`) are drawn dashed over the sheet, with their
  * names when asked. It touches no element of the page.
- * The colour is not a tool here: the colour card's eyedropper (or the key i) waits for a press, and a press on
- * this canvas gives it the colour of the sheet there, alpha too. A brush colour that is not solid paints the
+ * The colour is not a tool here: the colour card's eyedropper (or the key i) waits for a press anywhere on the
+ * page, and over this canvas it takes the colour of the sheet there, alpha too (the canvas tells it, see
+ * sourceOf; off the sheet it is what the screen shows). A brush colour that is not solid paints the
  * whole stroke at its alpha (the stroke is drawn solid apart and laid over the layer's pixels as it was).
- * (Changed for the Pages site by tools/slim.mjs: alpha, and the colour picker moved to the colour card.) */
+ * The brush is one of several (round, pencil, airbrush, marker, calligraphy, spray: see DRAW).
+ * (Changed for the Pages site by tools/slim.mjs: alpha, the colour picker moved to the colour card, whose
+ * eyedropper reads this canvas's sheet, and the brush types.) */
 import { apply, CREATE, drawOf, IMAGE, imageSlotOf, invertOf, layerPicture, layersOf, newId, paintedOf, paintSheet, projectOf, sheetOf as sheetOfProject, stackOf, viewOf, ZOOM } from "./scripts.js";
 
 let t = (key) => key;
@@ -191,30 +194,155 @@ async function commit(surface, id, mod, create) {
 }
 
 // ---- tools --------------------------------------------------------------------------------------------
-// A line in the layer's own pixels; `size` is the brush in them (the sheet's size over the layer's scale).
-// A stroke of a colour that is not solid is drawn solid into its own canvas (`stroke.apart`), which is laid
-// over the pixels as they were when it started at the colour's alpha, so where it crosses itself it is no
-// darker.
+// The brushes (the tool settings window's "brush type"; the eraser is always round):
+//  round        a round, smooth line (the one there was before)
+//  pencil       hard-edged pixels, no smoothing
+//  airbrush     soft dabs that build up where they go over each other
+//  marker       half see-through, no darker where the stroke crosses itself
+//  calligraphy  a flat nib held at 45 degrees: thick one way, thin the other
+//  spray        a scatter of small dots
+const BRUSHES = ["round", "pencil", "airbrush", "marker", "calligraphy", "spray"];
+const brushOf = (p) => (p.tool !== "eraser" && BRUSHES.includes(p.brush) ? p.brush : "round");
+
+// Points every `step` along the line from `from` to `to`, going on from where the stroke's last line left off
+// (so dabs keep their spacing across the pointer's moves); a stroke's first line starts with a dab.
+function stamps(stroke, from, to, step, put) {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const len = Math.hypot(dx, dy);
+  if (!stroke) return put(to);
+  if (stroke.next === undefined) {
+    put(from);
+    stroke.next = step;
+  }
+  let d = stroke.next;
+  for (; d <= len; d += step) put({ x: from.x + (dx * d) / len, y: from.y + (dy * d) / len });
+  stroke.next = d - len;
+}
+// A disc of whole pixels (the pencil's tip), made once for the stroke.
+function pencilTip(stroke, size, color) {
+  const key = `${size}/${color}`;
+  if (stroke && stroke.tip && stroke.tip.key === key) return stroke.tip;
+  const r = Math.max(0.5, size / 2);
+  const n = Math.max(1, Math.round(r * 2));
+  const tip = { key, canvas: new OffscreenCanvas(n, n), half: n / 2 };
+  const g = tip.canvas.getContext("2d");
+  g.fillStyle = color;
+  const c = n / 2;
+  for (let y = 0; y < n; y += 1) {
+    const dy = y + 0.5 - c;
+    const span = Math.sqrt(Math.max(0, c * c - dy * dy));
+    const x0 = Math.round(c - span);
+    const x1 = Math.round(c + span);
+    if (x1 > x0) g.fillRect(x0, y, x1 - x0, 1);
+  }
+  if (n <= 2) g.fillRect(0, 0, n, n);
+  if (stroke) stroke.tip = tip;
+  return tip;
+}
+// The convex hull of some points (Andrew's monotone chain), in order round it.
+function hullOf(points) {
+  const sorted = [...points].sort((a, b) => a.x - b.x || a.y - b.y);
+  const cross = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+  const half = (list) => {
+    const out = [];
+    for (const one of list) {
+      while (out.length >= 2 && cross(out[out.length - 2], out[out.length - 1], one) <= 0) out.pop();
+      out.push(one);
+    }
+    out.pop();
+    return out;
+  };
+  return [...half(sorted), ...half([...sorted].reverse())];
+}
+const rgba = (hex, alpha) => {
+  const [r, g, b] = rgbOf(hex);
+  return `rgba(${r},${g},${b},${alpha})`;
+};
+const DRAW = {
+  round(g, from, to, size) {
+    g.lineWidth = size;
+    g.lineCap = "round";
+    g.lineJoin = "round";
+    if (from.x === to.x && from.y === to.y) {
+      g.beginPath();
+      g.arc(to.x, to.y, size / 2, 0, Math.PI * 2);
+      g.fill();
+    } else {
+      g.beginPath();
+      g.moveTo(from.x, from.y);
+      g.lineTo(to.x, to.y);
+      g.stroke();
+    }
+  },
+  marker(g, from, to, size) {
+    DRAW.round(g, from, to, size);
+  },
+  pencil(g, from, to, size, color, stroke) {
+    const tip = pencilTip(stroke, size, color);
+    g.imageSmoothingEnabled = false;
+    stamps(stroke, from, to, Math.max(0.5, Math.min(1, size / 4)), (at) => g.drawImage(tip.canvas, Math.round(at.x - tip.half), Math.round(at.y - tip.half)));
+  },
+  airbrush(g, from, to, size, color, stroke) {
+    const r = Math.max(1, size / 2);
+    stamps(stroke, from, to, Math.max(0.5, r / 5), (at) => {
+      const soft = g.createRadialGradient(at.x, at.y, 0, at.x, at.y, r);
+      soft.addColorStop(0, rgba(color, 0.12));
+      soft.addColorStop(0.5, rgba(color, 0.06));
+      soft.addColorStop(1, rgba(color, 0));
+      g.fillStyle = soft;
+      g.beginPath();
+      g.arc(at.x, at.y, r, 0, Math.PI * 2);
+      g.fill();
+    });
+  },
+  calligraphy(g, from, to, size) {
+    // The nib: `size` long, a sixth of it thick, at 45 degrees.
+    const half = size / 2;
+    const thick = Math.max(1, size / 6) / 2;
+    const n = { x: Math.SQRT1_2 * half, y: -Math.SQRT1_2 * half };
+    const m = { x: Math.SQRT1_2 * thick, y: Math.SQRT1_2 * thick };
+    const nib = (at) => [
+      { x: at.x - n.x - m.x, y: at.y - n.y - m.y },
+      { x: at.x + n.x - m.x, y: at.y + n.y - m.y },
+      { x: at.x + n.x + m.x, y: at.y + n.y + m.y },
+      { x: at.x - n.x + m.x, y: at.y - n.y + m.y },
+    ];
+    // The nib moved along the line sweeps the hull of where it starts and where it ends.
+    const hull = hullOf([...nib(from), ...nib(to)]);
+    g.beginPath();
+    hull.forEach((one, i) => (i ? g.lineTo(one.x, one.y) : g.moveTo(one.x, one.y)));
+    g.closePath();
+    g.fill();
+  },
+  spray(g, from, to, size, color, stroke) {
+    const r = Math.max(1, size / 2);
+    const dot = Math.max(1, size / 20);
+    const count = Math.max(3, Math.round(r * 0.8));
+    stamps(stroke, from, to, Math.max(1, r / 2), (at) => {
+      for (let i = 0; i < count; i += 1) {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = Math.sqrt(Math.random()) * r;
+        g.fillRect(at.x + Math.cos(angle) * dist - dot / 2, at.y + Math.sin(angle) * dist - dot / 2, dot, dot);
+      }
+    });
+  },
+};
+
+// A line in the layer's own pixels; `size` is the brush in them (the sheet's size over the layer's scale),
+// drawn with the brush the tool settings say.
+// A stroke of a colour that is not solid (or with the marker) is drawn solid into its own canvas
+// (`stroke.apart`), which is laid over the pixels as they were when it started at the colour's alpha, so
+// where it crosses itself it is no darker.
 function paintLine(surface, entry, from, to, size, stroke = null) {
   const p = surface.params;
   const apart = stroke && stroke.apart;
   const g = (apart ? apart.canvas : entry.canvas).getContext("2d");
+  const color = apart ? apart.solid : p.color || "#000000";
   g.save();
   g.globalCompositeOperation = p.tool === "eraser" && !apart ? "destination-out" : "source-over";
-  g.strokeStyle = g.fillStyle = apart ? apart.solid : p.color || "#000000";
-  g.lineWidth = size;
-  g.lineCap = "round";
-  g.lineJoin = "round";
-  if (from.x === to.x && from.y === to.y) {
-    g.beginPath();
-    g.arc(to.x, to.y, size / 2, 0, Math.PI * 2);
-    g.fill();
-  } else {
-    g.beginPath();
-    g.moveTo(from.x, from.y);
-    g.lineTo(to.x, to.y);
-    g.stroke();
-  }
+  g.strokeStyle = g.fillStyle = color;
+  DRAW[brushOf(p)](g, from, to, size, color, stroke);
   g.restore();
   if (apart) {
     const out = entry.canvas.getContext("2d");
@@ -227,15 +355,18 @@ function paintLine(surface, entry, from, to, size, stroke = null) {
     out.restore();
   }
 }
-// What a brush stroke about to start needs apart (see paintLine), or null for a solid colour or the eraser.
+// What a brush stroke about to start needs apart (see paintLine), or null for a solid colour (not the marker)
+// or the eraser.
+const MARKER_ALPHA = 0.5;
 function apartOf(surface, entry) {
   const p = surface.params;
   const [r, g, b, a] = rgbOf(p.color || "#000000");
-  if (p.tool === "eraser" || a >= 255) return null;
+  const marker = brushOf(p) === "marker";
+  if (p.tool === "eraser" || (a >= 255 && !marker)) return null;
   const { width: w, height: h } = entry.canvas;
   const before = new OffscreenCanvas(w, h);
   before.getContext("2d").drawImage(entry.canvas, 0, 0);
-  return { before, canvas: new OffscreenCanvas(w, h), solid: hexOf(r, g, b), alpha: a / 255 };
+  return { before, canvas: new OffscreenCanvas(w, h), solid: hexOf(r, g, b), alpha: (a / 255) * (marker ? MARKER_ALPHA : 1) };
 }
 
 // "#rrggbb", and "#rrggbbaa" when the alpha is given and not 255.
@@ -320,6 +451,13 @@ function colorAt(surface, at) {
   const [r, g, b, a] = compose(surface).getContext("2d").getImageData(x, y, 1, 1).data;
   return hexOf(r, g, b, a);
 }
+// The sheet's colour under a point of the page (the eyedropper asks it, with the canvas's place on the page).
+const sourceOf = (surface) => (x, y, box) => {
+  if (!surface.paint || !box.width || !box.height) return null;
+  const sx = ((x - box.left) * surface.size.width) / box.width;
+  const sy = ((y - box.top) * surface.size.height) / box.height;
+  return colorAt(surface, toSheet(placeOf(surface), sx, sy));
+};
 // The page's eyedropper (the colour card's), when it is waiting for a press.
 const dropper = () => {
   const one = globalThis.__muEyedropper;
@@ -379,6 +517,12 @@ export const canvases = {
       const p = surface.params;
       const { width, height, ratio } = surface.size;
       const g = surface.canvas.getContext("2d");
+      // The eyedropper reads the sheet's own colours here.
+      const eyedropper = globalThis.__muEyedropper;
+      if (eyedropper && eyedropper.source && state.sourced !== surface.canvas) {
+        state.sourced = surface.canvas;
+        eyedropper.source(surface.canvas, sourceOf(surface));
+      }
       g.setTransform(ratio, 0, 0, ratio, 0, 0);
       g.clearRect(0, 0, width, height);
       // The box takes the sheet's shape.
@@ -444,12 +588,8 @@ export const canvases = {
         if (e.button === 1 || (e.button === 0 && e.ctrlKey)) {
           state.pan = { x: e.x, y: e.y };
         } else if (e.button === 0) {
-          const picking = dropper();
-          if (picking) {
-            const hex = colorAt(surface, at);
-            if (hex) picking.take(hex);
-            else picking.stop();
-          } else {
+          // (While the eyedropper waits, it has the press before this canvas does.)
+          if (!dropper()) {
             const target = targetOf(surface);
             // A layer at a scale of 0 is drawn at no size: there is nowhere on it to paint.
             if (!target.draw.place.scale) return surface.requestDraw();
@@ -498,16 +638,20 @@ export const canvases = {
         p.setTool({ value: TOOL_KEYS[key] });
         return true;
       }
-      // i: the eyedropper, for the tool's colour (the next press on the sheet picks it).
+      // i: the eyedropper, for the tool's colour (the next press on the page picks it).
       const eyedropper = globalThis.__muEyedropper;
       if (!ctrl && !e.altKey && key === "i" && eyedropper && typeof p.pick === "function") {
-        eyedropper.start((hex) => p.pick({ value: hex }));
+        const box = surface.canvas.getBoundingClientRect();
+        const at = stateOf(surface).pointer;
+        eyedropper.start((hex) => p.pick({ value: hex }), at ? { x: box.left + (at.x * box.width) / (surface.size.width || 1), y: box.top + (at.y * box.height) / (surface.size.height || 1) } : {});
         surface.requestDraw();
         return true;
       }
       return false;
     },
     detach(surface) {
+      const eyedropper = globalThis.__muEyedropper;
+      if (eyedropper && eyedropper.source) eyedropper.source(surface.canvas, null);
       delete surface.paint;
     },
   },
