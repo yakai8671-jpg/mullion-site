@@ -15,6 +15,9 @@
 //     made on every load only ever came back 404.
 //  3. Makes the shell read the saved settings, and so the last window layout,
 //     every time it starts (see 2b below).
+//  3b. Fixes in the build itself, until the main repository has them (2c-2e):
+//     the colour card's least width and centred circle, and the on/off look of
+//     a card's primary switch (the paint layer edit window's "Enable").
 //  4. Lists every script the start needs in index.html as
 //     <link rel="modulepreload">, so the browser fetches them all at once
 //     instead of discovering them one import (and one plugin) at a time.
@@ -98,6 +101,103 @@ const bootJs = path.join(root, "static/js/mullion/shell/boot/boot.js");
   } else if (text.includes("__MU_BACKEND__")) {
     // already done
   } else throw new Error("boot.js: did not find the settings refresh in init(); check it by hand");
+}
+
+// 2c. the colour card gets a least width
+// A control may say the least room it can be used in (minSize in its
+// declaration); a window holding it is then never made narrower than that.
+// The colour card said nothing, so it was taken to need 120 px, less than its
+// 132 px circle: in a narrow window the circle was cut off and the R, G, B and
+// Light sliders shrank to nothing. 180 px keeps the circle whole with room for
+// the sliders under it. The declaration is read from the snapshot
+// (static/standalone.json); the file beside it is changed too, to stay the same.
+const COLORCARD_MIN = { width: 180 };
+{
+  const file = path.join(root, "plugins/core/controls/colorcard.json");
+  const decl = JSON.parse(fs.readFileSync(file, "utf8"));
+  if (decl.minSize?.width !== COLORCARD_MIN.width) fs.writeFileSync(file, JSON.stringify({ ...decl, minSize: COLORCARD_MIN }));
+  const snapPath = path.join(root, "static/standalone.json");
+  const snap = JSON.parse(fs.readFileSync(snapPath, "utf8"));
+  const entry = snap.plugins?.find((p) => p.id === "core")?.declarations?.controls?.find((c) => c.file === "controls/colorcard.json");
+  if (!entry?.data) throw new Error("standalone.json: no colorcard control in the core plugin; check it by hand");
+  if (entry.data.minSize?.width !== COLORCARD_MIN.width) {
+    entry.data.minSize = COLORCARD_MIN;
+    fs.writeFileSync(snapPath, JSON.stringify(snap));
+  }
+}
+// minSize only reaches a control placed on its own. In a property table (the
+// paint tool settings window) the card is drawn by the table, which is not a
+// control, so the window had nothing to go by and could be squeezed to its bar.
+// So the card says its least width on itself too (data-min-width), and the
+// window's least-width count reads every element that says one, not only
+// controls (frames.js; the only elements that said one before were controls).
+const colorcardJs = path.join(root, "plugins/core/scripts/colorcard.js");
+{
+  const text = fs.readFileSync(colorcardJs, "utf8");
+  const ask = /(\w+)=(\w+)\.frame\("mu-imagecard mu-colorcard"\)/;
+  const m = ask.exec(text);
+  if (text.includes("dataset.minWidth")) {
+    // already done
+  } else if (m) {
+    const fix = `${m[1]}=(e=>(e.dataset.minWidth="${COLORCARD_MIN.width}",e))(${m[2]}.frame("mu-imagecard mu-colorcard"))`;
+    fs.writeFileSync(colorcardJs, text.replace(m[0], fix));
+  } else throw new Error("colorcard.js: did not find the card's frame in render(); check it by hand");
+}
+const framesJs = path.join(root, "static/js/mullion/shell/render/frames.js");
+{
+  const text = fs.readFileSync(framesJs, "utf8");
+  const ask = /querySelectorAll\("\[data-control-name\]"\)(\.forEach\(\w+=>\{if\(\w+\.closest\("\.mu-window"\)!==\w+\|\|!\w+\.getClientRects\(\)\.length\|\|\w+\.closest\("\.mu-nodecard-body\.is-lined)/;
+  const m = ask.exec(text);
+  if (text.includes('querySelectorAll("[data-control-name],[data-min-width]")')) {
+    // already done
+  } else if (m) fs.writeFileSync(framesJs, text.replace(m[0], `querySelectorAll("[data-control-name],[data-min-width]")${m[1]}`));
+  else throw new Error("frames.js: did not find the parts loop in the window's least size; check it by hand");
+}
+
+// 2d. a card's primary button that is an on/off switch shows which it is
+// The layer edit window's steps (new empty layer, image, transform, filters)
+// each have an "Enable" button at the front of their card. Pressing it did
+// turn the step on and off, but a primary button is always drawn as a filled
+// pill and the verb's icon is always the "off" switch, so on and off looked the
+// same and the button seemed dead. Mark such a button (one whose spec says
+// `active`) as a switch, show the "on" icon while it is on, and draw it as an
+// outline while it is off (the CSS is in 2e).
+const viewJs = path.join(root, "static/js/mullion/shell/render/view.js");
+{
+  const text = fs.readFileSync(viewJs, "utf8");
+  const ask = /(\w+)\.classList\.toggle\("is-active",!!(\w+)\.active\),wireToolHint\(/;
+  const m = ask.exec(text);
+  if (text.includes('"is-toggle"')) {
+    // already done
+  } else if (m) {
+    const [, el, spec] = m;
+    const fix = `${el}.classList.toggle("is-active",!!${spec}.active),${el}.classList.toggle("is-toggle",${spec}.active!==void 0),` +
+      `${spec}.active&&${el}.firstElementChild.className==="bi bi-toggle-off"&&(${el}.firstElementChild.className="bi bi-toggle-on"),wireToolHint(`;
+    fs.writeFileSync(viewJs, text.replace(m[0], fix));
+  } else throw new Error("view.js: did not find the card tools' is-active toggle in paintCardTools; check it by hand");
+}
+
+// 2e. CSS for the two above
+// - The colour card is never drawn narrower than its least width (2c). A card
+//   in a property table is not a control of its own there, so the window
+//   finds its least width from what will not give way, and this is that.
+// - The colour card's circle is centred: once the sliders go under it, it
+//   stood at the left edge ("safe": where there is less room than the
+//   circle, it keeps to the left rather than being cut on both sides).
+// - A primary on/off button that is off is an outline, not a filled pill.
+const mullionCss = path.join(root, "static/css/mullion.css");
+{
+  const MARK = "/* slim: fixes */";
+  const add = MARK +
+    `.mu-colorcard:not(.is-shrunk){min-width:${COLORCARD_MIN.width}px}` +
+    ".mu-colorcard-body{justify-content:safe center}" +
+    ".mu-icon-button.is-primary.is-toggle:not(.is-active){background:transparent;color:var(--fg-muted);box-shadow:inset 0 0 0 1px var(--border)}" +
+    ".mu-icon-button.is-primary.is-toggle:not(.is-active):hover:where(:not(:disabled)){background:var(--bg-hover);color:var(--fg);filter:none}\n";
+  // Everything from the mark on is ours: replaced each run, so a change here reaches the file.
+  const text = fs.readFileSync(mullionCss, "utf8");
+  const at = text.indexOf(MARK);
+  const base = at < 0 ? text.replace(/\n?$/, "\n") : text.slice(0, at);
+  if (base + add !== text) fs.writeFileSync(mullionCss, base + add);
 }
 
 // 3. preload every module the start imports
