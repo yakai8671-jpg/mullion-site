@@ -1,9 +1,0 @@
-{
-  "id": "settings",
-  "label": "mu.item.settings",
-  "icon": "sliders",
-  "standalone": true,
-  "permissions": ["app:read", "app:write", "app:control", "window:write"],
-  "properties": {},
-  "screen": "core.settings"
-}

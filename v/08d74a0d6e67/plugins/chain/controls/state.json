@@ -1,9 +1,0 @@
-{
-  "id": "chain.state",
-  "extends": "nodes",
-  "label": "chain.section.state",
-  "why": "the chain's state row: what it is now, its detail a screen behind it",
-  "standalone": true,
-  "script": true,
-  "params": {}
-}

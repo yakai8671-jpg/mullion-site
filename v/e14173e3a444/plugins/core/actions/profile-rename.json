@@ -1,7 +1,0 @@
-{
-  "id": "core.profile.rename",
-  "permissions": ["app:control"],
-  "params": { "id": { "type": "string" }, "name": { "type": "string" } },
-  "results": {},
-  "requires": { "id": "nonEmpty" }
-}
