@@ -19,12 +19,14 @@
 //     made on every load only ever came back 404.
 //  3. Makes the shell read the saved settings, and so the last window layout,
 //     every time it starts (see 2b below).
-//  3b. Fixes in the build itself, until the main repository has them (2c-2f):
+//  3b. Fixes in the build itself, until the main repository has them (2c-2g):
 //     the colour card's least width and centred circle, and the on/off look of
 //     a card's primary switch (the paint layer edit window's "Enable"); the
 //     colour card's alpha, eyedropper and presets, and the paint windows' words
 //     and presets that go with them; the ranges of the layer edit window's
-//     transform (position and scale).
+//     transform (position and scale); the paint brush types, the tool
+//     settings' brush size slider and the eyedropper's popup, and the brush
+//     type's link in a paint app placed before it (2g).
 //  4. Lists every script the start needs in index.html as
 //     <link rel="modulepreload">, so the browser fetches them all at once
 //     instead of discovering them one import (and one plugin) at a time.
@@ -212,6 +214,28 @@ const viewJs = path.join(root, "static/js/mullion/shell/render/view.js");
   } else throw new Error("view.js: did not find the card tools' is-active toggle in paintCardTools; check it by hand");
 }
 
+// 2g. a paint app placed before the brush types gets its brush type too
+// A paint app's canvas and its tools window share the tool, colour, size and
+// tolerance (the links in plugins/paint/apps/canvas.json, made when the app is
+// placed). The brush type (2f) is one more such link, but an app placed before
+// it keeps the links it was made with, so its tool settings set a brush type
+// that its canvas never saw. When the shares are read back, a pair of windows
+// that shares those four and not the brush type gets that one too.
+const sharesJs = path.join(root, "static/js/mullion/shell/shares/shares.js");
+{
+  const text = fs.readFileSync(sharesJs, "utf8");
+  const ask = /(\w+)=\(Array\.isArray\((\w+)\)\?\2:\[\]\)\.map\((\w+)=>\(\{to:(\w+)\(\3&&\3\.to\),from:\4\(\3&&\3\.from\),[^;]*?\.filter\((\w+)=>\5\.to&&\5\.from&&\w+\(\5\.to\.item\)&&\w+\(\5\.from\)\)/;
+  const m = ask.exec(text);
+  if (text.includes('["tool","color","size","tolerance"]')) {
+    // already done
+  } else if (m) {
+    const [whole, list, , , address] = m;
+    const fix = whole + `;{const k=new Map;for(const e of ${list})if(!e.through&&e.to.key===e.from.key){const i=e.to.item+"\\n"+e.from.item;k.has(i)||k.set(i,new Set);k.get(i).add(e.to.key)}` +
+      `for(const[i,n]of k)if(["tool","color","size","tolerance"].every(x=>n.has(x))&&!n.has("brush")){const[a,b]=i.split("\\n");${list}.push({to:${address}({item:a,key:"brush"}),from:${address}({item:b,key:"brush"})})}}`;
+    fs.writeFileSync(sharesJs, text.replace(whole, fix));
+  } else throw new Error("shares.js: did not find where the saved shares are read back; check it by hand");
+}
+
 // 2f. the declarations and words that go with the overrides (step 0)
 // Each declaration is read from the snapshot (static/standalone.json); the file
 // beside it is changed too, to stay the same.
@@ -320,10 +344,109 @@ const viewJs = path.join(root, "static/js/mullion/shell/render/view.js");
     }
     return changed;
   });
-  words("paint", { en: { "paint.mod.create": "New empty canvas" }, ja: { "paint.mod.create": "空のキャンバス作成" } });
+  // The tool settings window: no row naming the tool (the tool window shows it); the brush size (the
+  // eraser's too) on a slider, its track 1 to 100 (a number typed goes up to the 400 the size takes); the
+  // brush type, kept in the tool window with the tool's other settings and shared with the canvas, which
+  // paints with it (canvas.js in the overrides: round, pencil, airbrush, marker, calligraphy, spray).
+  const BRUSH = {
+    type: "enum",
+    label: "paint.prop.brush",
+    default: "round",
+    options: ["round", "pencil", "airbrush", "marker", "calligraphy", "spray"].map((value) => ({ value, label: `paint.brush.${value}` })),
+  };
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  decl("paint", "items", "items/toolsettings.json", (data) => {
+    const card = data.layout?.find((one) => one.key === "settings-card");
+    const cases = card?.layout?.find((one) => one.key === "settings")?.cases;
+    if (!cases?.brush || !cases?.eraser || !data.derived) throw new Error("paint items/toolsettings.json: no settings card; check it by hand");
+    let changed = false;
+    const at = card.layout.findIndex((one) => one.key === "tool-row");
+    if (at >= 0) (card.layout.splice(at, 1), (changed = true));
+    const slider = (key) => ({ control: "slider", key, row: true, options: { value: { bind: "size" }, step: 1, range: [1, 100] } });
+    const want = {
+      brush: [{ control: "props", key: "brush-type", options: { entries: ["brush"] } }, slider("brush-size"), { control: "props", key: "brush-props", options: { entries: ["color"] } }],
+      eraser: [slider("eraser-size")],
+    };
+    for (const [tool, layout] of Object.entries(want)) if (!same(cases[tool], layout)) (cases[tool] = layout), (changed = true);
+    const derived = { ...BRUSH, writable: true, from: { script: "paint.linked.brush" } };
+    delete derived.default;
+    if (!same(data.derived.brush, derived)) (data.derived.brush = derived), (changed = true);
+    return changed;
+  });
+  decl("paint", "items", "items/tools.json", (data) => {
+    if (!data.properties?.size) throw new Error("paint items/tools.json: no properties; check it by hand");
+    if (same(data.properties.brush, BRUSH)) return false;
+    data.properties.brush = BRUSH;
+    return true;
+  });
+  decl("paint", "items", "items/canvas.json", (data) => {
+    const find = (nodes) => {
+      for (const one of nodes || []) {
+        if (one.control === "paint.canvas") return one;
+        for (const sub of [one.layout, ...Object.values(one.cases || {}), ...Object.values(one.slots || {})]) {
+          const got = find(sub);
+          if (got) return got;
+        }
+      }
+      return null;
+    };
+    const surface = find(data.layout);
+    if (!data.properties?.size || !surface?.options) throw new Error("paint items/canvas.json: no canvas; check it by hand");
+    let changed = false;
+    if (!same(data.properties.brush, BRUSH)) (data.properties.brush = BRUSH), (changed = true);
+    if (!same(surface.options.brush, { bind: "brush" })) (surface.options.brush = { bind: "brush" }), (changed = true);
+    return changed;
+  });
+  decl("paint", "controls", "controls/canvas.json", (data) => {
+    if (!data.params?.size) throw new Error("paint controls/canvas.json: no params; check it by hand");
+    let changed = false;
+    if (!same(data.params.brush, { type: "string", bind: "read" })) (data.params.brush = { type: "string", bind: "read" }), (changed = true);
+    if (data.sampleParams && data.sampleParams.brush !== "round") (data.sampleParams.brush = "round"), (changed = true);
+    return changed;
+  });
+  decl("paint", "apps", "apps/canvas.json", (data) => {
+    const links = data.layout?.links;
+    if (!Array.isArray(links)) throw new Error("paint apps/canvas.json: no links; check it by hand");
+    if (links.some((one) => one.to?.at === "+tools" && one.to?.key === "brush")) return false;
+    const at = links.findIndex((one) => one.to?.at === "+tools" && one.to?.key === "size");
+    links.splice(at + 1, 0, { to: { at: "+tools", key: "brush" }, from: { at: "self", key: "brush" }, share: true });
+    return true;
+  });
+  words("paint", {
+    en: {
+      "paint.mod.create": "New empty canvas",
+      "paint.prop.brush": "Brush type",
+      "paint.brush.round": "Round",
+      "paint.brush.pencil": "Pencil",
+      "paint.brush.airbrush": "Airbrush",
+      "paint.brush.marker": "Marker",
+      "paint.brush.calligraphy": "Calligraphy",
+      "paint.brush.spray": "Spray",
+    },
+    ja: {
+      "paint.mod.create": "空のキャンバス作成",
+      "paint.prop.brush": "ブラシの種類",
+      "paint.brush.round": "丸ペン",
+      "paint.brush.pencil": "鉛筆",
+      "paint.brush.airbrush": "エアブラシ",
+      "paint.brush.marker": "マーカー",
+      "paint.brush.calligraphy": "カリグラフィ",
+      "paint.brush.spray": "スプレー",
+    },
+  });
   words("core", {
-    en: { "mu.tint.white": "White", "mu.tint.black": "Black", "mu.colorcard.eyedropper": "Eyedropper: press, then press a canvas to take its colour there" },
-    ja: { "mu.tint.white": "ホワイト", "mu.tint.black": "ブラック", "mu.colorcard.eyedropper": "スポイト：押してからキャンバスを押すと、そこの色を取る" },
+    en: {
+      "mu.tint.white": "White",
+      "mu.tint.black": "Black",
+      "mu.colorcard.eyedropper": "Eyedropper: press, then press anywhere on the screen to take the colour there",
+      "mu.colorcard.eyedropperHint": "Click to take · Esc to cancel",
+    },
+    ja: {
+      "mu.tint.white": "ホワイト",
+      "mu.tint.black": "ブラック",
+      "mu.colorcard.eyedropper": "スポイト：押してから画面のどこかを押すと、そこの色を取る",
+      "mu.colorcard.eyedropperHint": "クリックで取得 · Escでやめる",
+    },
   });
   if (snapChanged) fs.writeFileSync(snapPath, JSON.stringify(snap));
 
@@ -347,7 +470,8 @@ const viewJs = path.join(root, "static/js/mullion/shell/render/view.js");
 // - A primary on/off button that is off is an outline, not a filled pill.
 // - The colour card's bar with the eyedropper at its right; the bar over a
 //   checkerboard, so what alpha leaves clear shows; the alpha slider; and,
-//   while the eyedropper waits, a crosshair over the whole page.
+//   while the eyedropper waits, a crosshair over the whole page and the popup
+//   by the pointer with the colour under it (hover hints hidden meanwhile).
 const mullionCss = path.join(root, "static/css/mullion.css");
 {
   const MARK = "/* slim: fixes */";
@@ -362,7 +486,24 @@ const mullionCss = path.join(root, "static/css/mullion.css");
     ".mu-colorcard-sample:not(.is-default){background:linear-gradient(var(--colorcard-pick),var(--colorcard-pick)),repeating-conic-gradient(#d8d8d8 0 25%,#fff 0 50%) 0 0/10px 10px}" +
     ".mu-colorcard-slider.is-a{--slider-accent:var(--fg-muted)}" +
     ".mu-colorcard.is-shrunk .mu-colorcard-samplerow{display:none}" +
-    "html.mu-eyedropping,html.mu-eyedropping *{cursor:crosshair!important}\n";
+    "html.mu-eyedropping,html.mu-eyedropping *{cursor:crosshair!important}" +
+    // Every element can be looked at by the eyedropper (some are left out of the pointer's way otherwise),
+    // all but its own popup.
+    "html.mu-eyedropping *{pointer-events:auto!important}" +
+    "html.mu-eyedropping .mu-eyedropper-pop,html.mu-eyedropping .mu-eyedropper-pop *{pointer-events:none!important}" +
+    // Hover hints would stand over what is being looked at.
+    "html.mu-eyedropping .mu-hint-popup{display:none!important}" +
+    ".mu-eyedropper-pop{position:fixed;z-index:2147483647;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;" +
+    "border-radius:var(--radius,6px);background:var(--bg-elevated);color:var(--fg);border:1px solid var(--border-strong);" +
+    "box-shadow:var(--shadow,0 4px 16px rgba(0,0,0,.35));font-family:var(--font-sans);font-size:12px;line-height:1.35;pointer-events:none;white-space:nowrap}" +
+    ".mu-eyedropper-pop[hidden]{display:none}" +
+    ".mu-eyedropper-swatch{flex:0 0 auto;width:36px;height:36px;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--border-strong);" +
+    "background:repeating-conic-gradient(#d8d8d8 0 25%,#fff 0 50%) 0 0/10px 10px}" +
+    ".mu-eyedropper-fill{display:block;width:100%;height:100%}" +
+    ".mu-eyedropper-text{display:flex;flex-direction:column}" +
+    ".mu-eyedropper-code{font-family:var(--font-mono);font-weight:600;font-size:13px}" +
+    ".mu-eyedropper-rgb{font-family:var(--font-mono);color:var(--fg-muted);font-size:11px;white-space:pre}" +
+    ".mu-eyedropper-hint{color:var(--fg-muted);font-size:10px}\n";
   // Everything from the mark on is ours: replaced each run, so a change here reaches the file.
   const text = fs.readFileSync(mullionCss, "utf8");
   const at = text.indexOf(MARK);
