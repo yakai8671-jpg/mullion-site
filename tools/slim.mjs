@@ -7,6 +7,9 @@
 //   node tools/slim.mjs
 //
 // What it does, all in place:
+//  0. Puts in the files of tools/overrides/ in place of the build's own (see
+//     tools/overrides/overrides.json): changes too big to make as a patch
+//     of minified code -- the colour card's alpha and eyedropper, and paint's.
 //  1. Minifies every .js and .css file and compacts every .json file under
 //     v/<version>/ (comments and spaces only; the module layout stays the same,
 //     so relative paths and import.meta.url keep working).
@@ -15,9 +18,11 @@
 //     made on every load only ever came back 404.
 //  3. Makes the shell read the saved settings, and so the last window layout,
 //     every time it starts (see 2b below).
-//  3b. Fixes in the build itself, until the main repository has them (2c-2e):
+//  3b. Fixes in the build itself, until the main repository has them (2c-2f):
 //     the colour card's least width and centred circle, and the on/off look of
-//     a card's primary switch (the paint layer edit window's "Enable").
+//     a card's primary switch (the paint layer edit window's "Enable"); the
+//     colour card's alpha, eyedropper and presets, and the paint windows' words
+//     and presets that go with them.
 //  4. Lists every script the start needs in index.html as
 //     <link rel="modulepreload">, so the browser fetches them all at once
 //     instead of discovering them one import (and one plugin) at a time.
@@ -47,14 +52,42 @@ const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =
 const files = walk(root);
 const before = files.reduce((n, f) => n + fs.statSync(f).size, 0);
 
-// 1. minify (once: see the note at the top)
+const sha256 = (text) => require("node:crypto").createHash("sha256").update(text).digest("hex");
+const minifyJs = (text) => esbuild.transformSync(text, { loader: "js", minify: true, target: "esnext", legalComments: "none", charset: "utf8" }).code;
 const slimMark = path.join(root, ".slim");
+
+// 0. our own versions of some of the build's files
+// On a build not minified yet, each file must still be the one its override was
+// made from (else stop: the build changed it, and the change has to be made
+// again by hand); it is replaced and then minified with the rest in step 1.
+// On a folder minified already, the override goes in minified, so a change to
+// it reaches the file.
+{
+  const dir = path.join(site, "tools/overrides");
+  const { files: overrides } = JSON.parse(fs.readFileSync(path.join(dir, "overrides.json"), "utf8"));
+  const fresh = !fs.existsSync(slimMark);
+  for (const [rel, { base }] of Object.entries(overrides)) {
+    const target = path.join(root, rel);
+    const ours = fs.readFileSync(path.join(dir, rel), "utf8");
+    const now = fs.readFileSync(target, "utf8");
+    if (fresh) {
+      if (now === ours) continue;
+      if (sha256(now) !== base) throw new Error(`${rel}: the build's file is not the one tools/overrides/${rel} was made from; make the change again by hand`);
+      fs.writeFileSync(target, ours);
+    } else {
+      const out = minifyJs(ours);
+      if (now !== out) fs.writeFileSync(target, out);
+    }
+  }
+}
+
+// 1. minify (once: see the note at the top)
 for (const file of fs.existsSync(slimMark) ? [] : files) {
   const ext = path.extname(file);
   const text = fs.readFileSync(file, "utf8");
   let out = null;
   if (ext === ".js") {
-    out = esbuild.transformSync(text, { loader: "js", minify: true, target: "esnext", legalComments: "none", charset: "utf8" }).code;
+    out = minifyJs(text);
   } else if (ext === ".css") {
     out = esbuild.transformSync(text, { loader: "css", minify: true, legalComments: "none", charset: "utf8" }).code;
   } else if (ext === ".json") {
@@ -177,7 +210,89 @@ const viewJs = path.join(root, "static/js/mullion/shell/render/view.js");
   } else throw new Error("view.js: did not find the card tools' is-active toggle in paintCardTools; check it by hand");
 }
 
-// 2e. CSS for the two above
+// 2f. the declarations and words that go with the overrides (step 0)
+// Each declaration is read from the snapshot (static/standalone.json); the file
+// beside it is changed too, to stay the same.
+// - The colour picker is no paint tool any more (it is the colour card's
+//   eyedropper): not among the tools, and no settings of its own.
+// - Each step of the paint layer edit window's stack has presets on its header
+//   (keep its values, load kept ones), as the colour card has.
+// - "New empty layer" is "New empty canvas"; the on/off switch at the front of
+//   each step says "有効" rather than "有効にする"; the colour presets are
+//   white and black in the place of the theme's own; the eyedropper's words.
+{
+  const snapPath = path.join(root, "static/standalone.json");
+  const snap = JSON.parse(fs.readFileSync(snapPath, "utf8"));
+  let snapChanged = false;
+  const pluginOf = (id) => snap.plugins?.find((p) => p.id === id) || (() => { throw new Error(`standalone.json: no ${id} plugin; check it by hand`); })();
+  // `change(data)` changes the declaration in place and says whether it did; it runs on the snapshot's copy and the file's.
+  const edit = (plugin, file, entryOf, change) => {
+    const entry = entryOf(pluginOf(plugin).declarations || {});
+    if (!entry?.data) throw new Error(`standalone.json: no ${file} in the ${plugin} plugin; check it by hand`);
+    if (change(entry.data)) snapChanged = true;
+    const full = path.join(root, "plugins", plugin, file);
+    const data = JSON.parse(fs.readFileSync(full, "utf8"));
+    if (change(data)) fs.writeFileSync(full, JSON.stringify(data));
+  };
+  const decl = (plugin, kind, file, change) => edit(plugin, file, (d) => d[kind]?.find((one) => one.file === file), change);
+  const words = (plugin, set) =>
+    edit(plugin, "i18n.json", (d) => d.translations, (data) => {
+      let changed = false;
+      for (const [lang, table] of Object.entries(set)) {
+        for (const [key, value] of Object.entries(table)) {
+          if (!data[lang]) throw new Error(`${plugin}/i18n.json: no ${lang}; check it by hand`);
+          if (data[lang][key] !== value) (data[lang][key] = value), (changed = true);
+        }
+      }
+      return changed;
+    });
+
+  decl("paint", "types", "types/tool.json", (data) => {
+    const options = data.defaults?.options;
+    if (!Array.isArray(options)) throw new Error("paint types/tool.json: no options; check it by hand");
+    const at = options.findIndex((one) => one.value === "picker");
+    return at >= 0 && Boolean(options.splice(at, 1));
+  });
+  decl("paint", "items", "items/toolsettings.json", (data) => {
+    const cases = data.layout?.[0]?.layout?.find((one) => one.key === "settings")?.cases;
+    if (!cases) throw new Error("paint items/toolsettings.json: no settings by tool; check it by hand");
+    return "picker" in cases && delete cases.picker;
+  });
+  decl("paint", "items", "items/edit.json", (data) => {
+    const find = (nodes) => {
+      for (const one of nodes || []) {
+        if (one.control === "card" && one.key === "mod") return one;
+        for (const sub of [one.layout, ...Object.values(one.cases || {}), ...Object.values(one.slots || {})]) {
+          const got = find(sub);
+          if (got) return got;
+        }
+      }
+      return null;
+    };
+    const card = find(data.layout);
+    if (!card?.options) throw new Error("paint items/edit.json: no card for each step; check it by hand");
+    if (card.options.presets === true) return false;
+    card.options.presets = true;
+    return true;
+  });
+  words("paint", { en: { "paint.mod.create": "New empty canvas" }, ja: { "paint.mod.create": "空のキャンバス作成" } });
+  words("core", {
+    en: { "mu.tint.white": "White", "mu.tint.black": "Black", "mu.colorcard.eyedropper": "Eyedropper: press, then press a canvas to take its colour there" },
+    ja: { "mu.tint.white": "ホワイト", "mu.tint.black": "ブラック", "mu.colorcard.eyedropper": "スポイト：押してからキャンバスを押すと、そこの色を取る" },
+  });
+  if (snapChanged) fs.writeFileSync(snapPath, JSON.stringify(snap));
+
+  // The shell's own words (static/js/i18n.js): the "enable" verb is said only by
+  // that switch.
+  const i18nJs = path.join(root, "static/js/i18n.js");
+  const text = fs.readFileSync(i18nJs, "utf8");
+  if (!text.includes('"mu.verb.enable":"有効"')) {
+    if (!text.includes('"mu.verb.enable":"有効にする"')) throw new Error('i18n.js: did not find "mu.verb.enable" in Japanese; check it by hand');
+    fs.writeFileSync(i18nJs, text.replace('"mu.verb.enable":"有効にする"', '"mu.verb.enable":"有効"'));
+  }
+}
+
+// 2e. CSS for the fixes above
 // - The colour card is never drawn narrower than its least width (2c). A card
 //   in a property table is not a control of its own there, so the window
 //   finds its least width from what will not give way, and this is that.
@@ -185,6 +300,9 @@ const viewJs = path.join(root, "static/js/mullion/shell/render/view.js");
 //   stood at the left edge ("safe": where there is less room than the
 //   circle, it keeps to the left rather than being cut on both sides).
 // - A primary on/off button that is off is an outline, not a filled pill.
+// - The colour card's bar with the eyedropper at its right; the bar over a
+//   checkerboard, so what alpha leaves clear shows; the alpha slider; and,
+//   while the eyedropper waits, a crosshair over the whole page.
 const mullionCss = path.join(root, "static/css/mullion.css");
 {
   const MARK = "/* slim: fixes */";
@@ -192,7 +310,14 @@ const mullionCss = path.join(root, "static/css/mullion.css");
     `.mu-colorcard:not(.is-shrunk){min-width:${COLORCARD_MIN.width}px}` +
     ".mu-colorcard-body{justify-content:safe center}" +
     ".mu-icon-button.is-primary.is-toggle:not(.is-active){background:transparent;color:var(--fg-muted);box-shadow:inset 0 0 0 1px var(--border)}" +
-    ".mu-icon-button.is-primary.is-toggle:not(.is-active):hover:where(:not(:disabled)){background:var(--bg-hover);color:var(--fg);filter:none}\n";
+    ".mu-icon-button.is-primary.is-toggle:not(.is-active):hover:where(:not(:disabled)){background:var(--bg-hover);color:var(--fg);filter:none}" +
+    ".mu-colorcard-samplerow{display:flex;align-items:center;gap:var(--space-1)}" +
+    ".mu-colorcard-samplerow>.mu-colorcard-sample{flex:1 1 auto;min-width:0}" +
+    ".mu-colorcard-samplerow>.mu-colorcard-dropper{flex:0 0 auto}" +
+    ".mu-colorcard-sample:not(.is-default){background:linear-gradient(var(--colorcard-pick),var(--colorcard-pick)),repeating-conic-gradient(#d8d8d8 0 25%,#fff 0 50%) 0 0/10px 10px}" +
+    ".mu-colorcard-slider.is-a{--slider-accent:var(--fg-muted)}" +
+    ".mu-colorcard.is-shrunk .mu-colorcard-samplerow{display:none}" +
+    "html.mu-eyedropping,html.mu-eyedropping *{cursor:crosshair!important}\n";
   // Everything from the mark on is ours: replaced each run, so a change here reaches the file.
   const text = fs.readFileSync(mullionCss, "utf8");
   const at = text.indexOf(MARK);

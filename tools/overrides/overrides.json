@@ -1,0 +1,9 @@
+{
+  "about": "Files of the build that tools/slim.mjs replaces with the ones in this folder (same path under the version folder). `base` is the sha256 of the build's own file each was made from: on a new build where that file changed, slim.mjs stops, and the change has to be made again in the new file by hand.",
+  "files": {
+    "plugins/core/scripts/colorcard.js": { "base": "3b7d5c1e6f2e65d27823ae1d46373baedece32eed836b4fbc11c8a445f53105e" },
+    "plugins/core/scripts/types.js": { "base": "1ec8aa875f4f162979bca797551c7effe9aa639f5d164d9e4535dc24bc132b7c" },
+    "plugins/paint/canvas.js": { "base": "f51a142acc113d94efafbdd1e271b219a5639073199b3c55ff58b33988f462f7" },
+    "plugins/paint/scripts.js": { "base": "388342aab8d068a0796bd7e88237fec88626e9336931efd6a102cb65cd126d18" }
+  }
+}
