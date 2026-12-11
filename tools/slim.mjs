@@ -27,6 +27,7 @@
 //     transform (position and scale); the paint brush types, the tool
 //     settings' brush size slider and the eyedropper's popup, and the brush
 //     type's link in a paint app placed before it (2g).
+//     AviUtl's layer operations, first batch, in the layer edit window (2h).
 //  4. Lists every script the start needs in index.html as
 //     <link rel="modulepreload">, so the browser fetches them all at once
 //     instead of discovering them one import (and one plugin) at a time.
@@ -448,6 +449,236 @@ const sharesJs = path.join(root, "static/js/mullion/shell/shares/shares.js");
       "mu.colorcard.eyedropperHint": "クリックで取得 · Escでやめる",
     },
   });
+  // 2h. AviUtl's layer operations, first batch (paint scripts.js in the overrides does them): the transform
+  // step gets the aspect ratio, the middle it turns about, flips across and down, and "clip by the layer
+  // above" (cut to the shape of the layer drawn before it); the blends get add and luminance; a layer can be
+  // hidden (a switch at the top of the layer edit window, "hidden" beside it in the layer list); and new
+  // steps: monochrome, gradient, mosaic, clipping, diagonal clipping, mask, expand area, mirror, image loop,
+  // and a shadow with its own offset, density, spread and colour.
+  {
+    const KINDS = ["create", "image", "transform", "brightness", "contrast", "saturate", "hue", "monochrome", "gradient", "invert", "grayscale", "sepia", "blur", "mosaic", "shadow", "clip", "slant", "mask", "expand", "mirror", "loop"];
+    const BLENDS = [["source-over", "normal"], ["lighter", "add"], ["multiply", "multiply"], ["screen", "screen"], ["overlay", "overlay"], ["darken", "darken"], ["lighten", "lighten"], ["color-dodge", "dodge"], ["color-burn", "burn"], ["difference", "difference"], ["luminosity", "luminosity"]];
+    const n = (label, more) => ({ type: "number", label: `paint.prop.${label}`, step: 1, ...more });
+    const b = (label, value = false) => ({ type: "boolean", label: `paint.prop.${label}`, default: value });
+    const c = (label, value) => ({ type: "color", label: `paint.prop.${label}`, default: value });
+    const e = (label, head, values, value) => ({ type: "enum", label: `paint.prop.${label}`, default: value, options: values.map((one) => ({ value: one, label: `paint.${head}.${one}` })) });
+    const FIELDS = {
+      aspect: n("aspect", { min: -100, max: 100, default: 0 }),
+      cx: n("cx", { default: 0 }),
+      cy: n("cy", { default: 0 }),
+      flipX: b("flipX"),
+      flipY: b("flipY"),
+      clip: b("clip"),
+      dx: n("dx", { default: 4 }),
+      dy: n("dy", { default: 4 }),
+      density: n("density", { min: 0, max: 100, default: 60 }),
+      spread: n("spread", { min: 0, default: 8 }),
+      color: c("color", "#000000"),
+      strength: n("strength", { min: 0, max: 100, default: 100 }),
+      keepLuma: b("keepLuma", true),
+      angle: n("angle", { min: -360, max: 360, default: 0 }),
+      band: n("band", { min: 0, default: 100 }),
+      form: e("form", "form", ["line", "circle"], "line"),
+      colorA: c("colorA", "#ffffff"),
+      colorB: c("colorB", "#000000"),
+      span: n("span", { min: 0, default: 100 }),
+      top: n("top", { min: 0, default: 0 }),
+      bottom: n("bottom", { min: 0, default: 0 }),
+      left: n("left", { min: 0, default: 0 }),
+      right: n("right", { min: 0, default: 0 }),
+      soft: n("soft", { min: 0, default: 0 }),
+      figure: e("figure", "figure", ["circle", "rect", "triangle", "pentagon", "hexagon", "star"], "circle"),
+      maskInvert: b("maskInvert"),
+      edgeFill: b("edgeFill"),
+      side: e("side", "side", ["top", "bottom", "left", "right"], "bottom"),
+      decay: n("decay", { min: 0, max: 100, default: 0 }),
+      gap: n("gap", { default: 0 }),
+      nx: n("nx", { min: 1, max: 64, default: 2 }),
+      ny: n("ny", { min: 1, max: 64, default: 2 }),
+    };
+    decl("paint", "types", "types/modifier.json", (data) => {
+      const f = data.fields;
+      if (!f?.kind?.options || !f?.blend?.options) throw new Error("paint types/modifier.json: no kind or blend options; check it by hand");
+      let changed = false;
+      const kinds = KINDS.map((value) => ({ value, label: `paint.mod.${value}` }));
+      if (!same(f.kind.options, kinds)) (f.kind.options = kinds), (changed = true);
+      const blends = BLENDS.map(([value, label]) => ({ value, label: `paint.blend.${label}` }));
+      if (!same(f.blend.options, blends)) (f.blend.options = blends), (changed = true);
+      for (const [key, field] of Object.entries(FIELDS)) if (!same(f[key], field)) (f[key] = field), (changed = true);
+      return changed;
+    });
+    decl("paint", "types", "types/layer.json", (data) => {
+      if (!data.fields?.modifiers) throw new Error("paint types/layer.json: no modifiers; check it by hand");
+      const hidden = { type: "boolean", label: "paint.layer.hidden", default: false };
+      if (same(data.fields.hidden, hidden)) return false;
+      data.fields.hidden = hidden;
+      return true;
+    });
+    const row = (control, key, more = {}) => ({ control, key, row: true, options: { value: { bind: `mod.${key}` }, ...more } });
+    const slider = (key, range) => row("slider", key, range ? { range } : {});
+    const pickRow = (key) => row("select", key);
+    const check = (key) => row("checkbox", key);
+    const card = (key) => ({ control: "colorcard", key, options: { value: { bind: `mod.${key}` } } });
+    const NEAR = [-500, 500];
+    const SIDES = ["top", "bottom", "left", "right"].map((key) => slider(key, [0, 500]));
+    const CASES = {
+      shadow: [slider("dx", [-100, 100]), slider("dy", [-100, 100]), slider("density"), slider("spread", [0, 100]), card("color")],
+      monochrome: [slider("strength"), check("keepLuma"), card("color")],
+      gradient: [slider("strength"), pickRow("form"), slider("cx", NEAR), slider("cy", NEAR), slider("angle"), slider("band", [0, 1000]), pickRow("blend"), card("colorA"), card("colorB")],
+      mosaic: [slider("span", [1, 200])],
+      clip: SIDES,
+      slant: [slider("cx", NEAR), slider("cy", NEAR), slider("angle"), slider("soft", [0, 200])],
+      mask: [pickRow("figure"), slider("cx", NEAR), slider("cy", NEAR), slider("angle"), slider("span", [0, 2000]), slider("aspect"), slider("soft", [0, 200]), check("maskInvert")],
+      expand: [...SIDES, check("edgeFill")],
+      mirror: [pickRow("side"), slider("opacity"), slider("decay"), slider("gap", [-200, 200])],
+      loop: [slider("nx"), slider("ny")],
+    };
+    const TRANSFORM_MORE = [slider("aspect"), slider("cx", NEAR), slider("cy", NEAR), check("flipX"), check("flipY"), check("clip")];
+    decl("paint", "items", "items/edit.json", (data) => {
+      const find = (nodes, test) => {
+        for (const one of nodes || []) {
+          if (test(one)) return one;
+          for (const sub of [one.layout, ...Object.values(one.cases || {}), ...Object.values(one.slots || {})]) {
+            const got = find(sub, test);
+            if (got) return got;
+          }
+        }
+        return null;
+      };
+      const rows = find(data.layout, (one) => one.key === "mod-rows" && one.cases?.transform);
+      const held = find(data.layout, (one) => one.key === "held" && one.cases?.["paint.layer"]);
+      if (!rows || !held || !data.derived) throw new Error("paint items/edit.json: no step rows or layer case; check it by hand");
+      let changed = false;
+      const transform = rows.cases.transform;
+      const at = transform.findIndex((one) => one.key === "blend");
+      if (at < 0) throw new Error("paint items/edit.json: no blend row in the transform; check it by hand");
+      const want = [...transform.slice(0, at).filter((one) => !TRANSFORM_MORE.some((more) => more.key === one.key)), ...TRANSFORM_MORE, ...transform.slice(at).filter((one) => !TRANSFORM_MORE.some((more) => more.key === one.key))];
+      if (!same(transform, want)) (rows.cases.transform = want), (changed = true);
+      for (const [kind, layout] of Object.entries(CASES)) if (!same(rows.cases[kind], layout)) (rows.cases[kind] = layout), (changed = true);
+      const visible = { type: "boolean", label: "paint.prop.visible", writable: true, from: { script: "paint.layer.visible" } };
+      if (!same(data.derived.visible, visible)) (data.derived.visible = visible), (changed = true);
+      const layerCase = held.cases["paint.layer"];
+      const props = { control: "props", key: "layer-props", options: { entries: ["visible"] } };
+      if (!same(layerCase[0], props)) (layerCase.splice(0, layerCase[0]?.key === "layer-props" ? 1 : 0, props), (changed = true));
+      return changed;
+    });
+    words("paint", {
+      en: {
+        "paint.mod.monochrome": "Monochrome",
+        "paint.mod.gradient": "Gradient",
+        "paint.mod.mosaic": "Mosaic",
+        "paint.mod.clip": "Clipping",
+        "paint.mod.slant": "Diagonal clipping",
+        "paint.mod.mask": "Mask",
+        "paint.mod.expand": "Expand area",
+        "paint.mod.mirror": "Mirror",
+        "paint.mod.loop": "Image loop",
+        "paint.blend.add": "Add",
+        "paint.blend.luminosity": "Luminosity",
+        "paint.prop.aspect": "Aspect ratio",
+        "paint.prop.cx": "Centre X",
+        "paint.prop.cy": "Centre Y",
+        "paint.prop.flipX": "Flip left-right",
+        "paint.prop.flipY": "Flip upside down",
+        "paint.prop.clip": "Clip by the layer above",
+        "paint.prop.dx": "X",
+        "paint.prop.dy": "Y",
+        "paint.prop.density": "Density (%)",
+        "paint.prop.spread": "Spread",
+        "paint.prop.strength": "Strength (%)",
+        "paint.prop.keepLuma": "Keep the lightness",
+        "paint.prop.angle": "Angle (°)",
+        "paint.prop.band": "Width",
+        "paint.prop.form": "Shape",
+        "paint.form.line": "Line",
+        "paint.form.circle": "Circle",
+        "paint.prop.colorA": "Start colour",
+        "paint.prop.colorB": "End colour",
+        "paint.prop.span": "Size",
+        "paint.prop.top": "Top",
+        "paint.prop.bottom": "Bottom",
+        "paint.prop.left": "Left",
+        "paint.prop.right": "Right",
+        "paint.prop.soft": "Blur",
+        "paint.prop.figure": "Shape",
+        "paint.figure.circle": "Circle",
+        "paint.figure.rect": "Square",
+        "paint.figure.triangle": "Triangle",
+        "paint.figure.pentagon": "Pentagon",
+        "paint.figure.hexagon": "Hexagon",
+        "paint.figure.star": "Star",
+        "paint.prop.maskInvert": "Invert the mask",
+        "paint.prop.edgeFill": "Fill with the edge colours",
+        "paint.prop.side": "Side",
+        "paint.side.top": "Top",
+        "paint.side.bottom": "Bottom",
+        "paint.side.left": "Left",
+        "paint.side.right": "Right",
+        "paint.prop.decay": "Fade (%)",
+        "paint.prop.gap": "Seam",
+        "paint.prop.nx": "Across",
+        "paint.prop.ny": "Down",
+        "paint.prop.visible": "Shown",
+      },
+      ja: {
+        "paint.mod.monochrome": "単色化",
+        "paint.mod.gradient": "グラデーション",
+        "paint.mod.mosaic": "モザイク",
+        "paint.mod.clip": "クリッピング",
+        "paint.mod.slant": "斜めクリッピング",
+        "paint.mod.mask": "マスク",
+        "paint.mod.expand": "領域拡張",
+        "paint.mod.mirror": "ミラー",
+        "paint.mod.loop": "画像ループ",
+        "paint.blend.add": "加算",
+        "paint.blend.luminosity": "輝度",
+        "paint.prop.aspect": "縦横比",
+        "paint.prop.cx": "中心X",
+        "paint.prop.cy": "中心Y",
+        "paint.prop.flipX": "左右反転",
+        "paint.prop.flipY": "上下反転",
+        "paint.prop.clip": "上のレイヤでクリッピング",
+        "paint.prop.dx": "X",
+        "paint.prop.dy": "Y",
+        "paint.prop.density": "濃さ (%)",
+        "paint.prop.spread": "拡散",
+        "paint.prop.strength": "強さ (%)",
+        "paint.prop.keepLuma": "輝度を保持する",
+        "paint.prop.angle": "角度 (°)",
+        "paint.prop.band": "幅",
+        "paint.prop.form": "形状",
+        "paint.form.line": "線",
+        "paint.form.circle": "円",
+        "paint.prop.colorA": "開始色",
+        "paint.prop.colorB": "終了色",
+        "paint.prop.span": "サイズ",
+        "paint.prop.top": "上",
+        "paint.prop.bottom": "下",
+        "paint.prop.left": "左",
+        "paint.prop.right": "右",
+        "paint.prop.soft": "ぼかし",
+        "paint.prop.figure": "図形",
+        "paint.figure.circle": "円",
+        "paint.figure.rect": "四角形",
+        "paint.figure.triangle": "三角形",
+        "paint.figure.pentagon": "五角形",
+        "paint.figure.hexagon": "六角形",
+        "paint.figure.star": "星型",
+        "paint.prop.maskInvert": "マスクの反転",
+        "paint.prop.edgeFill": "端の色で塗りつぶす",
+        "paint.prop.side": "向き",
+        "paint.side.top": "上側",
+        "paint.side.bottom": "下側",
+        "paint.side.left": "左側",
+        "paint.side.right": "右側",
+        "paint.prop.decay": "減衰 (%)",
+        "paint.prop.gap": "境目調整",
+        "paint.prop.nx": "横回数",
+        "paint.prop.ny": "縦回数",
+        "paint.prop.visible": "表示する",
+      },
+    });
+  }
   if (snapChanged) fs.writeFileSync(snapPath, JSON.stringify(snap));
 
   // The shell's own words (static/js/i18n.js): the "enable" verb is said only by
