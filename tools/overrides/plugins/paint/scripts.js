@@ -81,8 +81,9 @@ export const MODIFIERS = {
 export const CREATE = "create";
 export const IMAGE = "image";
 export const TRANSFORM = "transform";
-// (Added for the Pages site by tools/slim.mjs: "lighter" is AviUtl's add, "luminosity" its luminance.)
-const BLENDS = ["source-over", "lighter", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "difference", "luminosity"];
+// (Added for the Pages site by tools/slim.mjs: "lighter" is AviUtl's add, "luminosity" its luminance; and
+// AviUtl's subtract, colour difference, shadow and light-dark, which blendOnto works out pixel by pixel.)
+const BLENDS = ["source-over", "lighter", "subtract", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "difference", "luminosity", "color-diff", "linear-burn", "linear-light"];
 const sizeOf = (value) => {
   const size = Array.isArray(value) ? value : SHEET;
   return [0, 1].map((i) => Math.round(numberIn(size[i], 1, 4096, SHEET[i])));
@@ -209,11 +210,11 @@ export const EFFECTS = {
       o.fillRect(0, 0, w, h);
       const was = copyOf(c);
       const g = c.getContext("2d");
+      blendOnto(g, m.blend, (b) => {
+        b.globalAlpha = m.strength / 100;
+        b.drawImage(over, 0, 0);
+      });
       g.save();
-      g.globalAlpha = m.strength / 100;
-      g.globalCompositeOperation = m.blend;
-      g.drawImage(over, 0, 0);
-      g.globalAlpha = 1;
       g.globalCompositeOperation = "destination-in";
       g.drawImage(was, 0, 0);
       g.restore();
@@ -391,8 +392,677 @@ export const EFFECTS = {
     },
   },
 };
+// ---- AviUtl's filters, second batch (added for the Pages site by tools/slim.mjs) --------------------------
+// These work on the pixels one by one (on the CPU): colour keys, colour corrections, sharpening, edges,
+// blurs, lights and distortions.
+const pixelsOf = (c) => c.getContext("2d").getImageData(0, 0, c.width, c.height);
+const putPixels = (c, img) => c.getContext("2d").putImageData(img, 0, 0);
+const lumaOf = (r, g, b) => 0.299 * r + 0.587 * g + 0.114 * b;
+const clamp255 = (v) => (v < 0 ? 0 : v > 255 ? 255 : v);
+const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+const blurredOf = (c, px) => {
+  const out = canvasOf(c.width, c.height);
+  const g = out.getContext("2d");
+  if (px > 0) g.filter = `blur(${px}px)`;
+  g.drawImage(c, 0, 0);
+  return out;
+};
+const rgbOf = (hex) => {
+  const n = HEX.test(text(hex)) ? hex.slice(1) : "000000";
+  return [0, 2, 4].map((i) => parseInt(n.slice(i, i + 2), 16));
+};
+// Hue (0-360), saturation and value (0-1) of r, g, b (0-255), and back.
+const hsvOf = (r, g, b) => {
+  const max = Math.max(r, g, b);
+  const d = max - Math.min(r, g, b);
+  let h = 0;
+  if (d) h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [(h * 60 + 360) % 360, max ? d / max : 0, max / 255];
+};
+const fromHsv = (h, s, v) => {
+  h = ((h % 360) + 360) % 360;
+  const c = v * s * 255;
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+  const m = v * 255 - c;
+  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return [r + m, g + m, b + m];
+};
+const hueApart = (a, b) => {
+  const d = Math.abs(a - b) % 360;
+  return d > 180 ? 360 - d : d;
+};
+// 1 inside `inner`, falling to 0 over `soft` beyond it.
+const within = (d, inner, soft) => (d <= inner ? 1 : soft > 0 && d < inner + soft ? 1 - (d - inner) / soft : 0);
+// How much a pixel is of a colour's hues: its hue within keyHue° of the colour's (softened over soft°), and
+// its saturation no less than the colour's less keySat %.
+const hueMatch = (key, keyHue, keySat, soft) => {
+  const satMin = Math.max(0, key[1] - keySat / 100);
+  return (h, s) => within(hueApart(h, key[0]), keyHue, soft) * (s >= satMin ? 1 : satMin - s < 0.1 ? 1 - (satMin - s) / 0.1 : 0);
+};
+// The pixels with their colour times their alpha, as floats (so a blur or a move mixes them right), and back.
+const premultiplied = (img) => {
+  const d = img.data;
+  const out = new Float32Array(d.length);
+  for (let i = 0; i < d.length; i += 4) {
+    const a = d[i + 3] / 255;
+    out[i] = d[i] * a;
+    out[i + 1] = d[i + 1] * a;
+    out[i + 2] = d[i + 2] * a;
+    out[i + 3] = d[i + 3];
+  }
+  return out;
+};
+const unpremultiply = (p, img) => {
+  const d = img.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const a = p[i + 3];
+    const k = a > 0 ? 255 / a : 0;
+    d[i] = p[i] * k;
+    d[i + 1] = p[i + 1] * k;
+    d[i + 2] = p[i + 2] * k;
+    d[i + 3] = a;
+  }
+  return img;
+};
+// The picture smeared: each pixel the weighted mean of the pixels at the given offsets ({ x, y, w }).
+const smear = (c, taps) => {
+  const img = pixelsOf(c);
+  const { width: w, height: h } = img;
+  const src = premultiplied(img);
+  const out = new Float32Array(src.length);
+  const sum = taps.reduce((n, t) => n + t.w, 0) || 1;
+  for (const tap of taps) {
+    const [ox, oy, k] = [Math.round(tap.x), Math.round(tap.y), tap.w / sum];
+    for (let y = Math.max(0, -oy); y < Math.min(h, h - oy); y++) {
+      let i = (y * w + Math.max(0, -ox)) * 4;
+      let j = ((y + oy) * w + Math.max(0, -ox) + ox) * 4;
+      for (let x = Math.max(0, -ox); x < Math.min(w, w - ox); x++, i += 4, j += 4) {
+        out[i] += src[j] * k;
+        out[i + 1] += src[j + 1] * k;
+        out[i + 2] += src[j + 2] * k;
+        out[i + 3] += src[j + 3] * k;
+      }
+    }
+  }
+  putPixels(c, unpremultiply(out, img));
+};
+// Offsets along a line through (0, 0) at an angle, `length` long, centred; one a pixel.
+const lineTaps = (length, angle) => {
+  const n = Math.max(1, Math.min(256, Math.round(length)));
+  const [dx, dy] = [Math.cos(turn(angle)), Math.sin(turn(angle))];
+  return Array.from({ length: n + 1 }, (_, i) => {
+    const t = (n ? i / n : 0.5) - 0.5;
+    return { x: dx * length * t, y: dy * length * t, w: 1 };
+  });
+};
+// A pixel's colour from where `from(x, y)` says (nearest; outside the picture, clear).
+const remap = (c, from) => {
+  const img = pixelsOf(c);
+  const { width: w, height: h, data } = img;
+  const out = new Uint8ClampedArray(data.length);
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const [sx, sy] = from(x + 0.5, y + 0.5);
+      const [ix, iy] = [Math.floor(sx), Math.floor(sy)];
+      if (ix < 0 || iy < 0 || ix >= w || iy >= h) continue;
+      const i = (y * w + x) * 4;
+      const j = (iy * w + ix) * 4;
+      out[i] = data[j];
+      out[i + 1] = data[j + 1];
+      out[i + 2] = data[j + 2];
+      out[i + 3] = data[j + 3];
+    }
+  img.data.set(out);
+  putPixels(c, img);
+};
+// The bright parts of the picture (lightness over a threshold, %), in their own colour or one colour.
+const brightOf = (c, threshold, tint) => {
+  const img = pixelsOf(c);
+  const d = img.data;
+  const th = threshold / 100;
+  const color = tint ? rgbOf(tint) : null;
+  for (let i = 0; i < d.length; i += 4) {
+    const l = lumaOf(d[i], d[i + 1], d[i + 2]) / 255;
+    const k = l <= th ? 0 : th >= 1 ? 0 : (l - th) / (1 - th);
+    if (color) [d[i], d[i + 1], d[i + 2]] = color;
+    d[i + 3] *= k;
+  }
+  const out = canvasOf(c.width, c.height);
+  putPixels(out, img);
+  return out;
+};
+// `light` added onto the picture, `times` times (more than once for more than 100%).
+const addOnto = (c, light, times) => {
+  const g = c.getContext("2d");
+  g.save();
+  g.globalCompositeOperation = "lighter";
+  for (let k = times; k > 0; k -= 1) {
+    g.globalAlpha = Math.min(1, k);
+    g.drawImage(light, 0, 0);
+  }
+  g.restore();
+};
+// The squared distance from each pixel to the nearest one that is set (Felzenszwalb and Huttenlocher).
+const distanceField = (set, w, h) => {
+  const INF = 1e20;
+  const f = new Float64Array(Math.max(w, h));
+  const v = new Int32Array(Math.max(w, h));
+  const z = new Float64Array(Math.max(w, h) + 1);
+  const grid = new Float64Array(w * h);
+  for (let i = 0; i < w * h; i++) grid[i] = set[i] ? 0 : INF;
+  const pass = (n, get, put) => {
+    for (let q = 0; q < n; q++) f[q] = get(q);
+    let k = 0;
+    v[0] = 0;
+    z[0] = -INF;
+    z[1] = INF;
+    for (let q = 1; q < n; q++) {
+      let s = (f[q] + q * q - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]);
+      while (s <= z[k]) {
+        k--;
+        s = (f[q] + q * q - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]);
+      }
+      k++;
+      v[k] = q;
+      z[k] = s;
+      z[k + 1] = INF;
+    }
+    k = 0;
+    for (let q = 0; q < n; q++) {
+      while (z[k + 1] < q) k++;
+      put(q, (q - v[k]) * (q - v[k]) + f[v[k]]);
+    }
+  };
+  for (let x = 0; x < w; x++) pass(h, (y) => grid[y * w + x], (y, d) => (grid[y * w + x] = d));
+  for (let y = 0; y < h; y++) pass(w, (x) => grid[y * w + x], (x, d) => (grid[y * w + x] = d));
+  return grid;
+};
+// A random number (0-1) for a cell and a seed, always the same for them.
+const noiseAt = (x, y, seed, ch) => {
+  let n = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(seed, 2246822519) + Math.imul(ch, 3266489917)) | 0;
+  n = Math.imul(n ^ (n >>> 13), 1274126177);
+  return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+};
+// Every pixel's colour changed by `change([r, g, b])` (alpha kept).
+const eachColour = (c, change) => {
+  const img = pixelsOf(c);
+  const d = img.data;
+  for (let i = 0; i < d.length; i += 4) {
+    if (!d[i + 3]) continue;
+    const [r, g, b] = change(d[i], d[i + 1], d[i + 2]);
+    d[i] = r;
+    d[i + 1] = g;
+    d[i + 2] = b;
+  }
+  putPixels(c, img);
+};
+// How much of each pixel stays (its alpha times `keep(r, g, b)`).
+const eachKeep = (c, keep) => {
+  const img = pixelsOf(c);
+  const d = img.data;
+  for (let i = 0; i < d.length; i += 4) if (d[i + 3]) d[i + 3] *= keep(d, i);
+  putPixels(c, img);
+};
+// The rows (or columns) of a picture moved by `shift(i)`, into a canvas `pad` bigger on each side.
+const shiftLines = (g, old, ox, oy, vertical, shift) => {
+  const [w, h] = [old.width, old.height];
+  if (vertical) for (let x = 0; x < w; x++) g.drawImage(old, x, 0, 1, h, ox + x, oy + shift(x), 1, h);
+  else for (let y = 0; y < h; y++) g.drawImage(old, 0, y, w, 1, ox + shift(y), oy + y, w, 1);
+};
+
+Object.assign(EFFECTS, {
+  // クロマキー: clear the colours of the key colour's hues (its hue range and saturation range), softened at
+  // the boundary; with the colour correction, what is left loses the key colour's tint.
+  chromakey: {
+    fields: { color: hue("#00ff00"), keyHue: num(0, 180, 24), keySat: num(0, 100, 50), soft: num(0, 180, 8), despill: bool(true) },
+    apply(c, m) {
+      const key = hsvOf(...rgbOf(m.color));
+      const match = hueMatch(key, m.keyHue, m.keySat, m.soft);
+      const near = m.keyHue + m.soft + 30;
+      const img = pixelsOf(c);
+      const d = img.data;
+      for (let i = 0; i < d.length; i += 4) {
+        if (!d[i + 3]) continue;
+        const [h, s, v] = hsvOf(d[i], d[i + 1], d[i + 2]);
+        d[i + 3] *= 1 - match(h, s);
+        if (m.despill && d[i + 3]) {
+          const apart = hueApart(h, key[0]);
+          if (apart < near) [d[i], d[i + 1], d[i + 2]] = fromHsv(h, s * (apart / near), v);
+        }
+      }
+      putPixels(c, img);
+    },
+  },
+  // カラーキー: clear the colours near one colour (within a range, % of the farthest), softened over more.
+  colorkey: {
+    fields: { color: hue("#ffffff"), keyRange: num(0, 100, 10), soft: num(0, 100, 5) },
+    apply(c, m) {
+      const [kr, kg, kb] = rgbOf(m.color);
+      eachKeep(c, (d, i) => 1 - within((Math.hypot(d[i] - kr, d[i + 1] - kg, d[i + 2] - kb) / 441.7) * 100, m.keyRange, m.soft));
+    },
+  },
+  // ルミナンスキー: clear what is darker (or lighter) than a lightness (%), softened over more.
+  lumakey: {
+    fields: { level: num(0, 100, 50), keyMode: pick(["dark", "light"], "dark"), soft: num(0, 100, 10) },
+    apply(c, m) {
+      eachKeep(c, (d, i) => {
+        const l = (lumaOf(d[i], d[i + 1], d[i + 2]) / 255) * 100;
+        return 1 - within(m.keyMode === "dark" ? Math.max(0, l - m.level) : Math.max(0, m.level - l), 0, m.soft);
+      });
+    },
+  },
+  // 色調補正: brightness, contrast, hue, lightness and saturation at once. Without "saturate", a colour that
+  // would go past white or black keeps its hue (it loses saturation instead).
+  tone: {
+    fields: { bright: num(0, Infinity, 100), contrastPct: num(0, Infinity, 100), hueTurn: num(-360, 360, 0), luma: num(0, Infinity, 100), sat: num(0, Infinity, 100), saturateClip: bool(false) },
+    apply(c, m) {
+      const [kb, kc, ky, ks] = [m.bright / 100, m.contrastPct / 100, m.luma / 100, m.sat / 100];
+      const [cos, sin] = [Math.cos(turn(m.hueTurn)), Math.sin(turn(m.hueTurn))];
+      eachColour(c, (r, g, b) => {
+        [r, g, b] = [r, g, b].map((v) => (v * kb - 128) * kc + 128);
+        let y = lumaOf(r, g, b) * ky;
+        const cb0 = -0.168736 * r - 0.331264 * g + 0.5 * b;
+        const cr0 = 0.5 * r - 0.418688 * g - 0.081312 * b;
+        const cb = (cb0 * cos - cr0 * sin) * ks;
+        const cr = (cb0 * sin + cr0 * cos) * ks;
+        let out = [y + 1.402 * cr, y - 0.344136 * cb - 0.714136 * cr, y + 1.772 * cb];
+        if (!m.saturateClip) {
+          y = clamp255(y);
+          let t = 1;
+          for (const v of out) {
+            if (v > 255 && v - y > 0) t = Math.min(t, (255 - y) / (v - y));
+            if (v < 0 && y - v > 0) t = Math.min(t, y / (y - v));
+          }
+          out = out.map((v) => y + (v - y) * t);
+        }
+        return out.map(clamp255);
+      });
+    },
+  },
+  // 拡張色設定: red, green and blue added to (or taken from), then hue, saturation and value moved.
+  extcolor: {
+    fields: { red: num(-255, 255, 0), green: num(-255, 255, 0), blue: num(-255, 255, 0), hueShift: num(-360, 360, 0), satShift: num(-100, 100, 0), valShift: num(-100, 100, 0) },
+    apply(c, m) {
+      const hsv = m.hueShift || m.satShift || m.valShift;
+      eachColour(c, (r, g, b) => {
+        const rgb = [clamp255(r + m.red), clamp255(g + m.green), clamp255(b + m.blue)];
+        if (!hsv) return rgb;
+        const [h, s, v] = hsvOf(...rgb);
+        return fromHsv(h + m.hueShift, clamp01(s + m.satShift / 100), clamp01(v + m.valShift / 100));
+      });
+    },
+  },
+  // 特定色域変換: the colours of one colour's hues (its hue range and saturation range, softened at the
+  // boundary) turned to another colour's hue, saturation and value.
+  colorrange: {
+    fields: { fromColor: hue("#ff0000"), toColor: hue("#0000ff"), keyHue: num(0, 180, 24), keySat: num(0, 100, 50), soft: num(0, 180, 8) },
+    apply(c, m) {
+      const from = hsvOf(...rgbOf(m.fromColor));
+      const to = hsvOf(...rgbOf(m.toColor));
+      const match = hueMatch(from, m.keyHue, m.keySat, m.soft);
+      let turnBy = to[0] - from[0];
+      if (turnBy > 180) turnBy -= 360;
+      if (turnBy < -180) turnBy += 360;
+      eachColour(c, (r, g, b) => {
+        const [h, s, v] = hsvOf(r, g, b);
+        const k = match(h, s);
+        if (!k) return [r, g, b];
+        return fromHsv(h + turnBy * k, clamp01(s + (to[1] - from[1]) * k), clamp01(v + (to[2] - from[2]) * k));
+      });
+    },
+  },
+  // シャープ: the outlines made sharper, by a strength (%) over a range (px).
+  sharpen: {
+    fields: { power: num(0, Infinity, 100), range: num(0, Infinity, 2) },
+    apply(c, m) {
+      if (!m.power || !m.range) return;
+      const soft = pixelsOf(blurredOf(c, m.range)).data;
+      const img = pixelsOf(c);
+      const d = img.data;
+      const k = m.power / 100;
+      for (let i = 0; i < d.length; i += 4) for (let j = i; j < i + 3; j++) d[j] = clamp255(d[j] + (d[j] - soft[j]) * k);
+      putPixels(c, img);
+    },
+  },
+  // エッジ抽出: only the outlines (of the colours and of the shape) are kept, in one colour; those weaker
+  // than a threshold (%) are left out.
+  edges: {
+    fields: { strength: num(0, 100, 100), threshold: num(0, 100, 10), color: hue("#ffffff") },
+    apply(c, m) {
+      const img = pixelsOf(c);
+      const { width: w, height: h, data: d } = img;
+      const height = new Float32Array(w * h);
+      for (let i = 0; i < w * h; i++) height[i] = (d[i * 4 + 3] / 255) * (0.5 + (0.5 * lumaOf(d[i * 4], d[i * 4 + 1], d[i * 4 + 2])) / 255);
+      const at = (x, y) => height[Math.min(h - 1, Math.max(0, y)) * w + Math.min(w - 1, Math.max(0, x))];
+      const [r, g, b] = rgbOf(m.color);
+      const alpha = parseInt((HEX.test(m.color) && m.color.length === 9 ? m.color.slice(7) : "ff"), 16) / 255;
+      const gain = (m.strength / 100) * 4;
+      const th = m.threshold / 100;
+      for (let y = 0; y < h; y++)
+        for (let x = 0; x < w; x++) {
+          const gx = at(x + 1, y - 1) + 2 * at(x + 1, y) + at(x + 1, y + 1) - at(x - 1, y - 1) - 2 * at(x - 1, y) - at(x - 1, y + 1);
+          const gy = at(x - 1, y + 1) + 2 * at(x, y + 1) + at(x + 1, y + 1) - at(x - 1, y - 1) - 2 * at(x, y - 1) - at(x + 1, y - 1);
+          const e = Math.hypot(gx, gy) / 4;
+          const i = (y * w + x) * 4;
+          d[i] = r;
+          d[i + 1] = g;
+          d[i + 2] = b;
+          d[i + 3] = e > th ? clamp01(e * gain) * 255 * alpha : 0;
+        }
+      putPixels(c, img);
+    },
+  },
+  // 凸エッジ: the picture raised from its background, lit from an angle: how wide the raised edge (px) and
+  // how high (%).
+  emboss: {
+    fields: { range: num(0, Infinity, 4), power: num(0, Infinity, 100), angle: num(-360, 360, -45) },
+    apply(c, m) {
+      if (!m.range || !m.power) return;
+      const img = pixelsOf(c);
+      const { width: w, height: h, data: d } = img;
+      const height = new Float32Array(w * h);
+      for (let i = 0; i < w * h; i++) height[i] = (d[i * 4 + 3] / 255) * (0.5 + (0.5 * lumaOf(d[i * 4], d[i * 4 + 1], d[i * 4 + 2])) / 255);
+      const s = Math.max(1, Math.round(m.range));
+      const at = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? 0 : height[y * w + x]);
+      const [lx, ly] = [Math.cos(turn(m.angle)), Math.sin(turn(m.angle))];
+      const k = (m.power / 100) * 255;
+      for (let y = 0; y < h; y++)
+        for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4;
+          if (!d[i + 3]) continue;
+          const shade = ((at(x - s, y) - at(x + s, y)) * lx + (at(x, y - s) - at(x, y + s)) * ly) * k;
+          d[i] = clamp255(d[i] - shade);
+          d[i + 1] = clamp255(d[i + 1] - shade);
+          d[i + 2] = clamp255(d[i + 2] - shade);
+        }
+      putPixels(c, img);
+    },
+  },
+  // 縁取り: a border round the picture's shape, its size, how blurred and its colour; the picture grows by it.
+  border: {
+    fields: { span: num(0, 1000, 3), soft: num(0, 500, 0), color: hue("#000000") },
+    grow(m, r) {
+      const reach = Math.ceil(m.span + m.soft * 1.5);
+      const w = Math.min(MOST, r.w + 2 * reach);
+      const h = Math.min(MOST, r.h + 2 * reach);
+      return { x: r.x - Math.floor((w - r.w) / 2), y: r.y - Math.floor((h - r.h) / 2), w, h };
+    },
+    paint(g, old, m, r, next) {
+      const [ox, oy] = [r.x - next.x, r.y - next.y];
+      g.drawImage(old, ox, oy);
+      if (m.span <= 0 && m.soft <= 0) return;
+      const { width: w, height: h } = g.canvas;
+      const img = g.getImageData(0, 0, w, h);
+      const set = new Uint8Array(w * h);
+      for (let i = 0; i < w * h; i++) set[i] = img.data[i * 4 + 3] >= 128 ? 1 : 0;
+      const dist = distanceField(set, w, h);
+      const [cr, cg, cb] = rgbOf(m.color);
+      const edge = new ImageData(w, h);
+      for (let i = 0; i < w * h; i++) {
+        edge.data[i * 4] = cr;
+        edge.data[i * 4 + 1] = cg;
+        edge.data[i * 4 + 2] = cb;
+        edge.data[i * 4 + 3] = clamp01(m.span - Math.sqrt(dist[i]) + 0.5) * 255;
+      }
+      const band = canvasOf(w, h);
+      putPixels(band, edge);
+      g.save();
+      g.globalCompositeOperation = "destination-over";
+      g.globalAlpha = m.color.length === 9 ? parseInt(m.color.slice(7), 16) / 255 : 1;
+      g.drawImage(m.soft > 0 ? blurredOf(band, m.soft) : band, 0, 0);
+      g.restore();
+    },
+  },
+  // 境界ぼかし: the edge of the picture's shape faded inwards over a range (px); the colours stay.
+  edgeblur: {
+    fields: { range: num(0, Infinity, 5) },
+    apply(c, m) {
+      if (m.range <= 0) return;
+      const soft = pixelsOf(blurredOf(c, m.range / 2)).data;
+      eachKeep(c, (d, i) => soft[i + 3] / 255);
+    },
+  },
+  // 色ずれ: two of red, green and blue moved apart (by a width, at an angle), mixed in by a strength (%).
+  colorshift: {
+    fields: { shift: num(0, Infinity, 5), angle: num(-360, 360, 0), strength: num(0, 100, 100), pair: pick(["rb", "rg", "gb"], "rb") },
+    apply(c, m) {
+      if (!m.shift || !m.strength) return;
+      const img = pixelsOf(c);
+      const { width: w, height: h } = img;
+      const src = premultiplied(img);
+      const [ox, oy] = [Math.round(Math.cos(turn(m.angle)) * m.shift), Math.round(Math.sin(turn(m.angle)) * m.shift)];
+      const moves = { rb: [-1, 0, 1], rg: [-1, 1, 0], gb: [0, -1, 1] }[m.pair];
+      const k = m.strength / 100;
+      const out = new Float32Array(src.length);
+      for (let y = 0; y < h; y++)
+        for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4;
+          let alpha = 0;
+          for (let ch = 0; ch < 3; ch++) {
+            const [sx, sy] = [x - ox * moves[ch], y - oy * moves[ch]];
+            const inside = sx >= 0 && sy >= 0 && sx < w && sy < h;
+            const j = (sy * w + sx) * 4;
+            out[i + ch] = inside ? src[j + ch] : 0;
+            alpha = Math.max(alpha, inside ? src[j + 3] : 0);
+          }
+          out[i + 3] = alpha;
+          for (let ch = 0; ch < 4; ch++) out[i + ch] = src[i + ch] + (out[i + ch] - src[i + ch]) * k;
+        }
+      putPixels(c, unpremultiply(out, img));
+    },
+  },
+  // ノイズ: grains of a size over the colours (in colour or grey) or the alpha, by a strength (%); the same
+  // seed gives the same grains.
+  noise: {
+    fields: { strength: num(0, 100, 30), grain: num(1, 256, 1), mono: bool(false), target: pick(["color", "alpha"], "color"), seed: whole(0, 99999, 0) },
+    apply(c, m) {
+      if (!m.strength) return;
+      const img = pixelsOf(c);
+      const { width: w, height: h, data: d } = img;
+      const k = m.strength / 100;
+      const g = Math.max(1, m.grain);
+      for (let y = 0; y < h; y++)
+        for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4;
+          if (!d[i + 3]) continue;
+          const [cx, cy] = [Math.floor(x / g), Math.floor(y / g)];
+          if (m.target === "alpha") {
+            d[i + 3] *= 1 - k * noiseAt(cx, cy, m.seed, 3);
+            continue;
+          }
+          for (let ch = 0; ch < 3; ch++) d[i + ch] = clamp255(d[i + ch] + (noiseAt(cx, cy, m.seed, m.mono ? 0 : ch) * 2 - 1) * k * 255);
+        }
+      putPixels(c, img);
+    },
+  },
+  // 方向ブラー: a blur along one direction, a range (px) long at an angle; the picture grows by it unless its
+  // size is kept.
+  dirblur: {
+    fields: { range: num(0, 512, 20), angle: num(-360, 360, 0), keepSize: bool(false) },
+    grow(m, r) {
+      if (m.keepSize) return r;
+      const [ax, ay] = [Math.ceil(Math.abs(Math.cos(turn(m.angle))) * m.range / 2), Math.ceil(Math.abs(Math.sin(turn(m.angle))) * m.range / 2)];
+      const w = Math.min(MOST, r.w + 2 * ax);
+      const h = Math.min(MOST, r.h + 2 * ay);
+      return { x: r.x - Math.floor((w - r.w) / 2), y: r.y - Math.floor((h - r.h) / 2), w, h };
+    },
+    paint(g, old, m, r, next) {
+      g.drawImage(old, r.x - next.x, r.y - next.y);
+      if (m.range >= 1) smear(g.canvas, lineTaps(m.range, m.angle));
+    },
+  },
+  // 放射ブラー: a blur out from a middle, by a range (% of each pixel's distance from it).
+  radialblur: {
+    fields: { range: num(0, 100, 20), cx: num(-Infinity, Infinity, 0), cy: num(-Infinity, Infinity, 0) },
+    apply(c, m) {
+      if (!m.range) return;
+      const img = pixelsOf(c);
+      const { width: w, height: h } = img;
+      const src = premultiplied(img);
+      const out = new Float32Array(src.length);
+      const [mx, my] = [w / 2 + m.cx, h / 2 + m.cy];
+      const s = m.range / 100;
+      for (let y = 0; y < h; y++)
+        for (let x = 0; x < w; x++) {
+          const [dx, dy] = [x + 0.5 - mx, y + 0.5 - my];
+          const n = Math.max(1, Math.min(64, Math.ceil(Math.hypot(dx, dy) * s)));
+          const i = (y * w + x) * 4;
+          for (let k = 0; k < n; k++) {
+            const f = 1 - (s * k) / n;
+            const [sx, sy] = [Math.floor(mx + dx * f), Math.floor(my + dy * f)];
+            if (sx < 0 || sy < 0 || sx >= w || sy >= h) continue;
+            const j = (sy * w + sx) * 4;
+            out[i] += src[j] / n;
+            out[i + 1] += src[j + 1] / n;
+            out[i + 2] += src[j + 2] / n;
+            out[i + 3] += src[j + 3] / n;
+          }
+        }
+      putPixels(c, unpremultiply(out, img));
+    },
+  },
+  // 発光: the bright parts (over a threshold, %) spread out (px) and added back, in their colour or one
+  // colour, by a strength (%).
+  glowlight: {
+    fields: { power: num(0, Infinity, 100), range: num(0, Infinity, 20), threshold: num(0, 100, 50), tint: bool(false), color: hue("#ffffff") },
+    apply(c, m) {
+      if (!m.power) return;
+      addOnto(c, blurredOf(brightOf(c, m.threshold, m.tint ? m.color : ""), m.range), m.power / 100);
+    },
+  },
+  // 拡散光: the whole picture blurred (px) and laid over itself with a screen, by a strength (%).
+  diffuse: {
+    fields: { strength: num(0, 100, 50), range: num(0, Infinity, 20) },
+    apply(c, m) {
+      if (!m.strength) return;
+      const soft = blurredOf(c, m.range);
+      const g = c.getContext("2d");
+      g.save();
+      g.globalAlpha = m.strength / 100;
+      g.globalCompositeOperation = "screen";
+      g.drawImage(soft, 0, 0);
+      g.restore();
+    },
+  },
+  // グロー: the bright parts (over a threshold, %) spread as a soft glow, a cross, a star or a streak across
+  // or down, over a range (px), by a strength (%).
+  glow: {
+    fields: { power: num(0, Infinity, 100), range: num(0, Infinity, 30), threshold: num(0, 100, 50), glowShape: pick(["soft", "cross", "star", "across", "down"], "soft"), tint: bool(false), color: hue("#ffffff") },
+    apply(c, m) {
+      if (!m.power) return;
+      const bright = brightOf(c, m.threshold, m.tint ? m.color : "");
+      if (m.glowShape === "soft") return addOnto(c, blurredOf(bright, m.range), m.power / 100);
+      const angles = { cross: [0, 90], star: [0, 45, 90, 135], across: [0], down: [90] }[m.glowShape];
+      const n = Math.max(1, Math.min(128, Math.round(m.range)));
+      for (const angle of angles) {
+        const streak = copyOf(bright);
+        const [dx, dy] = [Math.cos(turn(angle)), Math.sin(turn(angle))];
+        const taps = [];
+        for (let i = -n; i <= n; i++) taps.push({ x: dx * i * (m.range / n), y: dy * i * (m.range / n), w: Math.exp((-3 * Math.abs(i)) / n) });
+        smear(streak, taps);
+        addOnto(c, streak, (m.power / 100) * 2);
+      }
+    },
+  },
+  // ライト: a light from a point (where, how far it reaches in px, its colour) brightening the picture, by a
+  // strength (%).
+  light: {
+    fields: { power: num(0, Infinity, 100), range: num(1, Infinity, 300), cx: num(-Infinity, Infinity, 0), cy: num(-Infinity, Infinity, 0), color: hue("#ffffff") },
+    apply(c, m) {
+      if (!m.power) return;
+      const img = pixelsOf(c);
+      const { width: w, height: h, data: d } = img;
+      const [mx, my] = [w / 2 + m.cx, h / 2 + m.cy];
+      const tint = rgbOf(m.color).map((v) => v / 255);
+      const k = m.power / 100;
+      for (let y = 0; y < h; y++)
+        for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4;
+          if (!d[i + 3]) continue;
+          const fall = Math.max(0, 1 - Math.hypot(x + 0.5 - mx, y + 0.5 - my) / m.range);
+          const l = k * fall * fall;
+          for (let ch = 0; ch < 3; ch++) d[i + ch] = clamp255(d[i + ch] * (1 + l * tint[ch]) + 64 * l * tint[ch]);
+        }
+      putPixels(c, img);
+    },
+  },
+  // ラスター: each row (or column) moved along a wave: how far (px), how long a wave (px) and where it starts
+  // (°); the picture grows by it.
+  raster: {
+    fields: { wave: num(0, 1000, 20), period: num(1, Infinity, 100), phase: num(-360, 360, 0), vertical: bool(false) },
+    grow(m, r) {
+      const reach = Math.ceil(m.wave);
+      if (m.vertical) return { x: r.x, y: r.y - reach, w: r.w, h: Math.min(MOST, r.h + 2 * reach) };
+      return { x: r.x - reach, y: r.y, w: Math.min(MOST, r.w + 2 * reach), h: r.h };
+    },
+    paint(g, old, m, r, next) {
+      const shift = (i) => Math.round(m.wave * Math.sin((2 * Math.PI * i) / m.period + turn(m.phase)));
+      shiftLines(g, old, r.x - next.x, r.y - next.y, m.vertical, shift);
+    },
+  },
+  // 波紋: rings spreading from a middle, how far they move the pixels (px), how far apart (px) and where the
+  // wave stands (°).
+  ripple: {
+    fields: { wave: num(0, 1000, 10), period: num(1, Infinity, 40), phase: num(-360, 360, 0), cx: num(-Infinity, Infinity, 0), cy: num(-Infinity, Infinity, 0) },
+    apply(c, m) {
+      if (!m.wave) return;
+      const [mx, my] = [c.width / 2 + m.cx, c.height / 2 + m.cy];
+      remap(c, (x, y) => {
+        const [dx, dy] = [x - mx, y - my];
+        const d = Math.hypot(dx, dy);
+        if (!d) return [x, y];
+        const f = (d + m.wave * Math.sin((2 * Math.PI * d) / m.period - turn(m.phase))) / d;
+        return [mx + dx * f, my + dy * f];
+      });
+    },
+  },
+});
+
+// The blends AviUtl has that a canvas does not (added for the Pages site): each as what it makes of the
+// colour below (d) and the one put over it (s), 0-255; the colour difference takes three at once.
+const PIXEL_BLENDS = {
+  subtract: (d, s) => d - s,
+  "linear-burn": (d, s) => d + s - 255,
+  "linear-light": (d, s) => d + 2 * s - 255,
+  "color-diff": null,
+};
+// What `drawSrc(context)` draws, put over g's canvas with a blend: a canvas's own blend, or one of the above
+// worked out pixel by pixel (the separable blend of the compositing spec, then source-over).
+export function blendOnto(g, blend, drawSrc) {
+  if (!Object.hasOwn(PIXEL_BLENDS, blend)) {
+    g.save();
+    g.globalCompositeOperation = blend;
+    drawSrc(g);
+    g.restore();
+    return;
+  }
+  const { width: w, height: h } = g.canvas;
+  const top = canvasOf(w, h);
+  drawSrc(top.getContext("2d"));
+  const below = g.getImageData(0, 0, w, h);
+  const over = pixelsOf(top).data;
+  const d = below.data;
+  const mix = PIXEL_BLENDS[blend];
+  const both = [0, 0, 0];
+  for (let i = 0; i < d.length; i += 4) {
+    const as = over[i + 3] / 255;
+    if (!as) continue;
+    const ab = d[i + 3] / 255;
+    const ao = as + ab * (1 - as);
+    if (mix) for (let ch = 0; ch < 3; ch++) both[ch] = clamp255(mix(d[i + ch], over[i + ch]));
+    else {
+      // 色差: the colour put over, at the lightness of the one below.
+      const lift = lumaOf(d[i], d[i + 1], d[i + 2]) - lumaOf(over[i], over[i + 1], over[i + 2]);
+      for (let ch = 0; ch < 3; ch++) both[ch] = clamp255(over[i + ch] + lift);
+    }
+    for (let ch = 0; ch < 3; ch++) d[i + ch] = (as * (1 - ab) * over[i + ch] + as * ab * both[ch] + (1 - as) * ab * d[i + ch]) / ao;
+    d[i + 3] = ao * 255;
+  }
+  g.putImageData(below, 0, 0);
+}
+
 // The kinds of filter, in the order they are offered.
-export const FILTER_ORDER = ["brightness", "contrast", "saturate", "hue", "monochrome", "gradient", "invert", "grayscale", "sepia", "blur", "mosaic", "shadow", "clip", "slant", "mask", "expand", "mirror", "loop"];
+export const FILTER_ORDER = ["brightness", "contrast", "saturate", "hue", "tone", "extcolor", "colorrange", "monochrome", "gradient", "invert", "grayscale", "sepia", "chromakey", "colorkey", "lumakey", "blur", "edgeblur", "dirblur", "radialblur", "mosaic", "sharpen", "edges", "emboss", "colorshift", "noise", "glowlight", "diffuse", "glow", "light", "shadow", "border", "clip", "slant", "mask", "expand", "raster", "ripple", "mirror", "loop"];
 const isFilter = (kind) => Boolean(MODIFIERS[kind] || EFFECTS[kind]);
 
 // A filter modifier as it is kept: an amount, or the effect's own fields.
@@ -597,22 +1267,17 @@ export function layerPicture(draw, pictureOf) {
       // The normal blend puts the new picture in place of what there was; the others put it over.
       if (one.blend === "source-over" && (out.width !== w || out.height !== h)) (out = new OffscreenCanvas(w, h)), (at = { x: 0, y: 0, w, h });
       const c = out.getContext("2d");
-      c.save();
       if (one.blend === "source-over") c.clearRect(0, 0, w, h);
-      c.globalCompositeOperation = one.blend;
-      if (one.fill) {
-        c.fillStyle = one.fill;
-        c.fillRect(0, 0, out.width, out.height);
-      }
-      c.restore();
+      if (one.fill)
+        blendOnto(c, one.blend, (b) => {
+          b.fillStyle = one.fill;
+          b.fillRect(0, 0, out.width, out.height);
+        });
       any = true;
     } else if (one.kind === IMAGE) {
       const picture = pictureOf(one);
       if (!picture) continue;
-      g.save();
-      g.globalCompositeOperation = one.blend;
-      g.drawImage(picture, -at.x, -at.y);
-      g.restore();
+      blendOnto(g, one.blend, (b) => b.drawImage(picture, -at.x, -at.y));
       any = true;
     } else if (EFFECTS[one.kind]?.grow) {
       const fx = EFFECTS[one.kind];
@@ -656,6 +1321,9 @@ const WHOLE = {
   aspect: 0, cx: 0, cy: 0, flipX: false, flipY: false, clip: false,
   dx: 4, dy: 4, density: 60, spread: 8, color: "#000000", strength: 100, keepLuma: true, angle: 0, band: 100, form: "line", colorA: "#ffffff", colorB: "#000000",
   span: 100, top: 0, bottom: 0, left: 0, right: 0, soft: 0, figure: "circle", maskInvert: false, edgeFill: false, side: "bottom", decay: 0, gap: 0, nx: 2, ny: 2,
+  keyHue: 24, keySat: 50, despill: true, keyRange: 10, level: 50, keyMode: "dark", bright: 100, contrastPct: 100, hueTurn: 0, luma: 100, sat: 100, saturateClip: false,
+  red: 0, green: 0, blue: 0, hueShift: 0, satShift: 0, valShift: 0, fromColor: "#ff0000", toColor: "#0000ff", power: 100, range: 20, threshold: 50, shift: 5, pair: "rb",
+  grain: 1, mono: false, target: "color", seed: 0, keepSize: false, tint: false, glowShape: "soft", wave: 10, period: 40, phase: 0, vertical: false,
 };
 
 export const types = {
@@ -872,12 +1540,11 @@ export function paintSheet(g, layers, sheet, pictureOf) {
     if (!clipped && !keep) {
       before = null;
       if (!picture) return;
-      g.save();
-      g.globalAlpha = draw.alpha;
-      g.globalCompositeOperation = draw.blend;
-      g.transform(...draw.matrix);
-      g.drawImage(picture, draw.bounds.x, draw.bounds.y);
-      g.restore();
+      blendOnto(g, draw.blend, (b) => {
+        b.globalAlpha = draw.alpha;
+        b.transform(...draw.matrix);
+        b.drawImage(picture, draw.bounds.x, draw.bounds.y);
+      });
       return;
     }
     const alone = picture ? new OffscreenCanvas(sheet.w, sheet.h) : null;
@@ -892,10 +1559,7 @@ export function paintSheet(g, layers, sheet, pictureOf) {
         a.globalCompositeOperation = "destination-in";
         a.drawImage(before, 0, 0);
       }
-      g.save();
-      g.globalCompositeOperation = draw.blend;
-      g.drawImage(alone, 0, 0);
-      g.restore();
+      blendOnto(g, draw.blend, (b) => b.drawImage(alone, 0, 0));
     }
     before = keep ? alone : null;
   });
