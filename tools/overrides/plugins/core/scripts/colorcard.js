@@ -703,6 +703,14 @@ function colorcard({ core, card }) {
         sizeKey: `color:${desc.place || desc.key}`,
         presets: readonly ? null : (anchor) => core.openValuePicker(desc, anchor),
       });
+      // (Pages site) Headed by the property's own name where it has one ("Start colour", "End colour"), not
+      // by the colour type's: two colour cards side by side are told apart.
+      const head = host.__parts.label;
+      if (head && desc.label && head.textContent !== desc.label) {
+        head.textContent = desc.label;
+        head.hidden = false;
+        head.classList.remove("is-type");
+      }
       wheel.classList.toggle("is-readonly", readonly);
       for (const one of sliders) one.slider.disable(readonly);
       alpha.slider.disable(readonly);
